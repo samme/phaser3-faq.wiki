@@ -51,6 +51,8 @@ If you're publishing a game for general use, you'll need a transpiler.
 
 ### How do scenes work?
 
+A scene is responsible for updating and displaying its own game objects. It also runs it own set of plugins.
+
 By default, Phaser adds all the scenes you specify and starts the first one.
 
 It can also run and display several scenes at once.
@@ -73,12 +75,12 @@ The `launch`/`run`/`switch` methods can also start or resume a different scene.
 
 ### I need per-byte loading progress
 
-### How do I extend a Game Object?
+### How do I extend a game object?
 
-### How do I run a Game Object's `update` method automatically?
+### How do I run a game object's `update` method automatically?
 
 - Bind to the scene's `update` event; or
-- Add it to a group and set `runChildUpdate`; or
+- Add the game object to a group and set the group's `runChildUpdate`; or
 - Use a plugin
 - [#3378](https://github.com/photonstorm/phaser/issues/3378)
 
