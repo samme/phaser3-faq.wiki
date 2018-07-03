@@ -29,23 +29,45 @@ Phaser 3 probably won't have
 
 ### Will Phaser 2 code work in Phaser 3?
 
-Broadly, no. But many of the concepts, interfaces, and methods are similar.
+No, but many of the concepts, interfaces, and methods are similar.
 
 ### Does Phaser 3 use [PixiJS](http://www.pixijs.com)?
 
 No.
 
-### How do I scale the game canvas?
-
-### Why do my sprites look blurry?
+### How should I organize my project?
 
 ### Can I use ES6?
 
 Yes.
 
+If you're publishing a game for general use, you'll need a transpiler.
+
+### How do I scale the game canvas?
+
+### Why do my sprites look blurry?
+
 ### How do I use Phaser with TypeScript?
 
 ### How do scenes work?
+
+By default, Phaser adds all the scenes you specify and starts the first one.
+
+It can also run and display several scenes at once.
+
+### Can I use just one scene?
+
+For simple games, yes. Most of the examples are written this way.
+
+### How do I switch scenes?
+
+If you use `scene.start('key')`, you'll move through scenes one at a time, stopping the current one and starting the next.
+
+The `launch`/`run`/`switch` methods can also start or resume a different scene.
+
+### What happens when I stop/restart a scene?
+
+### Why don't my assets load?
 
 ### How do I make a loading progress animation?
 
@@ -67,3 +89,7 @@ Yes.
 Geometrically, no.
 
 ### Why do my tilemap tiles show small gaps/lines?
+
+### What's a scene plugin?
+
+### What's a global plugin?
