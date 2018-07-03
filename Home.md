@@ -1,13 +1,11 @@
-FAQ
----
-
 How to learn:
 
-- README
-- Making your first game
-- Examples
-- API docs
-- Source code
+- [README](https://github.com/photonstorm/phaser/blob/master/README.md)
+- [Getting started with Phaser 3](https://phaser.io/tutorials/getting-started-phaser3)
+- [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
+- [Examples](http://labs.phaser.io)
+- [API docs](https://photonstorm.github.io/phaser3-docs/index.html)
+- [Source code](https://github.com/photonstorm/phaser/tree/master/src)
 
 ### I'm new to JavaScript
 
