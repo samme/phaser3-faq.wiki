@@ -9,7 +9,12 @@ How to learn:
 
 ### I'm new to JavaScript
 
+- [A re-introduction to JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript)
+- [JavaScript guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+
 ### I know JavaScript but I've never made a game before
+
+- [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
 
 ### Should I use Phaser 3 or Phaser 2/CE?
 
@@ -37,23 +42,49 @@ No.
 
 ### How should I organize my project?
 
+There's no particular requirement, except one HTML file that loads the Phaser library and your own game script.
+
+### How can I split my code into separate modules?
+
+You'll need a bundler such as [browserify](http://browserify.org), [brunch](http://brunch.io), [parcel](https://parceljs.org), or [webpack](https://webpack.js.org). Most of those tools can also transpile.
+
 ### Can I use ES6?
 
 Yes.
 
 If you're publishing a game for general use, you'll need a transpiler.
 
+### How do I use Phaser with TypeScript?
+
+Download or install [phaser3-docs](https://github.com/photonstorm/phaser3-docs).
+
+Add [typescript/phaser.d.ts](https://github.com/photonstorm/phaser3-docs/blob/master/typescript/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
+
+### There are errors in the TypeScript definitions
+
+[Add an issue](https://github.com/photonstorm/phaser/issues) or (better yet) make a [pull request](https://github.com/photonstorm/phaser/pulls).
+
+### How do I use Phaser with [webpack](https://webpack.js.org)?
+
+[phaser3-project-template](https://github.com/photonstorm/phaser3-project-template) is a simple configuration, and there are others.
+
 ### How do I scale the game canvas?
+
+For simple scaling up, set the `zoom` property in your game config (relative to 1).
+
+- [game resize](http://labs.phaser.io/edit.html?src=src%5Cgame%20config%5Cgame%20resize.js)
+- [object-fit](https://codepen.io/samme/pen/paOjMO) (caveats)
+- [style the game canvas yourself](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451) 
 
 ### Why do my sprites look blurry?
 
-### How do I use Phaser with TypeScript?
+- Set `antialias: false` or `pixelArt: true` in your game config. You don't need to set both. [Round pixels changes](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451)
 
 ### How do scenes work?
 
-A scene is responsible for updating and displaying its own game objects. It also runs it own set of plugins.
+A scene is responsible for updating and displaying its own game objects. It also runs its own set of plugins.
 
-By default, Phaser adds all the scenes you specify and starts the first one.
+By default, Phaser adds all the scenes you specify and starts only the first one.
 
 It can also run and display several scenes at once.
 
@@ -67,15 +98,51 @@ If you use `scene.start('key')`, you'll move through scenes one at a time, stopp
 
 The `launch`/`run`/`switch` methods can also start or resume a different scene.
 
-### What happens when I stop/restart a scene?
+### How do I restart a scene?
+
+### What happens when I stop a scene?
 
 ### Why don't my assets load?
 
+Open your browser's console and look for errors.
+
+If you've opened your game from a `file:///…` URL and you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run your game from a local web server instead.
+
+For "not found" errors, open the full URL and check it for mistakes.
+
+For errors similar to _Origin […] is not allowed by Access-Control-Allow-Origin_
+
+### How do I load cross-origin assets?
+
+Set `loader.crossOrigin` to `anonymous` in your game config. But this doesn't guarantee the cross-origin request will succeed; the server hosting the asset also has to agree to share it.
+
+If you're loading assets from the same origin (usually the same domain or server), don't set `crossOrigin`.
+
 ### How do I make a loading progress animation?
 
-### I need per-byte loading progress
+Bind to the loader's `start`, `progress`, and `loadcomplete` events during the preload callback, or earlier.
+
+### I need per-file loading progress
+
+Bind to the `fileprogress` event.
+
+- [file progress event](http://labs.phaser.io/edit.html?src=src\loader\loader%20events\file%20progress%20event.js)
+
+### Can I queue files during loading?
+
+Yes.
 
 ### How do I extend a game object?
+
+You can use the traditional ES5 form, the Phaser.Class helper, or ES6 classes.
+
+The most common mistake is to add the instance to the scene incorrectly, or not at all. The simplest method is to call from the scene:
+
+    this.add.existing( new ExtendedObject(this, /* ... */) );
+
+You can also write your own factory method and call it, or register your game object with the plugin manager.
+
+- [custom game object](http://labs.phaser.io/edit.html?src=src\plugins\custom%20game%20object.js)
 
 ### How do I run a game object's `update` method automatically?
 
@@ -86,11 +153,19 @@ The `launch`/`run`/`switch` methods can also start or resume a different scene.
 
 ### Which physics system should I use?
 
+Arcade Physics is a simple, high-performance model. It uses only circular or rectangular shapes.
+
+Impact Physics is similar. You'll probably use it only if you're already familiar with it (from ImpactJS).
+
+[Matter](http://brm.io/matter-js/) is a complex 2d physics engine.
+
 ### Do Arcade Physics bodies rotate?
 
 Geometrically, no.
 
-### Why do my tilemap tiles show small gaps/lines?
+### Why do my tilemap tiles show small gaps/lines/seams?
+
+This is just how WebGL rendering works. Use a tool to extrude the tileset image.
 
 ### What's a scene plugin?
 
