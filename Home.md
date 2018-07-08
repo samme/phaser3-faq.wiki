@@ -86,7 +86,9 @@ Call `game.resize(...)` to change the game dimensions (in game pixels).
 
 ### Why do my sprites look blurry?
 
-- Set `antialias: false` or `pixelArt: true` in your game config. You don't need to set both. [Round pixels changes](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451)
+Set `antialias: false` or `pixelArt: true` in your game config. You don't need to set both.
+
+- [Round pixels changes](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451)
 
 ### How do scenes work?
 
@@ -120,7 +122,7 @@ Open your browser's console and look for errors.
 
 If you've opened your game from a `file:///…` URL and you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run your game from a local web server instead.
 
-If you see "not found" errors, open the full URL and check it for mistakes.
+If you see _not found_ errors, open the full URL and check it for mistakes.
 
 If you see errors similar to _Origin [origin] is not allowed by Access-Control-Allow-Origin_, you can try making cross-origin requests.
 
@@ -175,11 +177,11 @@ Impact Physics is similar. You'll probably use it only if you're already familia
 
 Geometrically, no.
 
-### What's the difference between an Arcade Physics body's `blocked` and `touching`?
+### What's the difference between an Arcade Physics body's _blocked_ and _touching_?
 
-**blocked** is a collision with the world bounds, a tile, or a static body.
+_blocked_ is a collision with the world bounds, a tile, or a static body.
 
-**touching** is any other collision or overlap.
+_touching_ is any other collision or overlap.
 
 ### Why do my tilemap tiles show small gaps/lines/seams?
 
