@@ -148,7 +148,7 @@ You can also write your own factory method and call it, or register your game ob
 
 - Bind to the scene's `update` event; or
 - Add the game object to a group and set the group's `runChildUpdate`; or
-- Use a plugin
+- [Use a plugin](https://github.com/samme/phaser-plugin-update)
 - [#3378](https://github.com/photonstorm/phaser/issues/3378)
 
 ### Which physics system should I use?
