@@ -29,7 +29,7 @@ Phaser 3 doesn't have
 
 Phaser 3 probably won't have
 
-- Box2d physics
+- Box2D physics
 - P2 physics
 
 ### Will Phaser 2 code work in Phaser 3?
@@ -50,9 +50,7 @@ You'll need a bundler such as [browserify](http://browserify.org), [brunch](http
 
 ### Can I use ES6?
 
-Yes.
-
-If you're publishing a game for general use, you'll need a transpiler.
+Yes. If you're publishing a game for general use, you'll need a transpiler.
 
 ### How do I use Phaser with TypeScript?
 
@@ -60,7 +58,7 @@ Download or install [phaser3-docs](https://github.com/photonstorm/phaser3-docs).
 
 Add [typescript/phaser.d.ts](https://github.com/photonstorm/phaser3-docs/blob/master/typescript/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
 
-### There are errors in the TypeScript definitions
+### How can I fix errors in the TypeScript definitions?
 
 [Add an issue](https://github.com/photonstorm/phaser/issues) or (better yet) make a [pull request](https://github.com/photonstorm/phaser/pulls).
 
@@ -68,9 +66,19 @@ Add [typescript/phaser.d.ts](https://github.com/photonstorm/phaser3-docs/blob/ma
 
 [phaser3-project-template](https://github.com/photonstorm/phaser3-project-template) is a simple configuration, and there are others.
 
-### How do I scale the game canvas?
+### Can Phaser do (something) / How can I do (something) with Phaser?
+
+Check the [examples](http://labs.phaser.io).
+
+### How do I scale/resize the game canvas?
 
 For simple scaling up, set the `zoom` property in your game config (relative to 1).
+
+Bind to the window `resize` event to react to window size changes.
+
+Modify `game.canvas.style` to scale the game canvas.
+
+Call `game.resize(...)` to change the game dimensions (in game pixels).
 
 - [game resize](http://labs.phaser.io/edit.html?src=src%5Cgame%20config%5Cgame%20resize.js)
 - [object-fit](https://codepen.io/samme/pen/paOjMO) (caveats)
@@ -94,11 +102,15 @@ For simple games, yes. Most of the examples are written this way.
 
 ### How do I switch scenes?
 
-If you use `scene.start('key')`, you'll move through scenes one at a time, stopping the current one and starting the next.
+`this.scene.start('key')` stops the current scene and starts another (named by 'key'). Using only `start`, you can move through scenes one at a time.
 
-The `launch`/`run`/`switch` methods can also start or resume a different scene.
+`launch`, `run`, and `switch` are variations on `start`.
+
+- [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
 
 ### How do I restart a scene?
+
+`this.scene.restart()`
 
 ### What happens when I stop a scene?
 
@@ -108,9 +120,9 @@ Open your browser's console and look for errors.
 
 If you've opened your game from a `file:///…` URL and you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run your game from a local web server instead.
 
-For "not found" errors, open the full URL and check it for mistakes.
+If you see "not found" errors, open the full URL and check it for mistakes.
 
-For errors similar to _Origin […] is not allowed by Access-Control-Allow-Origin_
+If you see errors similar to _Origin [origin] is not allowed by Access-Control-Allow-Origin_, you can try making cross-origin requests.
 
 ### How do I load cross-origin assets?
 
@@ -136,7 +148,7 @@ Yes.
 
 You can use the traditional ES5 form, the Phaser.Class helper, or ES6 classes.
 
-The most common mistake is to add the instance to the scene incorrectly, or not at all. The simplest method is to call from the scene:
+The most common mistake is to add the instance to the scene incorrectly, or not at all. From the scene, you can call
 
     this.add.existing( new ExtendedObject(this, /* ... */) );
 
@@ -163,9 +175,15 @@ Impact Physics is similar. You'll probably use it only if you're already familia
 
 Geometrically, no.
 
+### What's the difference between an Arcade Physics body's `blocked` and `touching`?
+
+**blocked** is a collision with the world bounds, a tile, or a static body.
+
+**touching** is any other collision or overlap.
+
 ### Why do my tilemap tiles show small gaps/lines/seams?
 
-This is just how WebGL rendering works. Use a tool to extrude the tileset image.
+It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tileset image.
 
 ### What's a scene plugin?
 
