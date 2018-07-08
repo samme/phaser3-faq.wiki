@@ -70,6 +70,8 @@ Add [typescript/phaser.d.ts](https://github.com/photonstorm/phaser3-docs/blob/ma
 
 Check the [examples](http://labs.phaser.io).
 
+### How do I pause/resume the game?
+
 ### How do I scale/resize the game canvas?
 
 For simple scaling up, set the `zoom` property in your game config (relative to 1).
