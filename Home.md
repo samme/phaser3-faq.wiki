@@ -90,7 +90,19 @@ Call `game.resize(...)` to change the game dimensions (in game pixels).
 
 Set `antialias: false` or `pixelArt: true` in your game config. You don't need to set both.
 
-- [Round pixels changes](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451)
+- [Round pixels changes](https://github.com/photonstorm/phaser/blob/master/CHANGELOG.md#round-pixels-changes)
+
+### Why is my game slow?
+
+Use your browser's Profile/Timeline tool to identify bottlenecks.
+
+Generally, it depends, but:
+
+- Combine images into atlases/spritesheets
+- Render same-texture objects consecutively (by keeping them adjacent on the display list)
+- Reduce the number/complexity of Graphics objects
+- Reduce texture dimensions
+- Reduce game canvas dimensions
 
 ### How do scenes work?
 
