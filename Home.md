@@ -118,10 +118,15 @@ By default, Phaser adds all the scenes you specify and starts only the first one
 
 Scenes run _method hooks_ and can listen to their own events as well.
 
+- [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
+- [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
+- [Let's talk about scenes](https://github.com/jdotrjs/phaser-guides/blob/master/Basics/Part3.md)
+- [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
+
 ### How do I use `this` in a scene?
 
 - Within a scene's method hooks (init, preload, create, update), `this` is [the current scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
-- If you define your own scene methods, call them as `this.method()` to keep the scene context.
+- If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
 - If you pass a callback that uses `this`, you must also pass a callback context. Pass `this` if you want to keep the scene context.
 
 ### Can I use just one scene?
