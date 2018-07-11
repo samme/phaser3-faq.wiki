@@ -62,6 +62,10 @@ Add [typescript/phaser.d.ts](https://github.com/photonstorm/phaser3-docs/blob/ma
 
 [Add an issue](https://github.com/photonstorm/phaser/issues) or (better yet) make a [pull request](https://github.com/photonstorm/phaser/pulls).
 
+### How can I fix errors/omissions in the [API docs](https://photonstorm.github.io/phaser3-docs/index.html)?
+
+Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format. 
+
 ### How do I use Phaser with [webpack](https://webpack.js.org)?
 
 [phaser3-project-template](https://github.com/photonstorm/phaser3-project-template) is a simple configuration, and there are others.
@@ -82,8 +86,10 @@ Modify `game.canvas.style` to scale the game canvas.
 
 Call `game.resize(...)` to change the game dimensions (in game pixels).
 
+Bind to the scene's `resize` event to react to game size changes. Cameras usually need to be resized as well.
+
 - [game resize](http://labs.phaser.io/edit.html?src=src%5Cgame%20config%5Cgame%20resize.js)
-- [object-fit](https://codepen.io/samme/pen/paOjMO) (caveats)
+- [object-fit](https://codepen.io/samme/pen/paOjMO), when you're not using pointer input
 - [style the game canvas yourself](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451) 
 
 ### Why do my sprites look blurry?
@@ -106,11 +112,17 @@ Generally, it depends, but:
 
 ### How do scenes work?
 
-A scene is responsible for updating and displaying its own game objects. It also runs its own set of plugins.
+A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) is responsible for updating and displaying its own game objects. It also runs its own set of plugins.
 
-By default, Phaser adds all the scenes you specify and starts only the first one.
+By default, Phaser adds all the scenes you specify and starts only the first one. It can also run and display several scenes at once.
 
-It can also run and display several scenes at once.
+Scenes run _method hooks_ and can listen to their own events as well.
+
+### How do I use `this` in a scene?
+
+- Within a scene's method hooks (init, preload, create, update), `this` is [the current scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
+- If you define your own scene methods, call them as `this.method()` to keep the scene context.
+- If you pass a callback that uses `this`, you must also pass a callback context. Pass `this` if you want to keep the scene context.
 
 ### Can I use just one scene?
 
@@ -136,7 +148,7 @@ Open your browser's console and look for errors.
 
 If you've opened your game from a `file:///…` URL and you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run your game from a local web server instead.
 
-If you see _not found_ errors, open the full URL and check it for mistakes.
+If you see _Not found_ errors, open the full URL and check it for mistakes.
 
 If you see errors similar to _Origin [origin] is not allowed by Access-Control-Allow-Origin_, you can try making cross-origin requests.
 
