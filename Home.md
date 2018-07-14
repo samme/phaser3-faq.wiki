@@ -76,6 +76,8 @@ Check the [examples](http://labs.phaser.io).
 
 ### How do I pause/resume the game?
 
+### How do I stop the game from pausing when switching tabs/applications?
+
 ### How do I scale/resize the game canvas?
 
 For simple scaling up, set the `zoom` property in your game config (relative to 1).
@@ -90,7 +92,8 @@ Bind to the scene's `resize` event to react to game size changes. Cameras usuall
 
 - [game resize](http://labs.phaser.io/edit.html?src=src%5Cgame%20config%5Cgame%20resize.js)
 - [object-fit](https://codepen.io/samme/pen/paOjMO), when you're not using pointer input
-- [style the game canvas yourself](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451) 
+- [style the game canvas yourself](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451)
+- [game scale plugin](https://github.com/samme/phaser-plugin-game-scale)
 
 ### Why do my sprites look blurry?
 
@@ -176,6 +179,10 @@ Bind to the `fileprogress` event.
 ### Can I queue files during loading?
 
 Yes.
+
+### How do I add a child sprite?
+
+Phaser 3's display list is flat, so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
 
 ### How do I extend a game object?
 
