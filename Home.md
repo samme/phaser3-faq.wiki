@@ -78,6 +78,10 @@ Check the [examples](http://labs.phaser.io).
 
 ### How do I stop the game from pausing when switching tabs/applications?
 
+This is not a true game pause but the browser suspending the page, which necessarily halts halt the update loop.
+
+setTimeout calls may run as often as once per second while in the background, depending on the browser. Web workers can run more frequently. 
+
 ### How do I scale/resize the game canvas?
 
 For simple scaling up, set the `zoom` property in your game config (relative to 1).
@@ -131,6 +135,12 @@ Scenes run _method hooks_ and can listen to their own events as well.
 - Within a scene's method hooks (init, preload, create, update), `this` is [the current scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
 - If you pass a callback that uses `this`, you must also pass a callback context. Pass `this` if you want to keep the scene context.
+
+### What's the difference between the `add.*` and `make.*` methods?
+
+The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
+
+The [make methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectCreator.html) use configuration objects and register the new object with the scene only if specified, or by default, depending on the method. You might always pass an `add`/`addToScene` value to avoid confusion.
 
 ### Can I use just one scene?
 
@@ -192,9 +202,9 @@ The most common mistake is to add the instance to the scene incorrectly, or not 
 
     this.add.existing( new ExtendedObject(this, /* ... */) );
 
-You can also write your own factory method and call it, or register your game object with the plugin manager.
+You can also write your own [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and call it, or register your game object with the plugin manager.
 
-- [custom game object](http://labs.phaser.io/edit.html?src=src\plugins\custom%20game%20object.js)
+- [custom game object, with registerGameObject()](http://labs.phaser.io/edit.html?src=src\plugins\custom%20game%20object.js)
 
 ### How do I run a game object's `update` method automatically?
 
@@ -228,3 +238,9 @@ It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tile
 ### What's a scene plugin?
 
 ### What's a global plugin?
+
+### Where can I publish my game (for free)?
+
+On itch.io or GitHub Pages.
+
+[Node-based apps](https://devcenter.heroku.com/articles/deploying-nodejs) can be deployed on [Heroku](https://www.heroku.com/pricing).
