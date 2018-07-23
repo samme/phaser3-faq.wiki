@@ -82,6 +82,16 @@ This is not a true game pause but the browser suspending the page, which necessa
 
 setTimeout calls may run as often as once per second while in the background, depending on the browser. Web workers can run more frequently. 
 
+### How do I make a high-resolution canvas?
+
+In versions before 3.12, pass `resolution` and `autoResize: true` in the game config. A few features don't work properly.
+
+In v3.12, omit `autoResize`.
+
+### How do I use high-resolution text / Why is my text blurry?
+
+In v3.12(?), set the text's `resolution` property.
+
 ### How do I scale/resize the game canvas?
 
 For simple scaling up, set the `zoom` property in your game config (relative to 1).
@@ -212,6 +222,8 @@ You can also write your own [factory method](https://photonstorm.github.io/phase
 - Add the game object to a group and set the group's `runChildUpdate`; or
 - [Use a plugin](https://github.com/samme/phaser-plugin-update)
 - [#3378](https://github.com/photonstorm/phaser/issues/3378)
+
+### How do I make a button?
 
 ### Which physics system should I use?
 
