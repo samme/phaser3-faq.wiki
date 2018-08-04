@@ -74,6 +74,10 @@ Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format.
 
 Check the [examples](http://labs.phaser.io).
 
+### How can I make a game object stay the same size when the camera zooms?
+
+Either create a second camera and split your game objects between it and the main camera (using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor)), or create a second scene atop the first.
+
 ### How do I pause/resume the game?
 
 ### How do I stop the game from pausing when switching tabs/applications?
@@ -84,13 +88,13 @@ setTimeout calls may run as often as once per second while in the background, de
 
 ### How do I make a high-resolution canvas?
 
-In versions before 3.12, pass `resolution` and `autoResize: true` in the game config. A few features don't work properly.
+Before Phaser v3.12, pass a `resolution` value larger than 1 and `autoResize: true` in the game config. A few features don't work properly.
 
-In v3.12, omit `autoResize`.
+Since v3.12, omit `autoResize`.
 
 ### How do I use high-resolution text / Why is my text blurry?
 
-In v3.12(?), set the text's `resolution` property.
+Since v3.12(?), set the text's `resolution` property.
 
 ### How do I scale/resize the game canvas?
 
