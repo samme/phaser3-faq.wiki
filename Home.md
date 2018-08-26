@@ -84,7 +84,7 @@ Either create a second camera and split your game objects between it and the mai
 
 This is not a true game pause but the browser suspending the page, which necessarily halts halt the update loop.
 
-setTimeout calls may run as often as once per second while in the background, depending on the browser. Web workers can run more frequently. 
+[setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout) calls may run as often as once per second while in the background, depending on the browser. [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) can run more frequently. 
 
 ### How do I make a high-resolution canvas?
 
