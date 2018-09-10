@@ -216,6 +216,10 @@ The most common mistake is to add the instance to the scene incorrectly, or not 
 
     this.add.existing( new ExtendedObject(this, /* ... */) );
 
+For a physics-enabled game object, use the physics plugin's `existing` method instead.
+
+    this.physics.add.existing( new ExtendedArcadePhysicsObject(this, /* ... */) );
+
 You can also write your own [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and call it, or register your game object with the plugin manager.
 
 - [custom game object, with registerGameObject()](http://labs.phaser.io/edit.html?src=src\plugins\custom%20game%20object.js)
@@ -226,6 +230,8 @@ You can also write your own [factory method](https://photonstorm.github.io/phase
 - Add the game object to a group and set the group's `runChildUpdate`; or
 - [Use a plugin](https://github.com/samme/phaser-plugin-update)
 - [#3378](https://github.com/photonstorm/phaser/issues/3378)
+
+If the game object has a `preUpdate` method (such as a Sprite, but not an Image), you can [override the `preUpdate` method instead](http://labs.phaser.io/edit.html?src=src/game%20objects\sprites\custom%20sprite%20class%20ES6.js). Make sure you call the original method as well.
 
 ### How do I make a button?
 
