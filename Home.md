@@ -22,7 +22,7 @@ Probably Phaser 3, especially if you're new to both of them.
 
 Phaser 3 doesn't have
 
-- A Scale Manager
+- A Scale Manager (planned for v3.14.0)
 - Video support
 - Creature animations
 - Spine animations
@@ -94,8 +94,6 @@ Since v3.12, omit `autoResize`.
 
 ### How do I use high-resolution text / Why is my text blurry?
 
-Since v3.12(?), set the text's `resolution` property.
-
 ### How do I scale/resize the game canvas?
 
 For simple scaling up, set the `zoom` property in your game config (relative to 1).
@@ -118,6 +116,8 @@ Bind to the scene's `resize` event to react to game size changes. Cameras usuall
 Set `antialias: false` or `pixelArt: true` in your game config. You don't need to set both.
 
 - [Round pixels changes](https://github.com/photonstorm/phaser/blob/master/CHANGELOG.md#round-pixels-changes)
+
+### How do I fix/debug my game?
 
 ### Why is my game slow?
 
@@ -170,7 +170,7 @@ For simple games, yes. Most of the examples are written this way.
 
 ### How do I restart a scene?
 
-`this.scene.restart()`
+`this.scene.restart()` or `this.scene.restart('key')`
 
 ### What happens when I stop a scene?
 
@@ -220,6 +220,8 @@ For a physics-enabled game object, use the physics plugin's `existing` method in
 
     this.physics.add.existing( new ExtendedArcadePhysicsObject(this, /* ... */) );
 
+When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) of the parent class.
+
 You can also write your own [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and call it, or register your game object with the plugin manager.
 
 - [custom game object, with registerGameObject()](http://labs.phaser.io/edit.html?src=src\plugins\custom%20game%20object.js)
@@ -231,9 +233,11 @@ You can also write your own [factory method](https://photonstorm.github.io/phase
 - [Use a plugin](https://github.com/samme/phaser-plugin-update)
 - [#3378](https://github.com/photonstorm/phaser/issues/3378)
 
-If the game object has a `preUpdate` method (such as a Sprite, but not an Image), you can [override the `preUpdate` method instead](http://labs.phaser.io/edit.html?src=src/game%20objects\sprites\custom%20sprite%20class%20ES6.js). Make sure you call the original method as well.
+If the game object has a `preUpdate` method (such as a Sprite, but not an Image), you can [override the `preUpdate` method instead](http://labs.phaser.io/edit.html?src=src/game%20objects\sprites\custom%20sprite%20class%20ES6.js). Make sure you call the parent class's method as well.
 
 ### How do I make a button?
+
+Make an [interactive game object](http://labs.phaser.io/index.html?dir=input/game%20object/) and go from there. See [Buttons in Phaser 3](https://snowbillr.github.io/blog/2018-07-03-buttons-in-phaser-3/).
 
 ### Which physics system should I use?
 
@@ -263,6 +267,6 @@ It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tile
 
 ### Where can I publish my game (for free)?
 
-On itch.io or GitHub Pages.
+On [itch.io](https://itch.io/docs/creators/faq) or [GitHub Pages](https://pages.github.com).
 
 [Node-based apps](https://devcenter.heroku.com/articles/deploying-nodejs) can be deployed on [Heroku](https://www.heroku.com/pricing).
