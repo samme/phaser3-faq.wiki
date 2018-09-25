@@ -172,7 +172,11 @@ For simple games, yes. Most of the examples are written this way.
 
 `this.scene.restart()` or `this.scene.restart('key')`
 
-### What happens when I stop a scene?
+### What happens when I stop/restart a scene?
+
+When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed. The scene plugins shut down and clear their own data (input events, time events, tweens, etc.). The scene becomes inactive and invisible.
+
+When you restart a scene, it's stopped and then started again, calling `init()`, `preload()`, and `create()`.
 
 ### Why don't my assets load?
 
@@ -220,7 +224,7 @@ For a physics-enabled game object, use the physics plugin's `existing` method in
 
     this.physics.add.existing( new ExtendedArcadePhysicsObject(this, /* ... */) );
 
-When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) of the parent class.
+When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) of the parent class. Make sure you're passing the parent constructor's arguments correctly.
 
 You can also write your own [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and call it, or register your game object with the plugin manager.
 
