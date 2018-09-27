@@ -220,9 +220,9 @@ The most common mistake is to add the instance to the scene incorrectly, or not 
 
     this.add.existing( new ExtendedObject(this, /* ... */) );
 
-For a physics-enabled game object, use the physics plugin's `existing` method instead.
+For a physics-enabled game object, use the physics plugin's `existing` method as well.
 
-    this.physics.add.existing( new ExtendedArcadePhysicsObject(this, /* ... */) );
+    this.physics.add.existing( new ExtendedObject(this, /* ... */) );
 
 When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) of the parent class. Make sure you're passing the parent constructor's arguments correctly.
 
