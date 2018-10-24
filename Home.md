@@ -1,4 +1,4 @@
-How to learn:
+### How do I learn Phaser?
 
 - [Phaser README](https://github.com/photonstorm/phaser/blob/master/README.md)
 - [Getting started with Phaser 3](https://phaser.io/tutorials/getting-started-phaser3)
@@ -22,7 +22,7 @@ Probably Phaser 3, especially if you're new to both of them.
 
 Phaser 3 doesn't have
 
-- A Scale Manager (planned for v3.14.0)
+- A Scale Manager (planned for v3.16.0)
 - Video support
 - Creature animations
 - Spine animations
@@ -80,6 +80,8 @@ Either create a second camera and split your game objects between it and the mai
 
 ### How do I pause/resume the game?
 
+Call [pause](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#pause__anchor) or [resume](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#resume__anchor) on each scene.
+
 ### How do I stop the game from pausing when switching tabs/applications?
 
 This is not a true game pause but the browser suspending the page, which necessarily halts halt the update loop.
@@ -88,15 +90,11 @@ This is not a true game pause but the browser suspending the page, which necessa
 
 ### How do I make a high-resolution canvas?
 
-Before Phaser v3.12, pass a `resolution` value larger than 1 and `autoResize: true` in the game config. A few features don't work properly.
-
-Since v3.12, omit `autoResize`.
+Pass a `resolution` value larger than 1 in the game config. Don't use `autoResize: true`.
 
 ### How do I use high-resolution text / Why is my text blurry?
 
 ### How do I scale/resize the game canvas?
-
-For simple scaling up, set the `zoom` property in your game config (relative to 1).
 
 Bind to the window `resize` event to react to window size changes.
 
