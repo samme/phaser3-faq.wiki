@@ -23,9 +23,9 @@ Probably Phaser 3, especially if you're new to both of them.
 Phaser 3 doesn't have
 
 - A Scale Manager (planned for v3.16.0)
-- Video support
-- Creature animations
-- Spine animations
+- [video](https://github.com/photonstorm/phaser/issues/4133)
+- [Creature animations](https://github.com/photonstorm/phaser/issues/3640)
+- Spine animations ([in progress](http://labs.phaser.io/index.html?dir=spine/))
 
 Phaser 3 probably won't have
 
@@ -148,7 +148,7 @@ Scenes run _method hooks_ and can listen to their own events as well.
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
 - If you pass a callback that uses `this`, you must also pass a callback context. Pass `this` if you want to keep the scene context.
 
-### What's the difference between the `add.*` and `make.*` methods?
+### What's the difference between the add.* and make.* methods?
 
 The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
 
@@ -196,7 +196,7 @@ If you're loading assets from the same origin (usually the same domain or server
 
 Bind to the loader's `start`, `progress`, and `loadcomplete` events during the preload callback, or earlier.
 
-### I need per-file loading progress
+### I need per-file loading progress.
 
 Bind to the `fileprogress` event.
 
@@ -269,6 +269,6 @@ It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tile
 
 ### Where can I publish my game (for free)?
 
-On [itch.io](https://itch.io/docs/creators/faq) or [GitHub Pages](https://pages.github.com).
+On [itch.io](https://itch.io/docs/creators/faq) or [GitHub Pages](https://pages.github.com) or [Surge](https://surge.sh/pricing).
 
 [Node-based apps](https://devcenter.heroku.com/articles/deploying-nodejs) can be deployed on [Heroku](https://www.heroku.com/pricing).
