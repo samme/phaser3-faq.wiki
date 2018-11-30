@@ -32,6 +32,11 @@ Phaser 3 probably won't have
 - Box2D physics
 - P2 physics
 
+See
+
+- [Dev Logs](https://phaser.io/phaser3/devlog) for progress reports
+- [feature requests](https://github.com/photonstorm/phaser/issues?q=is%3Aissue+is%3Aopen+label%3A%22💖+Feature+Request%22)
+
 ### Will Phaser 2 code work in Phaser 3?
 
 No, but many of the concepts, interfaces, and methods are similar.
@@ -116,6 +121,32 @@ Set `antialias: false` or `pixelArt: true` in your game config. You don't need t
 - [Round pixels changes](https://github.com/photonstorm/phaser/blob/master/CHANGELOG.md#round-pixels-changes)
 
 ### How do I fix/debug my game?
+
+Use Phaser's debugging tools:
+
+- Physics drawing
+- Tilemap layer drawing
+
+Use Phaser's API documentation.
+
+Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). (You don't have to use Chrome; most of these are similar across the main browsers.)
+
+Getting started, the essentials are:
+
+- Open the console and read errors and warnings.
+- Expand error stack traces.
+- Break on exceptions and examine values in the debugger.
+
+A few tools can be especially helpful for games:
+
+- Conditional breakpoints
+- [Canvas inspector (Safari)](https://webkit.org/blog/8452/canvas-debugging/)
+- [Canvas debugger (Firefox)](https://hacks.mozilla.org/2014/03/introducing-the-canvas-debugger-in-firefox-developer-tools/)
+- [Web Audio Editor (Firefox)](https://developer.mozilla.org/en-US/docs/Tools/Web_Audio_Editor)
+
+### How do I ask for help?
+
+[The smart way](http://www.catb.org/~esr/faqs/smart-questions.html#asking).
 
 ### Why is my game slow?
 
@@ -265,10 +296,14 @@ It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tile
 
 ### What's a scene plugin?
 
+- [Phaser.Plugins.ScenePlugin](https://photonstorm.github.io/phaser3-docs/Phaser.Plugins.ScenePlugin.html)
+
 ### What's a global plugin?
+
+- [Phaser.Plugins.BasePlugin](https://photonstorm.github.io/phaser3-docs/Phaser.Plugins.BasePlugin.html)
 
 ### Where can I publish my game (for free)?
 
-On [itch.io](https://itch.io/docs/creators/faq) or [GitHub Pages](https://pages.github.com) or [Surge](https://surge.sh/pricing).
+On [itch.io](https://itch.io/docs/creators/faq) ([cli](https://itch.io/docs/butler/)) or [GitHub Pages](https://pages.github.com) or [Surge](https://surge.sh/pricing).
 
 [Node-based apps](https://devcenter.heroku.com/articles/deploying-nodejs) can be deployed on [Heroku](https://www.heroku.com/pricing).
