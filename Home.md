@@ -139,10 +139,18 @@ Getting started, the essentials are:
 
 A few tools can be especially helpful for games:
 
-- Conditional breakpoints
+- Conditional breakpoints (especially [Safari](https://support.apple.com/guide/safari-developer/add-conditions-to-javascript-breakpoints-devcd99a550f/mac)).
 - [Canvas inspector (Safari)](https://webkit.org/blog/8452/canvas-debugging/)
 - [Canvas debugger (Firefox)](https://hacks.mozilla.org/2014/03/introducing-the-canvas-debugger-in-firefox-developer-tools/)
 - [Web Audio Editor (Firefox)](https://developer.mozilla.org/en-US/docs/Tools/Web_Audio_Editor)
+
+### Cannot read property '_property_' of undefined / undefined is not an object
+
+You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined).
+
+You need to find the expression that evaluated to undefined. (Firefox and Safari are better for this.)
+
+If `this` is involved, you've likely made a scope error: either accessing an undefined scope (this === undefined) or a scope different from the object you're expecting (so missing the named property).
 
 ### How do I ask for help?
 
