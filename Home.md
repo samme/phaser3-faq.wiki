@@ -109,6 +109,8 @@ Call `game.resize(...)` to change the game dimensions (in game pixels).
 
 Bind to the scene's `resize` event to react to game size changes. Cameras usually need to be resized as well.
 
+[game zoom was removed](https://github.com/photonstorm/phaser/issues/4048) and will be handled instead by the future ScaleManager.
+
 - [game resize](http://labs.phaser.io/edit.html?src=src%5Cgame%20config%5Cgame%20resize.js)
 - [object-fit](https://codepen.io/samme/pen/paOjMO), when you're not using pointer input
 - [style the game canvas yourself](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451)
