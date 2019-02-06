@@ -7,6 +7,10 @@
 - [API docs](https://photonstorm.github.io/phaser3-docs/index.html)
 - [Source code](https://github.com/photonstorm/phaser/tree/master/src)
 
+### I'm new to web development
+
+- [Getting started with Phaser 3](https://phaser.io/tutorials/getting-started-phaser3)
+
 ### I'm new to JavaScript
 
 - [A re-introduction to JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript)
