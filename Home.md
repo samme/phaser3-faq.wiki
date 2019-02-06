@@ -22,7 +22,6 @@ Probably Phaser 3, especially if you're new to both of them.
 
 Phaser 3 doesn't have
 
-- A Scale Manager (planned for v3.16.0)
 - [video](https://github.com/photonstorm/phaser/issues/4133)
 - [Creature animations](https://github.com/photonstorm/phaser/issues/3640)
 - Spine animations ([in progress](http://labs.phaser.io/index.html?dir=spine/))
@@ -39,7 +38,7 @@ See
 
 ### Will Phaser 2 code work in Phaser 3?
 
-No, but many of the concepts, interfaces, and methods are similar.
+No. Many of the concepts, interfaces, and methods are similar, but you can't take code from one to the other.
 
 ### Does Phaser 3 use [PixiJS](http://www.pixijs.com)?
 
@@ -63,6 +62,8 @@ Download or install [phaser3-docs](https://github.com/photonstorm/phaser3-docs).
 
 Add [typescript/phaser.d.ts](https://github.com/photonstorm/phaser3-docs/blob/master/typescript/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
 
+Eventually these definitions will move into the main phaser repo.
+
 ### How can I fix errors in the TypeScript definitions?
 
 [Add an issue](https://github.com/photonstorm/phaser/issues) or (better yet) make a [pull request](https://github.com/photonstorm/phaser/pulls).
@@ -81,7 +82,8 @@ Check the [examples](http://labs.phaser.io).
 
 ### How can I make a game object stay the same size when the camera zooms?
 
-Either create a second camera and split your game objects between it and the main camera (using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor)), or create a second scene atop the first.
+- Create a second camera and split your game objects between it and the main camera (using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor)); or
+- Create a second scene atop the first
 
 ### How do I pause/resume the game?
 
@@ -101,20 +103,7 @@ Pass a `resolution` value larger than 1 in the game config. Don't use `autoResiz
 
 ### How do I scale/resize the game canvas?
 
-Bind to the window `resize` event to react to window size changes.
-
-Modify `game.canvas.style` to scale the game canvas.
-
-Call `game.resize(...)` to change the game dimensions (in game pixels).
-
-Bind to the scene's `resize` event to react to game size changes. Cameras usually need to be resized as well.
-
-[game zoom was removed](https://github.com/photonstorm/phaser/issues/4048) and will be handled instead by the future ScaleManager.
-
-- [game resize](http://labs.phaser.io/edit.html?src=src%5Cgame%20config%5Cgame%20resize.js)
-- [object-fit](https://codepen.io/samme/pen/paOjMO), when you're not using pointer input
-- [style the game canvas yourself](http://www.html5gamedevs.com/topic/33206-scalemanagershow_all/?tab=comments#comment-213451)
-- [game scale plugin](https://github.com/samme/phaser-plugin-game-scale)
+Since v3.16.0, use the [Scale Manager](https://photonstorm.github.io/phaser3-docs/Phaser.Scale.ScaleManager.html) ([examples](https://labs.phaser.io/index.html?dir=scalemanager/)).
 
 ### Why do my sprites look blurry?
 
@@ -136,7 +125,7 @@ Use [your browser's debugging tools](https://developers.google.com/web/tools/chr
 Getting started, the essentials are:
 
 - Open the console and read errors and warnings.
-- Expand error stack traces.
+- Expand error stack traces. Find the last point your own code was involved.
 - Break on exceptions and examine values in the debugger.
 
 A few tools can be especially helpful for games:
@@ -148,15 +137,15 @@ A few tools can be especially helpful for games:
 
 ### Cannot read property '_property_' of undefined / undefined is not an object
 
-You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined).
+You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined), which is impossible.
 
-You need to find the expression that evaluated to undefined. (Firefox and Safari are better for this.)
+You need to find the expression that evaluated to undefined. Firefox and Safari give more helpful error messages in this respect.
 
 If `this` is involved, you've likely made a scope error: either accessing an undefined scope (this === undefined) or a scope different from the object you're expecting (so missing the named property).
 
 ### How do I ask for help?
 
-[The smart way](http://www.catb.org/~esr/faqs/smart-questions.html#asking).
+[Ask questions the smart way](http://www.catb.org/~esr/faqs/smart-questions.html#asking).
 
 ### Why is my game slow?
 
@@ -203,17 +192,17 @@ For simple games, yes. Most of the examples are written this way.
 
 `this.scene.start('key')` stops the current scene and starts another (named by 'key'). Using only `start`, you can move through scenes one at a time.
 
-`launch`, `run`, and `switch` are variations on `start`.
+`launch`, `run`, and `switch` are variations on `start`. They affect the calling scene differently.
 
 - [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
 
 ### How do I restart a scene?
 
-`this.scene.restart()` or `this.scene.restart('key')`
+`this.scene.restart()` or `this.scene.launch('key')`
 
 ### What happens when I stop/restart a scene?
 
-When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed. The scene plugins shut down and clear their own data (input events, time events, tweens, etc.). The scene becomes inactive and invisible.
+When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed. The scene plugins shut down and clear their own data (input events, time events, tweens, etc.). The scene's event handlers are **not** cleared. The scene becomes inactive and invisible.
 
 When you restart a scene, it's stopped and then started again, calling `init()`, `preload()`, and `create()`.
 
@@ -251,6 +240,8 @@ Yes.
 
 Phaser 3's display list is flat, so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
 
+Blitters and particle managers can shift-transform their children (bobs and particle emitters).
+
 ### How do I extend a game object?
 
 You can use the traditional ES5 form, the Phaser.Class helper, or ES6 classes.
@@ -274,9 +265,10 @@ You can also write your own [factory method](https://photonstorm.github.io/phase
 - Bind to the scene's `update` event; or
 - Add the game object to a group and set the group's `runChildUpdate`; or
 - [Use a plugin](https://github.com/samme/phaser-plugin-update)
-- [#3378](https://github.com/photonstorm/phaser/issues/3378)
 
 If the game object has a `preUpdate` method (such as a Sprite, but not an Image), you can [override the `preUpdate` method instead](http://labs.phaser.io/edit.html?src=src/game%20objects\sprites\custom%20sprite%20class%20ES6.js). Make sure you call the parent class's method as well.
+
+- [#3378](https://github.com/photonstorm/phaser/issues/3378)
 
 ### How do I make a button?
 
