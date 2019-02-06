@@ -24,7 +24,7 @@ Phaser 3 doesn't have
 
 - [video](https://github.com/photonstorm/phaser/issues/4133)
 - [Creature animations](https://github.com/photonstorm/phaser/issues/3640)
-- Spine animations ([in progress](http://labs.phaser.io/index.html?dir=spine/))
+- [Spine animations](https://github.com/photonstorm/phaser/issues/4211) ([in progress](http://labs.phaser.io/index.html?dir=spine/))
 
 Phaser 3 probably won't have
 
@@ -82,7 +82,7 @@ Check the [examples](http://labs.phaser.io).
 
 ### How can I make a game object stay the same size when the camera zooms?
 
-- Create a second camera and split your game objects between it and the main camera (using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor)); or
+- Create a second camera and split your game objects between it and the main camera, using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor) (this is a bit of a pain); or
 - Create a second scene atop the first
 
 ### How do I pause/resume the game?
@@ -97,13 +97,15 @@ This is not a true game pause but the browser suspending the page, which necessa
 
 ### How do I make a high-resolution canvas?
 
-Pass a `resolution` value larger than 1 in the game config. Don't use `autoResize: true`.
+Pass a `resolution` value larger than 1 in the game config.
 
 ### How do I use high-resolution text / Why is my text blurry?
 
 ### How do I scale/resize the game canvas?
 
-Since v3.16.0, use the [Scale Manager](https://photonstorm.github.io/phaser3-docs/Phaser.Scale.ScaleManager.html) ([examples](https://labs.phaser.io/index.html?dir=scalemanager/)).
+Since v3.16.0, use the [Scale Manager](https://photonstorm.github.io/phaser3-docs/Phaser.Scale.ScaleManager.html).
+
+- [Scale Manager examples](https://labs.phaser.io/index.html?dir=scalemanager/).
 
 ### Why do my sprites look blurry?
 
