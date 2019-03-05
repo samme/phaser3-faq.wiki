@@ -97,6 +97,8 @@ Call [pause](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugi
 
 This is not a true game pause but the browser suspending the page, which necessarily halts halt the update loop.
 
+Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:BLUR), [FOCUS](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:FOCUS), [HIDDEN](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:HIDDEN), and [VISIBLE](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:VISIBLE) to respond to these changes.
+
 [setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout) calls may run as often as once per second while in the background, depending on the browser. [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) can run more frequently. 
 
 ### How do I make a high-resolution canvas?
