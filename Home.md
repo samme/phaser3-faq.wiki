@@ -218,9 +218,9 @@ When you restart a scene, it's stopped and then started again, calling `init()`,
 
 Open your browser's console and look for errors.
 
-If you've opened your game from a `file:///…` URL and you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run your game from a local web server instead.
+If you see _Not found_ errors, open the **full URL** and check it for mistakes.
 
-If you see _Not found_ errors, open the full URL and check it for mistakes.
+If you've opened your game from a `file:///…` URL and you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run your game from a local web server instead.
 
 If you see errors similar to _Origin [origin] is not allowed by Access-Control-Allow-Origin_, you can try making cross-origin requests.
 
@@ -289,6 +289,8 @@ Arcade Physics is a simple, high-performance model. It uses only circular or rec
 Impact Physics is similar. You'll probably use it only if you're already familiar with it (from ImpactJS).
 
 [Matter](http://brm.io/matter-js/) is a complex 2d physics engine.
+
+- [Phaser.Physics](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.html)
 
 ### Do Arcade Physics bodies rotate?
 
