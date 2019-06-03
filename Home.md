@@ -62,11 +62,9 @@ Yes. If you're publishing a game for general use, you'll need a transpiler.
 
 ### How do I use Phaser with TypeScript?
 
-Download or install [phaser3-docs](https://github.com/photonstorm/phaser3-docs).
+Since v3.17.0, Phaser's declaration file is included.
 
-Add [typescript/phaser.d.ts](https://github.com/photonstorm/phaser3-docs/blob/master/typescript/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
-
-Eventually these definitions will move into the main phaser repo.
+Add, e.g., [node_modules/phaser/types/phaser.d.ts](https://github.com/photonstorm/phaser/blob/master/types/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
 
 ### How can I fix errors in the TypeScript definitions?
 
@@ -103,13 +101,15 @@ Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Cor
 
 ### How do I make a high-resolution canvas?
 
-Pass a `resolution` value larger than 1 in the game config.
+In v3.15, pass a `resolution` value larger than 1 in the game config.
+
+Since v3.16, [`resolution` is unsupported](https://github.com/photonstorm/phaser/issues/4417).
 
 ### How do I use high-resolution text / Why is my text blurry?
 
 ### How do I scale/resize the game canvas?
 
-Since v3.16.0, use the [Scale Manager](https://photonstorm.github.io/phaser3-docs/Phaser.Scale.ScaleManager.html).
+Since v3.16, use the [Scale Manager](https://photonstorm.github.io/phaser3-docs/Phaser.Scale.ScaleManager.html).
 
 - [Scale Manager examples](https://labs.phaser.io/index.html?dir=scalemanager/).
 
@@ -190,7 +190,7 @@ Scenes run _method hooks_ and can listen to their own events as well.
 
 The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
 
-The [make methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectCreator.html) use configuration objects and register the new object with the scene only if specified, or by default, depending on the method. You might always pass an `add`/`addToScene` value to avoid confusion.
+The [make methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectCreator.html) use configuration objects and register the new object with the scene **only if specified, or by default, depending on the method**. You might always pass an `add`/`addToScene` value to avoid confusion.
 
 ### Can I use just one scene?
 
@@ -248,7 +248,7 @@ Yes.
 
 Phaser 3's display list is flat, so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
 
-Blitters and particle managers can shift-transform their children (bobs and particle emitters).
+Blitters and particle managers can affect the positions of their children (bobs and particle emitters).
 
 ### How do I extend a game object?
 
@@ -257,6 +257,10 @@ You can use the traditional ES5 form, the Phaser.Class helper, or ES6 classes.
 The most common mistake is to add the instance to the scene incorrectly, or not at all. From the scene, you can call
 
     this.add.existing( new ExtendedObject(this, /* ... */) );
+
+or from the class
+
+    this.scene.add.existing(this);
 
 For a physics-enabled game object, use the physics plugin's `existing` method as well.
 
@@ -300,13 +304,15 @@ Geometrically, no.
 
 _blocked_ is a collision with the world bounds, a tile, or a static body.
 
-_touching_ is any other collision or overlap.
+_touching_ is any other collision or overlap (but not _embedded_).
 
 ### Why do my tilemap tiles show small gaps/lines/seams?
 
 It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tileset image.
 
 ### What's a scene plugin?
+
+A scene plugin is attached to a scene and starts and stops with it.
 
 - [Phaser.Plugins.ScenePlugin](https://photonstorm.github.io/phaser3-docs/Phaser.Plugins.ScenePlugin.html)
 
