@@ -138,7 +138,7 @@ Getting started, the essentials are:
 
 A few tools can be especially helpful for games:
 
-- Conditional breakpoints (especially [Safari](https://support.apple.com/guide/safari-developer/add-conditions-to-javascript-breakpoints-devcd99a550f/mac)).
+- Conditional breakpoints (especially [Safari](https://webkit.org/blog/5435/breakpoint-options/)).
 - [Canvas inspector (Safari)](https://webkit.org/blog/8452/canvas-debugging/)
 - [Canvas debugger (Firefox)](https://hacks.mozilla.org/2014/03/introducing-the-canvas-debugger-in-firefox-developer-tools/)
 - [Web Audio Editor (Firefox)](https://developer.mozilla.org/en-US/docs/Tools/Web_Audio_Editor)
