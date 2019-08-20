@@ -153,7 +153,9 @@ If `this` is involved, you've likely made a scope error: either accessing an und
 
 ### How do I ask for help?
 
-[Ask questions the smart way](http://www.catb.org/~esr/faqs/smart-questions.html#asking).
+Clearly describe your original problem, e.g., what you expect to happen and what happens instead.
+
+If there is an error message, include the error message and trace.
 
 ### Why is my game slow?
 
@@ -186,7 +188,7 @@ Scenes run _method hooks_ and can listen to their own events as well.
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
 - If you pass a callback that uses `this`, you must also pass a callback context. Pass `this` if you want to keep the scene context.
 
-### What's the difference between the add.* and make.* methods?
+### What's the difference between a scene's `add` and `make` methods?
 
 The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
 
@@ -246,9 +248,9 @@ Yes.
 
 ### How do I add a child sprite?
 
-Phaser 3's display list is flat, so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
+Phaser 3's display list is flat (mostly), so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
 
-Blitters and particle managers can affect the positions of their children (bobs and particle emitters).
+Blitters and particle managers can shift the positions of their children (bobs and particle emitters).
 
 ### How do I extend a game object?
 
