@@ -276,7 +276,7 @@ You can also write your own [factory method](https://photonstorm.github.io/phase
 
 ### How do I run a game object's `update` method automatically?
 
-- Bind to the scene's `update` event; or
+- Bind the method to the scene's `update` event (you must also unbind it!); or
 - Add the game object to a group and set the group's `runChildUpdate`; or
 - [Use a plugin](https://github.com/samme/phaser-plugin-update)
 
