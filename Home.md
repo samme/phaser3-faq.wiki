@@ -26,12 +26,7 @@ Probably Phaser 3, especially if you're new to both of them.
 
 Phaser 3 doesn't have
 
-- [video](https://github.com/photonstorm/phaser/issues/4133)
 - [Creature animations](https://github.com/photonstorm/phaser/issues/3640)
-- [Spine animations](https://github.com/photonstorm/phaser/issues/4211) ([in progress](http://labs.phaser.io/index.html?dir=spine/))
-
-Phaser 3 probably won't have
-
 - Box2D physics
 - P2 physics
 
@@ -42,7 +37,7 @@ See
 
 ### Will Phaser 2 code work in Phaser 3?
 
-No. Many of the concepts, interfaces, and methods are similar, but you can't take code from one to the other.
+No. Some of the concepts, interfaces, and methods are similar, but you can't take code from one to the other.
 
 ### Does Phaser 3 use [PixiJS](http://www.pixijs.com)?
 
@@ -54,7 +49,7 @@ There's no particular requirement, except one HTML file that loads the Phaser li
 
 ### How can I split my code into separate modules?
 
-You'll need a bundler such as [browserify](http://browserify.org), [brunch](http://brunch.io), [parcel](https://parceljs.org), or [webpack](https://webpack.js.org). Most of those tools can also transpile.
+Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org). Most of those tools can also transpile.
 
 ### Can I use ES6?
 
@@ -85,7 +80,7 @@ Check the [examples](http://labs.phaser.io).
 ### How can I make a game object stay the same size when the camera zooms?
 
 - Create a second camera and split your game objects between it and the main camera, using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor) (this is a bit of a pain); or
-- Create a second scene atop the first
+- Create a second scene atop the first.
 
 ### How do I pause/resume the game?
 
@@ -119,7 +114,16 @@ Set `antialias: false` or `pixelArt: true` in your game config. You don't need t
 
 - [Round pixels changes](https://github.com/photonstorm/phaser/blob/master/CHANGELOG.md#round-pixels-changes)
 
+### I tried to run my Phaser game and all I see is a blank page/black canvas.
+
+Open the browser console.
+
 ### How do I fix/debug my game?
+
+- Open the console. Read errors and warnings.
+- Expand error stack traces. Find the last point your own code was involved.
+- Break on exceptions. Examine values in the debugger.
+- If the problem isn't in the paused function, step backwards through the call stack and find it.
 
 Use Phaser's debugging tools:
 
@@ -130,12 +134,6 @@ Use Phaser's API documentation.
 
 Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). (You don't have to use Chrome; most of these are similar across the main browsers.)
 
-Getting started, the essentials are:
-
-- Open the console and read errors and warnings.
-- Expand error stack traces. Find the last point your own code was involved.
-- Break on exceptions and examine values in the debugger.
-
 A few tools can be especially helpful for games:
 
 - Conditional breakpoints (especially [Safari](https://webkit.org/blog/5435/breakpoint-options/)).
@@ -145,7 +143,7 @@ A few tools can be especially helpful for games:
 
 ### Cannot read property '_property_' of undefined / undefined is not an object
 
-You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined), which is impossible.
+You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined), which is impossible (`undefined` has no properties).
 
 You need to find the expression that evaluated to undefined. Firefox and Safari give more helpful error messages in this respect.
 
@@ -153,7 +151,7 @@ If `this` is involved, you've likely made a scope error: either accessing an und
 
 ### How do I ask for help?
 
-Clearly describe your original problem, e.g., what you expect to happen and what happens instead.
+Clearly describe your original problem, e.g., what you expect to happen and what happens instead. 
 
 If there is an error message, include the error message and trace.
 
@@ -164,8 +162,8 @@ Use your browser's Profile/Timeline tool to identify bottlenecks.
 Generally, it depends, but:
 
 - Combine images into atlases/spritesheets
-- Render same-texture objects consecutively (by keeping them adjacent on the display list)
-- Reduce the number/complexity of Graphics objects
+- Render same-texture and same-blend-mode objects consecutively (by keeping them adjacent on the display list)
+- Reduce the use of nested Containers, complex Graphics, or Text
 - Reduce texture dimensions
 - Reduce game canvas dimensions
 
@@ -250,7 +248,7 @@ Yes.
 
 Phaser 3's display list is flat (mostly), so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
 
-Blitters and particle managers can shift the positions of their children (bobs and particle emitters).
+Blitters and particle managers act like simple containers for their children (bobs and particle emitters).
 
 ### How do I extend a game object?
 
@@ -273,6 +271,8 @@ When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser
 You can also write your own [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and call it, or register your game object with the plugin manager.
 
 - [custom game object, with registerGameObject()](http://labs.phaser.io/edit.html?src=src\plugins\custom%20game%20object.js)
+- [extending Arcade Sprite](http://labs.phaser.io/view.html?src=src/physics/arcade/extending%20arcade%20sprite.js)
+- [custom Sprite class, ES6](http://labs.phaser.io/view.html?src=src/game%20objects/sprites/custom%20sprite%20class%20ES6.js)
 
 ### How do I run a game object's `update` method automatically?
 
@@ -302,11 +302,15 @@ Impact Physics is similar. You'll probably use it only if you're already familia
 
 Geometrically, no.
 
+### Can I give a sprite more than one Arcade Physics body?
+
+No.
+
 ### What's the difference between an Arcade Physics body's _blocked_ and _touching_?
 
-_blocked_ is a collision with the world bounds, a tile, or a static body.
+_blocked_ is a collision/overlap with the world bounds, a tile, or a static body. 
 
-_touching_ is any other collision or overlap (but not _embedded_).
+_touching_ is a collision/overlap between two bodies (but not _embedded_).
 
 ### Why do my tilemap tiles show small gaps/lines/seams?
 
@@ -319,6 +323,8 @@ A scene plugin is attached to a scene and starts and stops with it.
 - [Phaser.Plugins.ScenePlugin](https://photonstorm.github.io/phaser3-docs/Phaser.Plugins.ScenePlugin.html)
 
 ### What's a global plugin?
+
+A scene plugin is attached to the game.
 
 - [Phaser.Plugins.BasePlugin](https://photonstorm.github.io/phaser3-docs/Phaser.Plugins.BasePlugin.html)
 
