@@ -4,6 +4,7 @@
 - [Getting started with Phaser 3](https://phaser.io/tutorials/getting-started-phaser3)
 - [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
 - [Examples](http://labs.phaser.io)
+- [Notes of Phaser 3](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/)
 - [API docs](https://photonstorm.github.io/phaser3-docs/index.html)
 - [Source code](https://github.com/photonstorm/phaser/tree/master/src)
 
@@ -37,7 +38,7 @@ See
 
 ### Will Phaser 2 code work in Phaser 3?
 
-No. Some of the concepts, interfaces, and methods are similar, but you can't take code from one to the other.
+No.
 
 ### Does Phaser 3 use [PixiJS](http://www.pixijs.com)?
 
@@ -60,6 +61,8 @@ Yes. If you're publishing a game for general use, you'll need a transpiler.
 Since v3.17.0, Phaser's declaration file is included.
 
 Add, e.g., [node_modules/phaser/types/phaser.d.ts](https://github.com/photonstorm/phaser/blob/master/types/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
+
+- [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
 
 ### How can I fix errors in the TypeScript definitions?
 
@@ -88,7 +91,7 @@ Call [pause](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugi
 
 ### How do I stop the game from pausing when switching tabs/applications?
 
-This is not a true game pause but the browser suspending the page, which necessarily halts halt the update loop.
+This is not a true game pause but the browser suspending the page, which necessarily halts the update loop.
 
 Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:BLUR), [FOCUS](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:FOCUS), [HIDDEN](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:HIDDEN), and [VISIBLE](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:VISIBLE) to respond to these changes.
 
@@ -130,7 +133,7 @@ Use Phaser's debugging tools:
 - Physics drawing
 - Tilemap layer drawing
 
-Use Phaser's API documentation.
+Check your code against Phaser's API documentation.
 
 Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). (You don't have to use Chrome; most of these are similar across the main browsers.)
 
@@ -151,7 +154,7 @@ If `this` is involved, you've likely made a scope error: either accessing an und
 
 ### How do I ask for help?
 
-Clearly describe your original problem, e.g., what you expect to happen and what happens instead. 
+Clearly describe your original problem, e.g., what you expect to happen and what happens instead. Remember no one else knows how your game is supposed to work or what's it's supposed to look like.
 
 If there is an error message, include the error message and trace.
 
@@ -210,7 +213,7 @@ For simple games, yes. Most of the examples are written this way.
 
 ### What happens when I stop/restart a scene?
 
-When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed. The scene plugins shut down and clear their own data (input events, time events, tweens, etc.). The scene's event handlers are **not** cleared. The scene becomes inactive and invisible.
+When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed (unlinked). The scene plugins shut down and clear their own data (input events, time events, tweens, etc.). The scene's event handlers are **not** cleared. The scene becomes inactive and invisible.
 
 When you restart a scene, it's stopped and then started again, calling `init()`, `preload()`, and `create()`.
 
