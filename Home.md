@@ -182,6 +182,7 @@ Scenes run _method hooks_ and can listen to their own events as well.
 - [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
 - [Let's talk about scenes](https://github.com/jdotrjs/phaser-guides/blob/master/Basics/Part3.md)
 - [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
+- [Scenes examples](http://phaser.io/examples/v3/category/scenes)
 
 ### How do I use `this` in a scene?
 
