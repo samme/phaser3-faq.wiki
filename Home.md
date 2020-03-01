@@ -30,6 +30,7 @@ Phaser 3 doesn't have
 - [Creature animations](https://github.com/photonstorm/phaser/issues/3640)
 - Box2D physics
 - P2 physics
+- Impact physics (soon)
 
 See
 
@@ -121,6 +122,14 @@ Set `antialias: false` or `pixelArt: true` in your game config. You don't need t
 
 Open the browser console.
 
+### Why do I get the warning _The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page_?
+
+This is normal when using Phaser with Web Audio in Chrome. By itself it doesn't signify a problem. Phaser will automatically resume the audio context when the user clicks/taps. Sound may be muted before that, though.
+
+If your game doesn't use sound, disable it and you won't see the warning:
+
+    { audio: { noAudio: true } }
+
 ### How do I fix/debug my game?
 
 - Open the console. Read errors and warnings.
@@ -130,12 +139,13 @@ Open the browser console.
 
 Use Phaser's debugging tools:
 
-- Physics drawing
-- Tilemap layer drawing
+- Arcade Physics debug
+- Matter Physics debug
+- `renderDebug()` for tilemap layers
 
 Check your code against Phaser's API documentation.
 
-Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). (You don't have to use Chrome; most of these are similar across the main browsers.)
+Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). You don't have to use Chrome; most of these are similar across the main browsers.
 
 A few tools can be especially helpful for games:
 
@@ -186,7 +196,7 @@ Scenes run _method hooks_ and can listen to their own events as well.
 
 ### How do I use `this` in a scene?
 
-- Within a scene's method hooks (init, preload, create, update), `this` is [the current scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
+- Within a scene's method hooks (init, preload, create, update), `this` is [the scene itself](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
 - If you pass a callback that uses `this`, you must also pass a callback context. Pass `this` if you want to keep the scene context.
 
