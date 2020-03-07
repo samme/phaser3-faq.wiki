@@ -55,13 +55,13 @@ Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.
 
 ### Can I use ES6?
 
-Yes. If you're publishing a game for general use, you'll need a transpiler.
+Yes. If you're publishing a game for general use, you should probably transpile it.
 
 ### How do I use Phaser with TypeScript?
 
 Since v3.17.0, Phaser's declaration file is included.
 
-Add, e.g., [node_modules/phaser/types/phaser.d.ts](https://github.com/photonstorm/phaser/blob/master/types/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
+It's usually found automatically, but if it's not, you can add [node_modules/phaser/types/phaser.d.ts](https://github.com/photonstorm/phaser/blob/master/types/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
 
 - [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
 
@@ -128,7 +128,7 @@ This is normal when using Phaser with Web Audio in Chrome. By itself it doesn't 
 
 If your game doesn't use sound, disable it and you won't see the warning:
 
-    { audio: { noAudio: true } }
+    new Phaser.Game({ audio: { noAudio: true } });
 
 ### How do I fix/debug my game?
 
@@ -164,7 +164,7 @@ If `this` is involved, you've likely made a scope error: either accessing an und
 
 ### How do I ask for help?
 
-Clearly describe your original problem, e.g., what you expect to happen and what happens instead. Remember no one else knows how your game is supposed to work or what's it's supposed to look like.
+Clearly describe your original problem, e.g., what you expect to happen and what happens instead. Remember no one else knows how your game is supposed to work or what it's supposed to look like.
 
 If there is an error message, include the error message and trace.
 
