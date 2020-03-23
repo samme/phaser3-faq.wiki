@@ -136,6 +136,7 @@ If your game doesn't use sound, disable it and you won't see the warning:
 - Expand error stack traces. Find the last point your own code was involved.
 - Break on exceptions. Examine values in the debugger.
 - If the problem isn't in the paused function, step backwards through the call stack and find it.
+- Don't use the minified script (`phaser.min.js`) during development; the traces are hard to read. Use `phaser.js` instead.
 
 Use Phaser's debugging tools:
 
