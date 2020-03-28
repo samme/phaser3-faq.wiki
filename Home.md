@@ -128,7 +128,9 @@ This is normal when using Phaser with Web Audio in Chrome. By itself it doesn't 
 
 If your game doesn't use sound, disable it and you won't see the warning:
 
-    new Phaser.Game({ audio: { noAudio: true } });
+```js
+new Phaser.Game({ audio: { noAudio: true } });
+```
 
 ### How do I fix/debug my game?
 
@@ -143,8 +145,9 @@ Use Phaser's debugging tools:
 - Arcade Physics debug
 - Matter Physics debug
 - `renderDebug()` for tilemap layers
+- [enableDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Input.InputPlugin.html#enableDebug) for input hit areas
 
-Check your code against Phaser's API documentation.
+Check your code against [Phaser's API documentation](https://photonstorm.github.io/phaser3-docs/).
 
 Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). You don't have to use Chrome; most of these are similar across the main browsers.
 
@@ -165,7 +168,7 @@ If `this` is involved, you've likely made a scope error: either accessing an und
 
 ### How do I ask for help?
 
-Clearly describe your original problem, e.g., what you expect to happen and what happens instead. Remember no one else knows how your game is supposed to work or what it's supposed to look like.
+Clearly describe your original problem, e.g., what you expect to happen and what happens instead. Remember **only you know how your game is supposed to work and what it's supposed to look like**.
 
 If there is an error message, include the error message and trace.
 
@@ -264,6 +267,10 @@ Yes.
 Phaser 3's display list is flat (mostly), so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
 
 Blitters and particle managers act like simple containers for their children (bobs and particle emitters).
+
+### Can I nest containers?
+
+Yes.
 
 ### How do I extend a game object?
 
