@@ -45,11 +45,21 @@ No.
 
 No.
 
+### Which Phaser am I using?
+
+Look in the browser console after creating a game, or in `Phaser.VERSION`.
+
+### Which web server should I use (on my own computer)?
+
+There are [many](https://gist.github.com/willurd/5720255 "Big list of http static server one-liners") and you may have some already installed.
+
+If you already have [Node](https://nodejs.org/en/)/npm, then [http-server](https://www.npmjs.com/package/http-server) is easy.
+
 ### How should I organize my project?
 
 There's no particular requirement, except one HTML file that loads the Phaser library and your own game script.
 
-### How can I split my code into separate modules?
+### How can I code in modules?
 
 Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org). Most of those tools can also transpile.
 
@@ -83,6 +93,7 @@ Check the [examples](http://labs.phaser.io).
 
 ### How can I make a game object stay the same size when the camera zooms?
 
+- Scale the object by the camera zoom; or
 - Create a second camera and split your game objects between it and the main camera, using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor) (this is a bit of a pain); or
 - Create a second scene atop the first.
 
