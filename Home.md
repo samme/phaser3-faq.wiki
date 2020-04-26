@@ -1,11 +1,11 @@
 ### How do I learn Phaser?
 
-- [Phaser README](https://github.com/photonstorm/phaser/blob/master/README.md)
+- [Learn Phaser](https://phaser.io/learn)
 - [Getting started with Phaser 3](https://phaser.io/tutorials/getting-started-phaser3)
 - [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
 - [Examples](http://labs.phaser.io)
 - [Notes of Phaser 3](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/)
-- [API docs](https://photonstorm.github.io/phaser3-docs/index.html)
+- [API reference](https://photonstorm.github.io/phaser3-docs/index.html)
 - [Source code](https://github.com/photonstorm/phaser/tree/master/src)
 
 ### I'm new to web development
