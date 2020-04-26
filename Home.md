@@ -155,7 +155,7 @@ Use Phaser's debugging tools:
 
 - Arcade Physics debug
 - Matter Physics debug
-- `renderDebug()` for tilemap layers
+- [renderDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Tilemaps.Tilemap.html#renderDebug) for tilemap layers
 - [enableDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Input.InputPlugin.html#enableDebug) for input hit areas
 
 Check your code against [Phaser's API documentation](https://photonstorm.github.io/phaser3-docs/).
