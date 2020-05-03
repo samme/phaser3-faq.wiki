@@ -158,6 +158,7 @@ Use Phaser's debugging tools:
 - [renderDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Tilemaps.Tilemap.html#renderDebug) for tilemap layers
 - [enableDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Input.InputPlugin.html#enableDebug) for input hit areas
 
+Use [a plugin](https://github.com/samme/phaser-plugin-debug-draw "Debug Draw Plugin for Phaser 3").
 Check your code against [Phaser's API documentation](https://photonstorm.github.io/phaser3-docs/).
 
 Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). You don't have to use Chrome; most of these are similar across the main browsers.
