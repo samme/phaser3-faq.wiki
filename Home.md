@@ -1,12 +1,7 @@
 ### How do I learn Phaser?
 
 - [Learn Phaser](https://phaser.io/learn)
-- [Getting started with Phaser 3](https://phaser.io/tutorials/getting-started-phaser3)
-- [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
-- [Examples](http://labs.phaser.io)
 - [Notes of Phaser 3](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/)
-- [API reference](https://photonstorm.github.io/phaser3-docs/index.html)
-- [Source code](https://github.com/photonstorm/phaser/tree/master/src)
 
 ### I'm new to web development
 
@@ -17,9 +12,15 @@
 - [A re-introduction to JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript)
 - [JavaScript guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 
-### I know JavaScript but I've never made a game before
+### I know JavaScript but I've never made a game before / I've made a game before but I've never used Phaser
 
 - [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
+
+### Can Phaser do (something) / How can I do (something) with Phaser?
+
+Study the [examples](http://labs.phaser.io).
+
+### How do I use the API Reference?
 
 ### Should I use Phaser 3 or Phaser 2/CE?
 
@@ -86,10 +87,6 @@ Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format.
 ### How do I use Phaser with [webpack](https://webpack.js.org)?
 
 [phaser3-project-template](https://github.com/photonstorm/phaser3-project-template) is a simple configuration, and there are others.
-
-### Can Phaser do (something) / How can I do (something) with Phaser?
-
-Check the [examples](http://labs.phaser.io).
 
 ### How can I make a game object stay the same size when the camera zooms?
 
@@ -246,7 +243,7 @@ For simple games, yes. Most of the examples are written this way.
 
 ### What happens when I stop/restart a scene?
 
-When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed (unlinked). The scene plugins shut down and clear their own data (input events, time events, tweens, etc.). The scene's event handlers are **not** cleared. The scene becomes inactive and invisible.
+When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed (unlinked). The scene plugins (clock, input, physics, tweens) shut down and clear their own data and event handlers. The scene's own event handlers are **not** cleared. The scene becomes inactive and invisible.
 
 When you restart a scene, it's stopped and then started again, calling `init()`, `preload()`, and `create()`.
 
@@ -289,6 +286,8 @@ Blitters and particle managers act like simple containers for their children (bo
 ### Can I nest containers?
 
 Yes.
+
+### Can I mask a game object in a container?
 
 ### How do I extend a game object?
 
