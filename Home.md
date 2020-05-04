@@ -2,6 +2,10 @@
 
 - [Learn Phaser](https://phaser.io/learn)
 - [Notes of Phaser 3](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/)
+- [Examples][examples]
+- [API Reference](https://photonstorm.github.io/phaser3-docs/index.html)
+
+And see next questions.
 
 ### I'm new to web development
 
@@ -21,6 +25,8 @@
 Study the [examples](http://labs.phaser.io).
 
 ### How do I use the API Reference?
+
+Start at [new Phaser.Game()](https://photonstorm.github.io/phaser3-docs/Phaser.Game.html#Game) or the **Scene** menu.
 
 ### Should I use Phaser 3 or Phaser 2/CE?
 
@@ -42,6 +48,10 @@ See
 
 No.
 
+### Should I convert this Phaser 2 project/tutorial to Phaser 3?
+
+Probably not, especially if you're new to Phaser 3.
+
 ### Does Phaser 3 use [PixiJS](http://www.pixijs.com)?
 
 No.
@@ -54,7 +64,13 @@ Look in the browser console after creating a game, or in `Phaser.VERSION`.
 
 There are [many](https://gist.github.com/willurd/5720255 "Big list of http static server one-liners") and you may have some already installed.
 
-If you already have [Node](https://nodejs.org/en/)/npm, then [http-server](https://www.npmjs.com/package/http-server) is easy.
+If you already have [Node](https://nodejs.org/en/)/npm, then [http-server](https://www.npmjs.com/package/http-server) is an easy method. Install once with
+
+    npm i -g http-server
+
+Then run in your project directory:
+
+    http-server . -c-1 --open
 
 ### How should I organize my project?
 
@@ -62,7 +78,7 @@ There's no particular requirement, except one HTML file that loads the Phaser li
 
 ### How can I code in modules?
 
-Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org). Most of those tools can also transpile.
+Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org).
 
 ### Can I use ES6?
 
@@ -76,13 +92,11 @@ It's usually found automatically, but if it's not, you can add [node_modules/pha
 
 - [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
 
-### How can I fix errors in the TypeScript definitions?
+### How can I fix errors in the [API docs](https://photonstorm.github.io/phaser3-docs/index.html) or TypeScript definitions?
 
-[Add an issue](https://github.com/photonstorm/phaser/issues) or (better yet) make a [pull request](https://github.com/photonstorm/phaser/pulls).
+Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format and generates the TypeScript definitions from them for each release.
 
-### How can I fix errors/omissions in the [API docs](https://photonstorm.github.io/phaser3-docs/index.html)?
-
-Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format. 
+- [TypeScript definitions](https://github.com/photonstorm/phaser/blob/master/README.md#typescript-definitions)
 
 ### How do I use Phaser with [webpack](https://webpack.js.org)?
 
@@ -105,6 +119,10 @@ This is not a true game pause but the browser suspending the page, which necessa
 Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:BLUR), [FOCUS](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:FOCUS), [HIDDEN](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:HIDDEN), and [VISIBLE](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:VISIBLE) to respond to these changes.
 
 [setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout) calls may run as often as once per second while in the background, depending on the browser. [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) can run more frequently. 
+
+### How does AUTO choose the renderer?
+
+It chooses WebGL if the device appears to support it and Canvas ('2d') otherwise.
 
 ### How do I make a high-resolution canvas?
 
@@ -130,81 +148,11 @@ Set `antialias: false` or `pixelArt: true` in your game config. You don't need t
 
 Open the browser console.
 
-### Why do I get the warning _The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page_?
-
-This is normal when using Phaser with Web Audio in Chrome. By itself it doesn't signify a problem. Phaser will automatically resume the audio context when the user clicks/taps. Sound may be muted before that, though.
-
-If your game doesn't use sound, disable it and you won't see the warning:
-
-```js
-new Phaser.Game({ audio: { noAudio: true } });
-```
-
-### How do I fix/debug my game?
-
-- Open the console. Read errors and warnings.
-- Expand error stack traces. Find the last point your own code was involved.
-- Break on exceptions. Examine values in the debugger.
-- If the problem isn't in the paused function, step backwards through the call stack and find it.
-- Don't use the minified script (`phaser.min.js`) during development; the traces are hard to read. Use `phaser.js` instead.
-
-Use Phaser's debugging tools:
-
-- Arcade Physics debug
-- Matter Physics debug
-- [renderDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Tilemaps.Tilemap.html#renderDebug) for tilemap layers
-- [enableDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Input.InputPlugin.html#enableDebug) for input hit areas
-
-Use a plugin:
-
-- [Debug Body Colors Plugin](https://github.com/samme/phaser-plugin-debug-body-colors) for Arcade Physics
-- [Debug Draw Plugin](https://github.com/samme/phaser-plugin-debug-draw)
-- [Scene Watcher Plugin](https://github.com/samme/phaser-plugin-scene-watcher)
-
-Check your code against [Phaser's API documentation](https://photonstorm.github.io/phaser3-docs/).
-
-Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). You don't have to use Chrome; most of these are similar across the main browsers.
-
-A few tools can be especially helpful for games:
-
-- Conditional breakpoints (especially [Safari](https://webkit.org/blog/5435/breakpoint-options/)).
-- [Canvas inspector (Safari)](https://webkit.org/blog/8452/canvas-debugging/)
-- [Canvas debugger (Firefox)](https://hacks.mozilla.org/2014/03/introducing-the-canvas-debugger-in-firefox-developer-tools/)
-- [Web Audio Editor (Firefox)](https://developer.mozilla.org/en-US/docs/Tools/Web_Audio_Editor)
-
-### Cannot read property '_property_' of undefined / undefined is not an object / undefined is not a function
-
-You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined), which is impossible (`undefined` has no properties).
-
-You need to find the expression that evaluated to undefined. Firefox and Safari give more helpful error messages in this respect.
-
-If `this` is involved, you've likely made a scope error: either accessing an undefined scope (this === undefined) or a scope different from the object you're expecting (so missing the named property).
-
-### How do I ask for help?
-
-Clearly describe your original problem, e.g., **what you expect to happen and what happens instead**. Remember only you know how your game is supposed to work and what it's supposed to look like.
-
-If there is an error message, include the error message and trace.
-
-### Why is my game slow?
-
-Use your browser's Profile/Timeline tool to identify bottlenecks.
-
-Generally, it depends, but:
-
-- Combine images into atlases/spritesheets
-- Render same-texture and same-blend-mode objects consecutively (by keeping them adjacent on the display list)
-- Reduce the use of nested Containers, complex Graphics, or Text
-- Reduce texture dimensions
-- Reduce game canvas dimensions
-
 ### How do scenes work?
 
-A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) is responsible for updating and displaying its own game objects. It also runs its own set of plugins.
+A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) adds and updates its own game objects and runs its own systems (plugins), independently of other scenes. It has its own life cycle (start, preload, create, update, shutdown), method hooks, and events.
 
-By default, Phaser adds all the scenes you specify and starts only the first one. It can also run and display several scenes at once.
-
-Scenes run _method hooks_ and can listen to their own events as well.
+By default, Phaser **adds** all the scenes you give it and **starts** only the first one. It can also run several scenes at once.
 
 - [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
 - [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
@@ -218,12 +166,6 @@ Scenes run _method hooks_ and can listen to their own events as well.
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
 - If you pass a callback that uses `this`, **you must also pass a callback context**. Pass `this` if you want to keep the scene context.
 - If you pass a callback that doesn't use `this`, you don't need to pass a callback context.
-
-### What's the difference between a scene's `add` and `make` methods?
-
-The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
-
-The [make methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectCreator.html) use configuration objects and register the new object with the scene **only if specified, or by default, depending on the method**. You might always pass an `add`/`addToScene` value to avoid confusion.
 
 ### Can I use just one scene?
 
@@ -246,6 +188,12 @@ For simple games, yes. Most of the examples are written this way.
 When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed (unlinked). The scene plugins (clock, input, physics, tweens) shut down and clear their own data and event handlers. The scene's own event handlers are **not** cleared. The scene becomes inactive and invisible.
 
 When you restart a scene, it's stopped and then started again, calling `init()`, `preload()`, and `create()`.
+
+### What's the difference between a scene's `add` and `make` methods?
+
+The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
+
+The [make methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectCreator.html) use configuration objects and register the new object with the scene **only if specified, or by default, depending on the method**. You might always pass an `add`/`addToScene` value to avoid confusion.
 
 ### Why don't my assets load?
 
@@ -355,20 +303,93 @@ _touching_ is a collision/overlap between two bodies (but not _embedded_).
 
 It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tileset image.
 
-### What's a scene plugin?
+### Why do I get the warning _The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page_?
 
-A scene plugin is attached to a scene and starts and stops with it.
+This is normal when using Phaser with Web Audio in Chrome. By itself it doesn't signify a problem. Phaser will automatically resume the audio context when the user clicks/taps. Sound may be muted before that, though.
 
-- [Phaser.Plugins.ScenePlugin](https://photonstorm.github.io/phaser3-docs/Phaser.Plugins.ScenePlugin.html)
+If your game doesn't use sound, disable it and you won't see the warning:
 
-### What's a global plugin?
+```js
+new Phaser.Game({ audio: { noAudio: true } });
+```
 
-A scene plugin is attached to the game.
+### How do I fix/debug my game?
 
-- [Phaser.Plugins.BasePlugin](https://photonstorm.github.io/phaser3-docs/Phaser.Plugins.BasePlugin.html)
+- Open the console. Read errors and warnings.
+- Expand error stack traces. Find the last point your own code was involved.
+- Break on exceptions. Examine values in the debugger.
+- If the problem isn't in the paused function, step backwards through the call stack and find it.
+- Don't use the minified script (`phaser.min.js`) during development; the traces are hard to read. Use `phaser.js` instead.
+
+Use Phaser's debugging tools:
+
+- Arcade Physics debug
+- Matter Physics debug
+- [renderDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Tilemaps.Tilemap.html#renderDebug) for tilemap layers
+- [enableDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Input.InputPlugin.html#enableDebug) for input hit areas
+
+Use a plugin:
+
+- [Debug Body Colors Plugin](https://github.com/samme/phaser-plugin-debug-body-colors) for Arcade Physics
+- [Debug Draw Plugin](https://github.com/samme/phaser-plugin-debug-draw)
+- [Scene Watcher Plugin](https://github.com/samme/phaser-plugin-scene-watcher)
+
+Check your code against [Phaser's API documentation](https://photonstorm.github.io/phaser3-docs/).
+
+Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). You don't have to use Chrome; most of these are similar across the main browsers.
+
+A few tools can be especially helpful for games:
+
+- Conditional breakpoints (especially [Safari](https://webkit.org/blog/5435/breakpoint-options/)).
+- [Canvas inspector (Safari)](https://webkit.org/blog/8452/canvas-debugging/)
+- [Canvas debugger (Firefox)](https://hacks.mozilla.org/2014/03/introducing-the-canvas-debugger-in-firefox-developer-tools/)
+- [Web Audio Editor (Firefox)](https://developer.mozilla.org/en-US/docs/Tools/Web_Audio_Editor)
+
+### Cannot read property '_property_' of undefined / undefined is not an object / undefined is not a function
+
+You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined), which is impossible (`undefined` has no properties).
+
+You need to find the expression that evaluated to undefined. Firefox and Safari give more helpful error messages in this respect.
+
+If `this` is involved, you've likely made a scope error: either accessing an undefined scope (this === undefined) or a scope different from the object you're expecting (so missing the named property).
+
+### How do I ask for help?
+
+Help people help you. :)
+
+Clearly describe your original problem, e.g., **what you expect to happen and what happens instead**. Remember only you know how your game is supposed to work and what it's supposed to look like.
+
+Provide a runnable example or the minimal code to produce the problem.
+
+If there is an error message, include the error message and trace.
+
+_I want to X but it doesn't work_, by itself, is not a good way to ask for help.
+
+### Why doesn't my question get answered?
+
+Possibly:
+
+- It's not clear what you're asking
+- You haven't given enough information
+- The code is too long/complex to assess
+- People who know the answer haven't seen your question yet
+
+### Why is my game slow?
+
+Use your browser's Profile/Timeline tool to identify bottlenecks.
+
+Generally, it depends, but:
+
+- Combine images into atlases/spritesheets
+- Render same-texture and same-blend-mode objects consecutively (by keeping them adjacent on the display list)
+- Reduce the use of nested Containers, complex Graphics, or Text
+- Reduce texture dimensions
+- Reduce game canvas dimensions
 
 ### Where can I publish my game (for free)?
 
 On [itch.io](https://itch.io/docs/creators/faq) ([cli](https://itch.io/docs/butler/)) or [GitHub Pages](https://pages.github.com) or [Surge](https://surge.sh/pricing).
 
 [Node-based apps](https://devcenter.heroku.com/articles/deploying-nodejs) can be deployed on [Heroku](https://www.heroku.com/pricing).
+
+[examples]: http://labs.phaser.io
