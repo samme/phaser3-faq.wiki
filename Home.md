@@ -158,7 +158,12 @@ Use Phaser's debugging tools:
 - [renderDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Tilemaps.Tilemap.html#renderDebug) for tilemap layers
 - [enableDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Input.InputPlugin.html#enableDebug) for input hit areas
 
-Use [a plugin](https://github.com/samme/phaser-plugin-debug-draw "Debug Draw Plugin for Phaser 3").
+Use a plugin:
+
+- [Debug Body Colors Plugin](https://github.com/samme/phaser-plugin-debug-body-colors) for Arcade Physics
+- [Debug Draw Plugin](https://github.com/samme/phaser-plugin-debug-draw)
+- [Scene Watcher Plugin](https://github.com/samme/phaser-plugin-scene-watcher)
+
 Check your code against [Phaser's API documentation](https://photonstorm.github.io/phaser3-docs/).
 
 Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). You don't have to use Chrome; most of these are similar across the main browsers.
@@ -170,7 +175,7 @@ A few tools can be especially helpful for games:
 - [Canvas debugger (Firefox)](https://hacks.mozilla.org/2014/03/introducing-the-canvas-debugger-in-firefox-developer-tools/)
 - [Web Audio Editor (Firefox)](https://developer.mozilla.org/en-US/docs/Tools/Web_Audio_Editor)
 
-### Cannot read property '_property_' of undefined / undefined is not an object
+### Cannot read property '_property_' of undefined / undefined is not an object / undefined is not a function
 
 You tried to read a property from an [undefined value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined), which is impossible (`undefined` has no properties).
 
@@ -180,7 +185,7 @@ If `this` is involved, you've likely made a scope error: either accessing an und
 
 ### How do I ask for help?
 
-Clearly describe your original problem, e.g., what you expect to happen and what happens instead. Remember **only you know how your game is supposed to work and what it's supposed to look like**.
+Clearly describe your original problem, e.g., **what you expect to happen and what happens instead**. Remember only you know how your game is supposed to work and what it's supposed to look like.
 
 If there is an error message, include the error message and trace.
 
@@ -214,7 +219,8 @@ Scenes run _method hooks_ and can listen to their own events as well.
 
 - Within a scene's method hooks (init, preload, create, update), `this` is [the scene itself](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
-- If you pass a callback that uses `this`, you must also pass a callback context. Pass `this` if you want to keep the scene context.
+- If you pass a callback that uses `this`, **you must also pass a callback context**. Pass `this` if you want to keep the scene context.
+- If you pass a callback that doesn't use `this`, you don't need to pass a callback context.
 
 ### What's the difference between a scene's `add` and `make` methods?
 
