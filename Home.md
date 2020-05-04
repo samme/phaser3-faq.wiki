@@ -293,6 +293,10 @@ Geometrically, no.
 
 No.
 
+### How do I find out which sprite is colliding?
+
+Use the arguments in the [collision callback](https://photonstorm.github.io/phaser3-docs/global.html#ArcadePhysicsCallback).
+
 ### What's the difference between an Arcade Physics body's _blocked_ and _touching_?
 
 _blocked_ is a collision/overlap with the world bounds, a tile, or a static body. 
