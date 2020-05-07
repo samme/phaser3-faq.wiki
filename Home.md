@@ -151,6 +151,9 @@ Open the browser console.
 ### How do scenes work?
 
 A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) is like a self-contained "world" within the game. Every game has at least one scene. If you've used `preload()`, `create()`, or `update()`, then you've already used a scene.
+
+In multi-scene games, a scene can be a "screen", a menu, a level, or a window.
+
 - "What is a Scene?" etc. in [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
 - "Scene Updating and Rendering" etc. in [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
 - [Let's talk about scenes](https://github.com/jdotrjs/phaser-guides/blob/master/Basics/Part3.md)
@@ -168,6 +171,10 @@ A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) is like 
 
 For simple games, yes. Most of the examples are written this way.
 
+### When should I use different scenes?
+
+It depends, but if you want to pause it, start/restart it, or move it, it could be a scene.
+
 ### How do I switch scenes?
 
 `this.scene.start('key')` stops the current scene and starts another (named by 'key'). Using only `start`, you can move through scenes one at a time.
@@ -182,9 +189,17 @@ For simple games, yes. Most of the examples are written this way.
 
 ### What happens when I stop/restart a scene?
 
-When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed (unlinked). The scene plugins (clock, input, physics, tweens) shut down and clear their own data and event handlers. The scene's own event handlers are **not** cleared. The scene becomes inactive and invisible.
+When you stop a scene, the scene's display and update lists are emptied and the game objects they contained are destroyed (unlinked). The scene systems (clock, input, physics, tweens) shut down and clear their own data and event handlers. The scene's own event handlers are **not** cleared. The scene becomes inactive and invisible, but it's still there, and it can be started again.
 
 When you restart a scene, it's stopped and then started again, calling `init()`, `preload()`, and `create()`.
+
+### Why do I get errors when I restart a scene?
+
+Look at the error message and trace for clues.
+
+- Remove any scene event handlers (`this.events`) that reference game objects.
+- Reset your own state variables, if you have any, before restarting.
+- Avoid `setInterval` and `setTimeout`.
 
 ### What's the difference between a scene's `add` and `make` methods?
 
