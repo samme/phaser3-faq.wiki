@@ -303,6 +303,8 @@ _blocked_ is a collision/overlap with the world bounds, a tile, or a static body
 
 _touching_ is a collision/overlap between two bodies (but not _embedded_).
 
+- [blocked, touching, and embedded](http://phaser.io/examples/v3/view/physics/arcade/blocked-touching-and-embedded)
+
 ### Why do my tilemap tiles show small gaps/lines/seams?
 
 It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tileset image.
