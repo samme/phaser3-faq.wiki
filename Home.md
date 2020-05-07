@@ -154,6 +154,8 @@ A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) adds and
 
 By default, Phaser **adds** all the scenes you give it and **starts** only the first one. It can also run several scenes at once.
 
+Play through [Cavern Quest](https://samme.itch.io/cavern-quest) and watch the scenes panel to get a sense of how they work.
+
 - [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
 - [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
 - [Let's talk about scenes](https://github.com/jdotrjs/phaser-guides/blob/master/Basics/Part3.md)
