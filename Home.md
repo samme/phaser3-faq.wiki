@@ -150,14 +150,9 @@ Open the browser console.
 
 ### How do scenes work?
 
-A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) adds and updates its own game objects and runs its own systems (plugins), independently of other scenes. It has its own life cycle (start, preload, create, update, shutdown), method hooks, and events.
-
-By default, Phaser **adds** all the scenes you give it and **starts** only the first one. It can also run several scenes at once.
-
-Play through [Cavern Quest](https://samme.itch.io/cavern-quest) and watch the scenes panel to get a sense of how they work.
-
-- [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
-- [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
+A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) is like a self-contained "world" within the game. Every game has at least one scene. If you've used `preload()`, `create()`, or `update()`, then you've already used a scene.
+- "What is a Scene?" etc. in [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
+- "Scene Updating and Rendering" etc. in [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
 - [Let's talk about scenes](https://github.com/jdotrjs/phaser-guides/blob/master/Basics/Part3.md)
 - [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
 - [Scenes examples](http://phaser.io/examples/v3/category/scenes)
