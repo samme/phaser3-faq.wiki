@@ -213,7 +213,11 @@ Set `loader.crossOrigin` to `anonymous` in your game config. But this doesn't gu
 
 If you're loading assets from the same origin (usually the same domain or server), don't set `crossOrigin`.
 
-### How do I make a loading progress animation?
+### Do I have to load the assets I need in every scene?
+
+No. All of Phaser's caches are global. Assets need to be loaded before they can be used, in any scene.
+
+### How do I make a loading progress indicator?
 
 Bind to the loader's `start`, `progress`, and `loadcomplete` events during the preload callback, or earlier.
 
