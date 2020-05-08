@@ -219,7 +219,7 @@ If you see errors similar to _Origin [origin] is not allowed by Access-Control-A
 
 ### How do I load cross-origin assets?
 
-Set `loader.crossOrigin` to `anonymous` in your game config. But this doesn't guarantee the cross-origin request will succeed; the server hosting the asset also has to agree to share it.
+Set `loader.crossOrigin` to `'anonymous'` in your game config, or use `this.load.setCORS('anonymous')`. But this doesn't guarantee the cross-origin request will succeed; the server hosting the asset also has to agree to share it.
 
 If you're loading assets from the same origin (usually the same domain or server), don't set `crossOrigin`.
 
