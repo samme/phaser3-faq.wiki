@@ -154,11 +154,12 @@ A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) is like 
 
 In multi-scene games, a scene can be a "screen", a menu, a level, or a window.
 
-- "What is a Scene?" etc. in [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
-- "Scene Updating and Rendering" etc. in [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
+- **What is a Scene?** etc. in [Scenes guide part 1 in Phaser 3 Dev Log #119](https://phaser.io/phaser3/devlog/119)
+- **Scene Updating and Rendering** etc. in [Scenes guide part 2 in Phaser 3 Dev Log #121](https://phaser.io/phaser3/devlog/121)
 - [Let's talk about scenes](https://github.com/jdotrjs/phaser-guides/blob/master/Basics/Part3.md)
 - [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
-- [Scenes examples](http://phaser.io/examples/v3/category/scenes)
+- [Scenes examples](http://phaser.io/examples/v3/category/scenes) (mostly technical demos)
+- Play through [Cavern Quest](https://samme.itch.io/cavern-quest) and watch the scenes panel.
 
 ### How do I use `this` in a scene?
 
@@ -177,9 +178,9 @@ It depends, but if you want to pause it, start/restart it, or move it, it could 
 
 ### How do I switch scenes?
 
-`this.scene.start('key')` stops the current scene and starts another (named by 'key'). Using only `start`, you can move through scenes one at a time.
+`this.scene.start('key')` stops the current scene and starts another (named by 'key'). Using only [start](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#start), you can move through scenes one at a time.
 
-`launch`, `run`, and `switch` are variations on `start`. They affect the calling scene differently.
+[launch](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#launch), [run](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#run), and [switch](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#switch) are variations on start. They affect the calling scene differently.
 
 - [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
 
