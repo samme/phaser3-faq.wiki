@@ -102,6 +102,10 @@ Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format and gen
 
 [phaser3-project-template](https://github.com/photonstorm/phaser3-project-template) is a simple configuration, and there are others.
 
+### How do I make a custom build of Phaser?
+
+See [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
+
 ### How can I make a game object stay the same size when the camera zooms?
 
 - Scale the object by the camera zoom; or
