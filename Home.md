@@ -257,7 +257,13 @@ Blitters and particle managers act like simple containers for their children (bo
 
 Yes.
 
+### Can I mask a container?
+
+Yes, only if that container is not in another container.
+
 ### Can I mask a game object in a container?
+
+Yes, only if the mask source is not in the container.
 
 ### How do I extend a game object?
 
