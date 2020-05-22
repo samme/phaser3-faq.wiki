@@ -21,14 +21,6 @@ And see next questions.
 
 - [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
 
-### Can Phaser do (something) / How can I do (something) with Phaser?
-
-Study the [examples](http://labs.phaser.io).
-
-### How do I use the API Reference?
-
-Start at [new Phaser.Game()](https://photonstorm.github.io/phaser3-docs/Phaser.Game.html#Game) or the **Scene** menu.
-
 ### Should I use Phaser 3 or Phaser 2/CE?
 
 Probably Phaser 3, especially if you're new to both of them.
@@ -81,7 +73,9 @@ There's no particular requirement, except one HTML file that loads the Phaser li
 
 Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org).
 
-### Can I use ES6?
+You can't use Phaser 3 [as an ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (`<script type=module>`).
+
+### Can I use ES6 syntax?
 
 Yes. If you're publishing a game for general use, you should probably transpile it.
 
@@ -92,6 +86,14 @@ Since v3.17.0, Phaser's declaration file is included.
 It's usually found automatically, but if it's not, you can add [node_modules/phaser/types/phaser.d.ts](https://github.com/photonstorm/phaser/blob/master/types/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
 
 - [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
+
+### Can Phaser do (something) / How can I do (something) with Phaser?
+
+Study the [examples](http://labs.phaser.io).
+
+### How do I use the API Reference?
+
+Start at [new Phaser.Game()](https://photonstorm.github.io/phaser3-docs/Phaser.Game.html#Game) or the **Scene** menu.
 
 ### How can I fix errors in the [API docs](https://photonstorm.github.io/phaser3-docs/index.html) or TypeScript definitions?
 
@@ -106,6 +108,46 @@ Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format and gen
 ### How do I make a custom build of Phaser?
 
 See [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
+
+### I tried to run my Phaser game and all I see is a blank page/black canvas.
+
+Open the browser console.
+
+### Why don't my assets load?
+
+Look in your browser's address bar. If you see a `file:` URL, you need to run a local web server and open the game from there instead. The URL in the address bar should start with `http:` or `https:`, like `http://localhost` or `http://127.0.0.1`.
+
+Open your browser's console and look for errors.
+
+If you see _Not found_ errors, open the **full URL** and check it for mistakes.
+
+If you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run a local web server and open the game from there instead.
+
+If you see errors similar to _Origin [origin] is not allowed by Access-Control-Allow-Origin_, you can try making cross-origin requests.
+
+### How do I load cross-origin assets?
+
+Set `loader.crossOrigin` to `'anonymous'` in your game config, or use `this.load.setCORS('anonymous')`. But this doesn't guarantee the cross-origin request will succeed; the server hosting the asset also has to agree to share it.
+
+If you're loading assets from the same origin (usually the same domain or server), don't set `crossOrigin`.
+
+### Do I have to load the assets I need in every scene?
+
+No. All of Phaser's caches are global. Assets need to be loaded (only once) before they can be used, in any scene.
+
+### How do I make a loading progress indicator?
+
+Bind to the loader's `start`, `progress`, and `loadcomplete` events during the preload callback, or earlier.
+
+### I need per-file loading progress.
+
+Bind to the `fileprogress` event.
+
+- [file progress event](http://labs.phaser.io/edit.html?src=src\loader\loader%20events\file%20progress%20event.js)
+
+### Can I queue files during loading?
+
+Yes.
 
 ### How can I make a game object stay the same size when the camera zooms?
 
@@ -127,15 +169,13 @@ Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Cor
 
 ### How does AUTO choose the renderer?
 
-It chooses WebGL if the device appears to support it and Canvas ('2d') otherwise.
+It chooses WebGL if the device appears to support it and Canvas otherwise.
 
 ### How do I make a high-resolution canvas?
 
 In v3.15, pass a `resolution` value larger than 1 in the game config.
 
 Since v3.16, [`resolution` is unsupported](https://github.com/photonstorm/phaser/issues/4417).
-
-### How do I use high-resolution text / Why is my text blurry?
 
 ### How do I scale/resize the game canvas?
 
@@ -149,9 +189,9 @@ Set `antialias: false` or `pixelArt: true` in your game config. You don't need t
 
 - [Round pixels changes](https://github.com/photonstorm/phaser/blob/master/CHANGELOG.md#round-pixels-changes)
 
-### I tried to run my Phaser game and all I see is a blank page/black canvas.
+### Why is my text blurry?
 
-Open the browser console.
+Avoid scaling a Text object or the game canvas larger than 100%.
 
 ### How do scenes work?
 
@@ -201,51 +241,17 @@ When you restart a scene, it's stopped and then started again, calling `init()`,
 
 ### Why do I get errors when I restart a scene?
 
-Look at the error message and trace for clues.
+Look at the error message and trace. You may be able to figure out which object or event handler is involved.
 
-- Remove any scene event handlers (`this.events`) that reference game objects.
-- Reset your own state variables, if you have any, before restarting.
-- Avoid `setInterval` and `setTimeout`.
+- Before restarting, remove any scene event handlers (`this.events`) that reference game objects.
+- Before restartong, reset your own state variables, if you have any.
+- Avoid `setInterval()` and `setTimeout()`.
 
 ### What's the difference between a scene's `add` and `make` methods?
 
 The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
 
 The [make methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectCreator.html) use configuration objects and register the new object with the scene **only if specified, or by default, depending on the method**. You might always pass an `add`/`addToScene` value to avoid confusion.
-
-### Why don't my assets load?
-
-Open your browser's console and look for errors.
-
-If you see _Not found_ errors, open the **full URL** and check it for mistakes.
-
-If you've opened your game from a `file:///…` URL and you see error messages similar to _Cross origin requests are only supported for HTTP_, you need to run your game from a local web server instead.
-
-If you see errors similar to _Origin [origin] is not allowed by Access-Control-Allow-Origin_, you can try making cross-origin requests.
-
-### How do I load cross-origin assets?
-
-Set `loader.crossOrigin` to `'anonymous'` in your game config, or use `this.load.setCORS('anonymous')`. But this doesn't guarantee the cross-origin request will succeed; the server hosting the asset also has to agree to share it.
-
-If you're loading assets from the same origin (usually the same domain or server), don't set `crossOrigin`.
-
-### Do I have to load the assets I need in every scene?
-
-No. All of Phaser's caches are global. Assets need to be loaded before they can be used, in any scene.
-
-### How do I make a loading progress indicator?
-
-Bind to the loader's `start`, `progress`, and `loadcomplete` events during the preload callback, or earlier.
-
-### I need per-file loading progress.
-
-Bind to the `fileprogress` event.
-
-- [file progress event](http://labs.phaser.io/edit.html?src=src\loader\loader%20events\file%20progress%20event.js)
-
-### Can I queue files during loading?
-
-Yes.
 
 ### How do I add a child sprite?
 
