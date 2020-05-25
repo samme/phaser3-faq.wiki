@@ -256,7 +256,7 @@ When you restart a scene, it's stopped and then started again, calling `init()`,
 Look at the error message and trace. You may be able to figure out which object or event handler is involved.
 
 - Before restarting, remove any scene event handlers (`this.events`) that reference game objects.
-- Before restartong, reset your own state variables, if you have any.
+- Before restarting, reset your own state variables, if you have any.
 - Avoid `setInterval()` and `setTimeout()`.
 
 ### What's the difference between a scene's `add` and `make` methods?
@@ -347,7 +347,9 @@ Use the arguments in the [collision callback](https://photonstorm.github.io/phas
 
 _blocked_ is a collision/overlap with the world bounds, a tile, or a static body. 
 
-_touching_ is a collision/overlap between two bodies (but not _embedded_).
+_touching_ is a collision/overlap between two bodies (dynamic or static), but not _embedded_.
+
+_embedded_ is a collision/overlap between two bodies where, on at least axis, both bodies aren't moving.
 
 - [blocked, touching, and embedded](http://phaser.io/examples/v3/view/physics/arcade/blocked-touching-and-embedded)
 
