@@ -53,17 +53,29 @@ No.
 
 Look in the browser console after creating a game, or in `Phaser.VERSION`.
 
+### Should I use _phaser.js_ or _phaser.min.js_?
+
+Use _phaser.js_ until your game is done, then switch to _phaser.min.js_.
+
+_phaser.min.js_ is the minified (packed) build.
+
+### But I switched and now my game doesn't work! :(
+
+That is nearly impossible. Make sure you haven't switched Phaser **versions** by accident (look in browser console). 
+
 ### Which web server should I use (on my own computer)?
 
 There are [many](https://gist.github.com/willurd/5720255 "Big list of http static server one-liners") and you may have some already installed.
 
-If you already have [Node](https://nodejs.org/en/)/npm, then [http-server](https://www.npmjs.com/package/http-server) is an easy method. Install once with
+If you already have [Node](https://nodejs.org/en/)/npm, then [http-server](https://www.npmjs.com/package/http-server) is a good choice. Install once with
 
     npm i -g http-server
 
 Then run in your project directory:
 
     http-server . -c-1 --open
+
+`-c-1` means _don't cache_ and `--open` means open a browser.
 
 ### How should I organize my project?
 
