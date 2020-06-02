@@ -283,6 +283,10 @@ Yes, only if that container is not in another container.
 
 Yes, only if the mask source is not in the container.
 
+### Can I set a container's origin?
+
+No, but you can position children around (0, 0).
+
 ### How do I extend a game object?
 
 You can use the traditional ES5 form, the Phaser.Class helper, or ES6 classes.
