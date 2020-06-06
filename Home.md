@@ -434,9 +434,9 @@ Possibly:
 
 ### Why is my game slow?
 
-Use your browser's Profile/Timeline tool to identify bottlenecks.
+Use your browser's Performance/Profile/Timeline tool to identify bottlenecks. Usually, you'll use the **Bottom-Up** view or sort by **Self Time**.
 
-Generally, it depends, but:
+Generally, it depends, but try:
 
 - Combine images into atlases/spritesheets
 - Render same-texture and same-blend-mode objects consecutively (by keeping them adjacent on the display list)
