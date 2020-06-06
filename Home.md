@@ -2,7 +2,7 @@
 
 - [Learn Phaser](https://phaser.io/learn)
 - [Notes of Phaser 3](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/)
-- [Ourcade](https://ourcade.co) ([Articles](https://blog.ourcade.co/posts/))
+- [Ourcade](https://ourcade.co): [articles](https://blog.ourcade.co/posts/), [videos](https://www.youtube.com/channel/UCJyrgLkI9LcwzUhZXxrwpyA)
 - [Examples][examples]
 - [API Reference](https://photonstorm.github.io/phaser3-docs/index.html)
 
