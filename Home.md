@@ -444,6 +444,11 @@ Generally, it depends, but try:
 - Reduce texture dimensions
 - Reduce game canvas dimensions
 
+If the game slows consistently over a few seconds, you may have made a programming mistake, e.g.,
+
+- drawing repeatedly to a Graphic without clearing it
+- adding duplicate event handlers
+
 ### Where can I publish my game (for free)?
 
 On [itch.io](https://itch.io/docs/creators/faq) ([cli](https://itch.io/docs/butler/)) or [GitHub Pages](https://pages.github.com) or [Surge](https://surge.sh/pricing).
