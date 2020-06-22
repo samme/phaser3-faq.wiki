@@ -327,13 +327,11 @@ Make an [interactive game object](http://labs.phaser.io/index.html?dir=input/gam
 
 ### Which physics system should I use?
 
-Arcade Physics is a simple, high-performance model. It uses only circular or rectangular shapes.
+[Arcade Physics](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.Arcade.ArcadePhysics.html) is a simple, high-performance model. It uses only circular or rectangular shapes.
 
 Impact Physics is similar. You'll probably use it only if you're already familiar with it (from ImpactJS).
 
-[Matter](http://brm.io/matter-js/) is a complex 2d physics engine.
-
-- [Phaser.Physics](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.html)
+[Matter](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.Matter.MatterPhysics.html) is a full-body physics engine.
 
 ### Do Arcade Physics bodies rotate?
 
