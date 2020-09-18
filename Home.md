@@ -119,7 +119,7 @@ Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format and gen
 
 ### How do I make a custom build of Phaser?
 
-See [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
+See [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build) or [phaser3-project-template-custom-build](https://github.com/photonstorm/phaser3-project-template-custom-build).
 
 ### I tried to run my Phaser game and all I see is a blank page/black canvas.
 
