@@ -325,6 +325,10 @@ If the game object has a `preUpdate` method (such as a Sprite, but not an Image)
 
 Make an [interactive game object](http://labs.phaser.io/index.html?dir=input/game%20object/) and go from there. See [Buttons in Phaser 3](https://snowbillr.github.io/blog/2018-07-03-buttons-in-phaser-3/).
 
+### Do I have to remove tweens when they complete?
+
+No.
+
 ### Which physics system should I use?
 
 [Arcade Physics](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.Arcade.ArcadePhysics.html) is a simple, high-performance model. It uses only circular or rectangular shapes.
