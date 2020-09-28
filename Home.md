@@ -329,6 +329,10 @@ Make an [interactive game object](http://labs.phaser.io/index.html?dir=input/gam
 
 No.
 
+### Do I have to remove timer events when they complete?
+
+No.
+
 ### Which physics system should I use?
 
 [Arcade Physics](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.Arcade.ArcadePhysics.html) is a simple, high-performance model. It uses only circular or rectangular shapes.
