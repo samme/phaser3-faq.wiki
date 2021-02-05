@@ -86,7 +86,7 @@ There's no particular requirement, except one HTML file that loads the Phaser li
 
 Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org).
 
-You can't use Phaser 3 [as an ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (`<script type=module>`).
+Phaser 3 is not [an ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) so you can't `import` it in the browser.
 
 ### Can I use ES6 syntax?
 
