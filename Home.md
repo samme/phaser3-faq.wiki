@@ -50,6 +50,12 @@ Probably not, especially if you're new to Phaser 3.
 
 No.
 
+### What is Phaser v3.50?
+
+Phaser v3.50 (**not** 3.5) is a major revision of Phaser 3, with a lot of new features and a few breaking changes. Most projects should work with few or no changes, but it depends on which parts of the library you're using. See changes in the [news release](http://phaser.io/news/2020/12/phaser-350-released "Phaser 3.50.0 Released") and [CHANGELOG-v3.50.md](https://github.com/photonstorm/phaser/blob/master/CHANGELOG-v3.50).
+
+[Phaser Examples](http://phaser.io/examples) are all updated for v3.50 but you may find some older Phaser 3 tutorials are not.
+
 ### Which Phaser am I using?
 
 Look in the browser console after creating a game, or in `Phaser.VERSION`.
