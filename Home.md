@@ -31,7 +31,7 @@ Phaser 3 doesn't have
 - [Creature animations](https://github.com/photonstorm/phaser/issues/3640)
 - Box2D physics
 - P2 physics
-- Impact physics (soon)
+- Impact physics
 
 See
 
@@ -92,7 +92,7 @@ There's no particular requirement, except one HTML file that loads the Phaser li
 
 Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org).
 
-Phaser 3 is not [an ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) so you can't `import` it in the browser.
+Phaser 3 is not [an ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) so you can't `import` it directly in the browser.
 
 ### Can I use ES6 syntax?
 
@@ -112,7 +112,7 @@ Study the [examples](http://labs.phaser.io).
 
 ### How do I use the API Reference?
 
-Start at [new Phaser.Game()](https://photonstorm.github.io/phaser3-docs/Phaser.Game.html#Game) or the **Scene** menu.
+Start at [new Phaser.Game()](https://photonstorm.github.io/phaser3-docs/Phaser.Game.html#Game) or the **Scene** menu or search [Phaser Chains](https://chains.phasereditor2d.com).
 
 ### How can I fix errors in the [API docs](https://photonstorm.github.io/phaser3-docs/index.html) or TypeScript definitions?
 
@@ -130,7 +130,7 @@ See [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build) 
 
 ### I tried to run my Phaser game and all I see is a blank page/black canvas.
 
-Open the browser console.
+Open the browser console and look for errors.
 
 ### Why don't my assets load?
 
@@ -180,6 +180,8 @@ Call [pause](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugi
 
 ### How do I stop the game from pausing when switching tabs/applications?
 
+You can't.
+
 This is not a true game pause but the browser suspending the page, which necessarily halts the update loop.
 
 Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:BLUR), [FOCUS](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:FOCUS), [HIDDEN](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:HIDDEN), and [VISIBLE](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:VISIBLE) to respond to these changes.
@@ -188,7 +190,7 @@ Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Cor
 
 ### How does AUTO choose the renderer?
 
-It chooses WebGL if the device appears to support it and Canvas otherwise.
+It chooses WebGL if the device appears to support it and Canvas (2d) otherwise.
 
 ### How do I make a high-resolution canvas?
 
@@ -210,7 +212,7 @@ Set `antialias: false` or `pixelArt: true` in your game config. You don't need t
 
 ### Why is my text blurry?
 
-Avoid scaling a Text object or the game canvas larger than 100%.
+Avoid scaling a Text object or the game canvas larger than 100%. Avoid positioning a Text object on fractional pixels or origin.
 
 ### How do scenes work?
 
