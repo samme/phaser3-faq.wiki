@@ -56,6 +56,10 @@ Phaser v3.50 (**not** 3.5) is a major revision of Phaser 3, with a lot of new fe
 
 [Phaser Examples](http://phaser.io/examples) are all updated for v3.50 but you may find some older Phaser 3 tutorials are not.
 
+### When will Phaser 4 be done?
+
+Not for a while. Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
+
 ### Which Phaser am I using?
 
 Look in the browser console after creating a game, or in `Phaser.VERSION`.
