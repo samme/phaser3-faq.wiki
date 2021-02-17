@@ -175,7 +175,7 @@ Yes.
 ### How can I make a game object stay the same size when the camera zooms?
 
 - Scale the object by the camera zoom; or
-- Create a second camera and split your game objects between it and the main camera, using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor) (this is a bit of a pain); or
+- [Create a second camera and split your game objects between it and the main camera](http://phaser.io/examples/v3/view/camera/ignore), using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor) (this is a bit of a pain); or
 - Create a second scene atop the first.
 
 ### How do I pause/resume the game?
