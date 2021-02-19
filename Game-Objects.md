@@ -5,9 +5,9 @@ Game Objects are objects you add to a game scene.
 * Container: a display container for other objects
 * DOM Element: a proxy holding an HTML element
 * Extern: passed to an external renderer
-* Graphics: a boundless drawing surface
+* Graphics: a boundless drawing surface for primitive shapes
 * Image: an image
-* Layer: a visual grouping of other objects. No transforms
+* Layer: a visual grouping of other game objects. No transforms
 * Mesh: a display of textured vertices
 * Particle Emitter: a stream of particles at a location
 * Particle Emitter Manager: a source of and container for particle emitters
@@ -23,3 +23,9 @@ Game Objects are objects you add to a game scene.
 * Tile Sprite: a Sprite with a tiling texture
 * Video: an image showing a video
 * Zone: a nonvisible rectangular area
+
+Create a game object
+--------------------
+
+Destroy a game object
+---------------------
