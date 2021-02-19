@@ -6,6 +6,7 @@ Game Objects are objects you add to a game scene.
 * DOM Element: a proxy holding an HTML element
 * Extern: passed to an external renderer
 * Graphics: a boundless drawing surface for primitive shapes
+* Group: a logical grouping of other game objects
 * Image: an image
 * Layer: a visual grouping of other game objects. No transforms
 * Mesh: a display of textured vertices
