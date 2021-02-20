@@ -130,9 +130,53 @@ For most game objects that have `displayWidth` and `displayHeight` properties, u
 
 For texture frames with a custom pivot set (usually in the texture atlas), the game object origin is updated automatically when changing frames.
 
-`angle` (degrees) and `rotation` (radians) are the same attribute, in different units. 0 is rightward.
+`angle` (degrees, -180 to 180) and `rotation` (radians, -π to π) are the same attribute, in different units. 0 is rightward.
 
 Use `flipX` and `flipY` instead of negative scale.
+
+Effects
+-------
+
+Use alpha, tint, or a WebGl pipeline.
+
+Alpha
+-----
+
+`alpha === 0` is very similar to `visible === false`.
+
+Tint
+----
+
+Tint is an additive color effect on a game object's texture, a bit like dye. Tints are stronger away from white (0xffffff), weaker toward white, and more opaque toward black (0). Pure white is no tint at all and pure black is a complete (opaque) black.
+
+Tint fill is a complete fill, like a paint bucket.
+
+Four corners can be tinted separately.
+
+Depth
+-----
+
+
+
+State
+-----
+
+Use `state` for simple values.
+
+```js
+mummy.state = 'sleeping';
+bat.state = 'movingLeft';
+treasure.state = 10;
+```
+
+Use the data store for a more structured approach, or lots of data:
+
+```js
+mummy.setData('health', 3);
+mummy.getData('health'); // → 3
+```
+
+Use `name` to identify your game objects.
 
 Events
 ------
