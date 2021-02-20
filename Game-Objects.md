@@ -28,5 +28,37 @@ Game Objects are objects you add to a game scene.
 Create a game object
 --------------------
 
-Destroy a game object
----------------------
+Usually, create and add game objects in the scene's `create()` method.
+
+```js
+const sprite = this.add.sprite(0, 0, 'mummy');
+```
+
+```js
+const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy', add: true });
+// OR
+const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy' }, true);
+```
+
+```js
+const sprite = this.add.existing(new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy'));
+```
+
+You can create game objects without adding them to the scene. They aren't displayed at all.
+
+```js
+const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy', add: false });
+// OR
+const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy' }, false);
+```
+
+```js
+const sprite = new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy');
+```
+
+Remove a game object
+--------------------
+
+Permanently remove game objects with `.destroy()`.
+
+Destroyed game objects can't be reused and shouldn't be accessed. You can detect a destroyed game object by `gameObject.scene === undefined`.
