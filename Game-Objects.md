@@ -1,4 +1,14 @@
-Game Objects are objects you add to a game scene.
+Game Objects are semipermanent objects you add to a game scene. Most are "sprites" of some sort.
+
+Strategy
+--------
+
+- Create and add game objects in the scene's `create()` method, usually
+- Toggle a game object's `active` and `visible` properties to enable or disable it
+- Destroy a game object to permanently remove it
+
+Game Objects
+------------
 
 * Bitmap Text: an image displaying text from a bitmap font
 * Blitter: displays bobs (simple sprites). Good for custom particle effects or tile rendering
@@ -59,6 +69,18 @@ const sprite = new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy');
 Remove a game object
 --------------------
 
-Permanently remove game objects with `.destroy()`.
+Temporarily remove a game object:
+
+```js
+sprite.setActive(false).setVisible(false);
+```
+
+Permanently remove a game object:
+
+```js
+sprite.destroy();
+```
 
 Destroyed game objects can't be reused and shouldn't be accessed. You can detect a destroyed game object by `gameObject.scene === undefined`.
+
+All game objects are destroyed when the scene is stopped, so you don't need to do that yourself.
