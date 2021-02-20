@@ -122,6 +122,25 @@ Position, origin, and size
 
 `originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Most game objects have a default origin of (0.5, 0.5), the center. Rotation and scaling happen from the origin.
 
-For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size.
+For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size. `displayWidth` is `width * scaleX` and `displayHeight` is `height * scaleY`.
 
 `width` and `height` are a game object's intrinsic or unscaled size. For frame-based objects (Image, Sprite), these are the size of the current texture frame and you shouldn't set them. For others (Container, TileSprite), you can set an intrinsic size this way.
+
+`displayOriginX` is `width * originX` and `displayOriginY` is `height * originY`. They are unrelated to `displayWidth` and `displayHeight`, since they refer to the intrinsic size.
+
+For texture frames with a custom pivot set (usually in the texture atlas), the game object origin is updated automatically when changing frames.
+
+`angle` (degrees) and `rotation` (radians) are the same attribute, in different units. 0 is rightward.
+
+Use `flipX` and `flipY` instead of negative scale.
+
+Events
+------
+
+Game objects emit events directly.
+
+Each game object emits ADDED_TO_SCENE, REMOVED_FROM_SCENE, and DESTROY.
+
+Interactive game objects also emit interaction events.
+
+Videos also emit playback events.
