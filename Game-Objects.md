@@ -40,9 +40,13 @@ Create a game object
 
 Usually, create and add game objects in the scene's `create()` method.
 
+The `add` methods create and add at once:
+
 ```js
 const sprite = this.add.sprite(0, 0, 'mummy');
 ```
+
+The `make` methods do the same, when given `add: true`:
 
 ```js
 const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy', add: true });
@@ -50,9 +54,19 @@ const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy', add: true });
 const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy' }, true);
 ```
 
+Game objects can be instantiated and then added manually: 
+
 ```js
 const sprite = this.add.existing(new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy'));
 ```
+
+Game objects can be created in a disabled state:
+
+```js
+const sprite = this.add.sprite(0, 0, 'mummy').setActive(false).setVisible(false);
+```
+
+Specifically, _added to a scene_ means a game object is added to the scene display list (if displayable) and update list (if updatable). Groups, Path Followers, and Sprites are updatable. 
 
 You can create game objects without adding them to the scene. They aren't displayed at all.
 
