@@ -84,3 +84,44 @@ sprite.destroy();
 Destroyed game objects can't be reused and shouldn't be accessed. You can detect a destroyed game object by `gameObject.scene === undefined`.
 
 All game objects are destroyed when the scene is stopped, so you don't need to do that yourself.
+
+Textures
+--------
+
+Textured game objects hold a texture and texture frame:
+
+```js
+const sprite = this.add.sprite(0, 0, 'mummy', 1);
+
+console.log(sprite.texture.key); // → 'mummy'
+console.log(sprite.texture.frame); // → 0
+```
+
+The `texture` argument (`'mummy'`) is simply the key (name) of the texture to load into the sprite, nothing more.
+
+Textures need to be loaded (in the game cache) before they can be used in a game object.
+
+Change texture frames:
+
+```js
+sprite.setFrame(1);
+```
+
+Change texture:
+
+```js
+sprite.loadTexture('bat');
+```
+
+For better performance, combine images into spritesheets or atlases and use `setFrame()` instead of `loadTexture()`.
+
+Position, origin, and size
+--------------------------
+
+`x` and `y` are the game object's local position (if within a Container) or world position (if not within a Container).
+
+`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Most game objects have a default origin of (0.5, 0.5), the center. Rotation and scaling happen from the origin.
+
+For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size.
+
+`width` and `height` are a game object's intrinsic or unscaled size. For frame-based objects (Image, Sprite), these are the size of the current texture frame and you shouldn't set them. For others (Container, TileSprite), you can set an intrinsic size this way.
