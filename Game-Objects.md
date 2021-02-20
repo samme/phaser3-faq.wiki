@@ -188,3 +188,6 @@ Each game object emits ADDED_TO_SCENE, REMOVED_FROM_SCENE, and DESTROY.
 Interactive game objects also emit interaction events.
 
 Videos also emit playback events.
+
+Debugging
+---------
