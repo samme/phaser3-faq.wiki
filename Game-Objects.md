@@ -108,33 +108,54 @@ Textured game objects hold a texture and texture frame:
 const sprite = this.add.sprite(0, 0, 'mummy', 1);
 
 console.log(sprite.texture.key); // → 'mummy'
-console.log(sprite.texture.frame); // → 0
+console.log(sprite.frame.name); // → 1
 ```
 
-The `texture` argument (`'mummy'`) is simply the key (name) of the texture to load into the sprite, nothing more.
+The `texture` argument (`'mummy'`) is the key (name) of the texture to load into the sprite when creating it. It has no other significance.
 
-Textures need to be loaded (in the game cache) before they can be used in a game object.
+Textured game objects can't be created without a texture. They will receive the "default" texture (32 × 32 transparent):
+
+```js
+const sprite = this.add.sprite(0, 0);
+console.log(sprite.texture.key); // → '__DEFAULT'
+console.log(sprite.displayWidth, sprite.displayHeight); // → 32, 32
+```
+
+Use an invisible sprite instead, or a Zone.
 
 Change texture frames:
 
 ```js
-sprite.setFrame(1);
+sprite.setFrame(2);
+
 ```
 
 Change texture:
 
 ```js
+const sprite = this.add.sprite(0, 0, 'mummy');
+
 sprite.loadTexture('bat');
+console.log(sprite.texture.key); // → 'bat'
 ```
 
 For better performance, combine images into spritesheets or atlases and use `setFrame()` instead of `loadTexture()`.
+
+Loading or playing an animation can also change a Sprite's texture:
+
+```js
+const sprite = this.add.sprite(0, 0, 'mummy');
+
+sprite.play('snakeAttack');
+console.log(sprite.texture.key); // → 'snake'
+```
 
 Position, origin, and size
 --------------------------
 
 `x` and `y` are the game object's local position (if within a Container) or world position (if not within a Container).
 
-`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Most game objects have a default origin of (0.5, 0.5), the center. Rotation and scaling happen from the origin.
+`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Most game objects have a default origin of (0.5, 0.5), the center. Flipping, rotation, and scaling happen from the origin.
 
 For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size. `displayWidth` is `width * scaleX` and `displayHeight` is `height * scaleY`.
 
@@ -146,7 +167,7 @@ For texture frames with a custom pivot set (usually in the texture atlas), the g
 
 `angle` (degrees, -180 to 180) and `rotation` (radians, -π to π) are the same attribute, in different units. 0 is rightward.
 
-Use `flipX` and `flipY` instead of negative scale.
+Use `flipX` and `flipY` instead of negative scale values.
 
 Effects
 -------
@@ -163,7 +184,7 @@ Tint
 
 Tint is an additive color effect on a game object's texture, a bit like dye. Tints are stronger away from white (0xffffff), weaker toward white, and more opaque toward black (0). Pure white is no tint at all and pure black is a complete (opaque) black.
 
-Tint fill is a complete fill, like a paint bucket.
+Tint fill is an opaque fill, like a paint bucket.
 
 Four corners can be tinted separately.
 
