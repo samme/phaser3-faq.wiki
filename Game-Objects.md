@@ -153,7 +153,7 @@ console.log(sprite.texture.key); // → 'snake'
 Position, origin, and size
 --------------------------
 
-`x` and `y` are the game object's local position (if within a Container) or world position (if not within a Container).
+`x` and `y` are the game object's local position (if within a Container) or local and world position (if not within a Container).
 
 `originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Most game objects have a default origin of (0.5, 0.5), the center. Flipping, rotation, and scaling happen from the origin.
 
@@ -172,7 +172,7 @@ Use `flipX` and `flipY` instead of negative scale values.
 Effects
 -------
 
-Use alpha, tint, or a WebGl pipeline.
+Use alpha, blend mode, tint, or a WebGl pipeline.
 
 Alpha
 -----
@@ -184,12 +184,12 @@ Tint
 
 Tint is an additive color effect on a game object's texture, a bit like dye. Tints are stronger away from white (0xffffff), weaker toward white, and more opaque toward black (0). Pure white is no tint at all and pure black is a complete (opaque) black.
 
-Tint fill is an opaque fill, like a paint bucket.
+Tint fill is an opaque fill, like a paint bucket fill.
 
-Four corners can be tinted separately.
+The four corners of a game object's texture can be tinted separately.
 
-Depth
------
+Depth sorting
+-------------
 
 
 
@@ -223,6 +223,12 @@ Each game object emits ADDED_TO_SCENE, REMOVED_FROM_SCENE, and DESTROY.
 Interactive game objects also emit interaction events.
 
 Videos also emit playback events.
+
+Creation patterns
+-----------------
+
+Extending game objects
+----------------------
 
 Debugging
 ---------
