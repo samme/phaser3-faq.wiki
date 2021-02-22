@@ -11,10 +11,10 @@ Game Objects
 ------------
 
 * Bitmap Text: an image displaying text from a bitmap font
-* Blitter: displays bobs (simple sprites). Good for custom particle effects or tile rendering
+* Blitter: a container for Bobs (simple images). Good for custom particle effects or tile rendering
 * Container: a display container for other objects
 * DOM Element: a proxy holding an HTML element
-* Extern: passed to an external renderer
+* Extern: for external rendering
 * Graphics: a boundless drawing surface for primitive shapes
 * Group: a logical grouping of other game objects
 * Image: an image
@@ -26,12 +26,12 @@ Game Objects
 * Point Light: a spotlight effect
 * Render Texture: an image holding a modifiable texture. Good for persistent effects (decals, stamps) or composing textures
 * Rope: a Sprite of linked texture strips
-* Shape: a visual shape, with fills and strokes
+* Shape: a shape image
 * Sprite: an image with animation
 * Shader: an image drawn by a shader
 * Text: an image displaying Canvas text
 * Tilemap Layer: a special image displaying a layer in a tilemap
-* Tile Sprite: a Sprite with a tiling texture
+* Tile Sprite: an image with a tiling texture
 * Video: an image showing a video
 * Zone: a nonvisible rectangular area
 
