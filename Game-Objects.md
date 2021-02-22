@@ -227,7 +227,7 @@ Actions
 Creation patterns
 -----------------
 
-`this.make` methods are flexible work and well with structured data, like JSON.
+`make` methods are flexible work and well with structured data, like JSON.
 
 Groups provide `create()` and `createMultiple()` methods.
 
@@ -235,7 +235,7 @@ There are simple ways to organize game object creation without extending classes
 
 ```js
 function create() {
-  const mummy1 = createMummy.call(this, 0, 0);
+  const mummy = createMummy.call(this, 0, 0);
 }
 
 function createMummy(x, y) {
@@ -247,7 +247,7 @@ You can add creator and factory methods without extending classes:
 
 ```js
 function create() {
-  const mummy1 = this.add.mummy(0, 0);
+  const mummy = this.add.mummy(0, 0);
 }
 
 Phaser.GameObjects.GameObjectFactory.register('mummy', function (x, y) {
@@ -271,7 +271,7 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 }
 ```
 
-Phaser game object classes don't **add** themselves to the scene, so `super()` will not do that. Do it in the scene:
+Phaser game object classes don't **add** themselves to the scene, so `super()` will not do that. Add the game object in the scene:
 
 ```js
 this.add.existing(new MummySprite(this, 0, 0));
@@ -281,6 +281,16 @@ or in the class:
 
 ```js
 this.scene.add.existing(this);
+```
+
+If you override the class's `preUpdate()` method, call the superclass method as well:
+
+```js
+preUpdate(time, delta)
+{
+  super.preUpdate(time, delta);
+  // …
+}
 ```
 
 Debugging
