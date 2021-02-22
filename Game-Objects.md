@@ -169,11 +169,6 @@ For texture frames with a custom pivot set (usually in the texture atlas), the g
 
 Use `flipX` and `flipY` instead of negative scale values.
 
-Effects
--------
-
-Use alpha, blend mode, tint, or a WebGl pipeline.
-
 Alpha
 -----
 
@@ -188,10 +183,12 @@ Tint fill is an opaque fill, like a paint bucket fill.
 
 The four corners of a game object's texture can be tinted separately.
 
-Depth sorting
--------------
+Depth
+-----
 
+Game objects are rendered by their position in the display list, start to end (or back to front). By default this is the order you added them to the scene in.
 
+You can adjust this by moving game objects directly or by setting a depth sort order.
 
 State
 -----
@@ -224,11 +221,67 @@ Interactive game objects also emit interaction events.
 
 Videos also emit playback events.
 
+Actions
+-------
+
 Creation patterns
 -----------------
 
+`this.make` methods are flexible work and well with structured data, like JSON.
+
+Groups provide `create()` and `createMultiple()` methods.
+
+There are simple ways to organize game object creation without extending classes:
+
+```js
+function create() {
+  const mummy1 = createMummy.call(this, 0, 0);
+}
+
+function createMummy(x, y) {
+  return this.add.mummy(x, y, 'mummy');
+}
+```
+
+You can add creator and factory methods without extending classes:
+
+```js
+function create() {
+  const mummy1 = this.add.mummy(0, 0);
+}
+
+Phaser.GameObjects.GameObjectFactory.register('mummy', function (x, y) {
+  return this.sprite(x, y, 'mummy');
+}
+```
+
 Extending game objects
 ----------------------
+
+Most beginners shouldn't extend game object classes yet.
+
+Choose a class to extend and call `super()` with all required arguments.
+
+```js
+class MummySprite extends Phaser.GameObjects.Sprite {
+  constructor(scene, x, y, texture = 'mummy', frame = 0) {
+    super(scene, x, y, texture, frame);
+    // …
+  }
+}
+```
+
+Phaser game object classes don't **add** themselves to the scene, so `super()` will not do that. Do it in the scene:
+
+```js
+this.add.existing(new MummySprite(this, 0, 0));
+```
+
+or in the class:
+
+```js
+this.scene.add.existing(this);
+```
 
 Debugging
 ---------
