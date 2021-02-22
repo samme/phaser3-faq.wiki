@@ -66,7 +66,7 @@ Game objects can be created in a disabled state:
 const sprite = this.add.sprite(0, 0, 'mummy').setActive(false).setVisible(false);
 ```
 
-Specifically, _added to a scene_ means a game object is added to the scene display list (if displayable) and update list (if updatable). Groups, Path Followers, and Sprites are updatable. 
+Specifically, _added to a scene_ means a game object is added to the scene display list (if displayable) and update list (if it has its own update logic). 
 
 You can create game objects without adding them to the scene. They aren't displayed at all.
 
