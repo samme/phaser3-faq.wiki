@@ -259,7 +259,7 @@ Actions
 Creation patterns
 -----------------
 
-`make` methods are flexible work and well with structured data, like JSON.
+`make` methods are flexible and work well with structured data, like JSON.
 
 Groups provide `create()` and `createMultiple()` methods.
 
@@ -298,6 +298,7 @@ Choose a class to extend and call `super()` with all required arguments.
 class MummySprite extends Phaser.GameObjects.Sprite {
   constructor(scene, x, y, texture = 'mummy', frame = 0) {
     super(scene, x, y, texture, frame);
+    // this.scene, this.x, this.y, this.texture, and this.frame are set.
     // …
   }
 }
@@ -315,13 +316,15 @@ or in the class:
 this.scene.add.existing(this);
 ```
 
-If you override the class's `preUpdate()` method, call the superclass method as well:
+If you override the class's `preUpdate()` method, call the superclass method as well, usually:
 
 ```js
-preUpdate(time, delta)
-{
-  super.preUpdate(time, delta);
+class MummySprite extends Phaser.GameObjects.Sprite {
   // …
+  preUpdate (time, delta) {
+    super.preUpdate(time, delta);
+    // …
+  }
 }
 ```
 
