@@ -66,7 +66,7 @@ Game objects can be created in a disabled state:
 const sprite = this.add.sprite(0, 0, 'mummy').setActive(false).setVisible(false);
 ```
 
-With `add: false`, the `make` methods do not add the new game object to the scene display list. These game objects aren't displayed at all.
+With `add: false`, the `make` methods do not add the new game object to the scene display list:
 
 ```js
 const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy', add: false });
@@ -74,7 +74,9 @@ const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy', add: false });
 const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy' }, false);
 ```
 
-Game objects instantiated directly are not added to the scene display list or update list.
+These game objects aren't displayed at all.
+
+Game objects instantiated directly are not added to the scene display list or update list:
 
 ```js
 const sprite = new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy');
