@@ -66,15 +66,15 @@ Game objects can be created in a disabled state:
 const sprite = this.add.sprite(0, 0, 'mummy').setActive(false).setVisible(false);
 ```
 
-Specifically, _added to a scene_ means a game object is added to the scene display list (if displayable) and update list (if it has its own update logic). 
-
-You can create game objects without adding them to the scene. They aren't displayed at all.
+With `add: false`, the `make` methods do not add the new game object to the scene display list. These game objects aren't displayed at all.
 
 ```js
 const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy', add: false });
 // OR
 const sprite = this.make.sprite({ x: 0, y: 0, key: 'mummy' }, false);
 ```
+
+Game objects instantiated directly are not added to the scene display list or update list.
 
 ```js
 const sprite = new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy');
@@ -95,7 +95,7 @@ Permanently remove a game object:
 sprite.destroy();
 ```
 
-Destroyed game objects can't be reused and shouldn't be accessed. You can detect a destroyed game object by `gameObject.scene === undefined`.
+Destroyed game objects can't be reused. You can detect a destroyed game object by `gameObject.scene === undefined`.
 
 All game objects are destroyed when the scene is stopped, so you don't need to do that yourself.
 
@@ -139,7 +139,7 @@ sprite.loadTexture('bat');
 console.log(sprite.texture.key); // → 'bat'
 ```
 
-For better performance, combine images into spritesheets or atlases and use `setFrame()` instead of `loadTexture()`.
+If you're using `loadTexture()` a lot, you should probably create a spritesheet or atlas and then use `setFrame()` instead.
 
 Loading or playing an animation can also change a Sprite's texture:
 
@@ -163,9 +163,11 @@ For most game objects that have `displayWidth` and `displayHeight` properties, u
 
 `displayOriginX` is `width * originX` and `displayOriginY` is `height * originY`. They are unrelated to `displayWidth` and `displayHeight`, since they refer to the intrinsic size.
 
-For texture frames with a custom pivot set (usually in the texture atlas), the game object origin is updated automatically when changing frames.
+Frame-based game objects (Image, Sprite) change size when switching frames or textures.
 
-`angle` (degrees, -180 to 180) and `rotation` (radians, -π to π) are the same attribute, in different units. 0 is rightward.
+When a texture frame has a custom pivot set (usually in the texture atlas), the game object origin is updated automatically when changing frames.
+
+`angle` (degrees, -180 to 180) and `rotation` (radians, -π to π) are the same attribute, in different units. In its initial position, a game object has angle  and rotation 0.
 
 Use `flipX` and `flipY` instead of negative scale values.
 
@@ -177,11 +179,29 @@ Alpha
 Tint
 ----
 
-Tint is an additive color effect on a game object's texture, a bit like dye. Tints are stronger away from white (0xffffff), weaker toward white, and more opaque toward black (0). Pure white is no tint at all and pure black is a complete (opaque) black.
+Tint is an additive color effect on a game object's texture, a bit like dye:
 
-Tint fill is an opaque fill, like a paint bucket fill.
+```js
+sprite.setTint(0xff4136);
+```
 
-The four corners of a game object's texture can be tinted separately.
+Tints are stronger away from white (0xffffff), weaker toward white, and more opaque toward black (0). Pure white is no tint at all and pure black is a complete (opaque) black.
+
+Tint fill is an opaque fill, like a paint bucket fill:
+
+```js
+sprite.setTintFill(0x01ff70);
+```
+
+`clearTint()` removes both kinds.
+
+The four corners of a game object's texture can be tinted separately, forming gradients:
+
+```js
+sprite.setTint(0xff4136, 0xffdc00, 0x2ecc40, 0x0074d9);
+// OR
+sprite.tintTopLeft = 0xff4136; // etc.
+```
 
 Depth
 -----
