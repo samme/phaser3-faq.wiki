@@ -171,6 +171,18 @@ When a texture frame has a custom pivot set (usually in the texture atlas), the 
 
 Use `flipX` and `flipY` instead of negative scale values.
 
+Local position and bounds
+-------------------------
+
+The local center is `x`, `y` for origin (0.5, 0.5) or `gameObject.getCenter()` for any origin.
+
+The local, unrotated, unscaled bounds are given by
+
+```js
+const rect = Phaser.Display.Bounds.GetBounds(gameObject);
+// → Rectangle { x, y, width, height, … }
+```
+
 Alpha
 -----
 
