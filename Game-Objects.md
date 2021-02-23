@@ -17,7 +17,7 @@ Game Objects
 * Extern: for external rendering
 * Graphics: a boundless drawing surface for primitive shapes
 * Group: a logical grouping of other game objects
-* Image: an image
+* Image: a texture image
 * Layer: a visual grouping of other game objects. No transforms
 * Mesh: a display of textured vertices
 * Particle Emitter: a stream of particles at a location
@@ -33,7 +33,7 @@ Game Objects
 * Tilemap Layer: a special image displaying a layer in a tilemap
 * Tile Sprite: an image with a tiling texture
 * Video: an image showing a video
-* Zone: a nonvisible rectangular area
+* Zone: a nonvisible rectangular area. Good for input, physics, or aligning things
 
 Create a game object
 --------------------
@@ -141,8 +141,6 @@ sprite.loadTexture('bat');
 console.log(sprite.texture.key); // → 'bat'
 ```
 
-If you're using `loadTexture()` a lot, you should probably create a spritesheet or atlas and then use `setFrame()` instead.
-
 Loading or playing an animation can also change a Sprite's texture:
 
 ```js
@@ -195,7 +193,7 @@ Phaser.Display.Bounds.SetLeft(gameObject, 0);
 
 The local, scaled, unrotated bounds are given by
 
-```
+```js
 const rect = gameObject.getBounds();
 // → Rectangle { x, y, width, height, left, top, right, bottom … }
 ```
@@ -208,7 +206,7 @@ You can also get the corners separately:
 const { x, y } = gameObject.getTopLeft();
 ```
 
-```
+```js
 const { x, y } = gameObject.getBottomLeft();
 ```
 
@@ -280,8 +278,6 @@ Depth
 -----
 
 Game objects are rendered by their position in the display list, start to end (or back to front). By default this is the order you added them to the scene in.
-
-You can adjust this by moving game objects directly or by setting a depth sort order.
 
 State
 -----
@@ -377,7 +373,7 @@ or in the class:
 this.scene.add.existing(this);
 ```
 
-If you override the class's `preUpdate()` method, call the superclass method as well, usually:
+If you override the class's `preUpdate()` method, call the superclass method as well:
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
@@ -388,6 +384,8 @@ class MummySprite extends Phaser.GameObjects.Sprite {
   }
 }
 ```
+
+Otherwise your game object may freeze.
 
 Debugging
 ---------
