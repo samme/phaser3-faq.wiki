@@ -163,7 +163,7 @@ For most game objects that have `displayWidth` and `displayHeight` properties, u
 
 `displayOriginX` is `width * originX` and `displayOriginY` is `height * originY`. They are unrelated to `displayWidth` and `displayHeight`, since they refer to the intrinsic size.
 
-Frame-based game objects (Image, Sprite) change size when switching frames or textures.
+Frame-based game objects (Image, Sprite) may change size when switching frames or textures.
 
 When a texture frame has a custom pivot set (usually in the texture atlas), the game object origin is updated automatically when changing frames.
 
@@ -174,7 +174,9 @@ Use `flipX` and `flipY` instead of negative scale values.
 Local position and bounds
 -------------------------
 
-The local center is `x`, `y` for origin (0.5, 0.5) or `gameObject.getCenter()` for any origin.
+For game objects not in Containers, local coordinates are also world coordinates.
+
+The local center is `gameObject.x`, `gameObject.y` for origin (0.5, 0.5) or `gameObject.getCenter()` for any origin.
 
 The local, unrotated, unscaled bounds are given by
 
@@ -220,9 +222,9 @@ const top = gameObject.y - gameObject.originY * gameObject.displayHeight;
 World position and bounds
 -------------------------
 
-For game objects in Containers.
+These are for game objects in Containers.
 
-The center in world coordinates is
+The game object's center in world coordinates is
 
 ```js
 const { tx, ty } = gameObject.getWorldTransformMatrix();
@@ -238,8 +240,7 @@ const rect = gameObject.getBounds(undefined, true);
 And the corners in world coordinates are
 
 ```js
-const { x, y } = gameObject.getTopLeft(undefined, true);
-// etc.
+const { x, y } = gameObject.getTopLeft(undefined, true); // etc.
 ```
 
 Alpha
@@ -299,6 +300,12 @@ mummy.getData('health'); // → 3
 
 Use `name` to identify your game objects.
 
+```js
+this.add.sprite(0, 0, 'bat').setName('bat1');
+
+mummy.setName('Reginald');
+```
+
 Events
 ------
 
@@ -309,9 +316,6 @@ Each game object emits ADDED_TO_SCENE, REMOVED_FROM_SCENE, and DESTROY.
 Interactive game objects also emit interaction events.
 
 Videos also emit playback events.
-
-Actions
--------
 
 Creation patterns
 -----------------
