@@ -391,5 +391,19 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 
 Otherwise your game object may freeze.
 
-Debugging
----------
+Problems
+--------
+
+### I added a game object but I can't see it
+
+The game developer's lament.
+
+- it's outside the game canvas
+- it's outside the camera viewport
+- it has the "default" (blank) texture
+- it's not on the display list
+- it has `visible === false`
+- it has `alpha === 0`
+- it has scale 0 or `displayWidth === 0` and `displayHeight === 0`
+- it's masked
+- it was already destroyed
