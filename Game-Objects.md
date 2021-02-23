@@ -182,7 +182,66 @@ The local, unrotated, unscaled bounds are given by
 
 ```js
 const rect = Phaser.Display.Bounds.GetBounds(gameObject);
-// → Rectangle { x, y, width, height, … }
+// → Rectangle { x, y, width, height, left, top, right, bottom … }
+```
+
+You can get or set the edge coordinates as well:
+
+```js
+const left = Phaser.Display.Bounds.GetLeft(gameObject);
+
+Phaser.Display.Bounds.SetLeft(gameObject, 0);
+```
+
+The local, scaled, unrotated bounds are given by
+
+```
+const rect = gameObject.getBounds();
+// → Rectangle { x, y, width, height, left, top, right, bottom … }
+```
+
+This is the smallest rectangle containing all four corners, including rotation and scaling.
+
+You can also get the corners separately:
+
+```js
+const { x, y } = gameObject.getTopLeft();
+```
+
+```
+const { x, y } = gameObject.getBottomLeft();
+```
+
+You can calculate the local, unrotated, scaled bounds yourself:
+
+```js
+const left = gameObject.x - gameObject.originX * gameObject.displayWidth;
+const top = gameObject.y - gameObject.originY * gameObject.displayHeight;
+```
+
+World position and bounds
+-------------------------
+
+For game objects in Containers.
+
+The center in world coordinates is
+
+```js
+const { tx, ty } = gameObject.getWorldTransformMatrix();
+```
+
+The bounds in world coordinates are
+
+```js
+const rect = gameObject.getBounds(undefined, true);
+// → Rectangle { x, y, width, height, left, top, right, bottom … }
+```
+
+And the corners in world coordinates are
+
+```js
+const { x, y } = gameObject.getTopLeft(undefined, true);
+// etc.
 ```
 
 Alpha
