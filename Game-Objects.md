@@ -314,6 +314,17 @@ gameObject.setDepth(1);
 
 Game objects in containers can't be depth sorted this way.
 
+Scroll factor
+-------------
+
+Scroll factor controls how much game objects move (relative to the game canvas) when the camera is scrolled.
+
+```js
+gameObject.setScrollFactor(0, 0);
+```
+
+The default values are (1, 1). Scroll factor (0, 0) can be used for fixed backgrounds or UI elements. Factors between 0 and 1 can be used for parallax scrolling effects.
+
 State
 -----
 
