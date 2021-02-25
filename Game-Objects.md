@@ -280,6 +280,35 @@ Depth
 
 Game objects are rendered by their position in the display list, start to end (or back to front). By default this is the order you added them to the scene in.
 
+You can move them within the display list:
+
+```js
+this.children.bringToTop(gameObject);
+this.children.sendToBack(gameObject);
+this.children.moveUp(gameObject);
+this.children.moveDown(gameObject);
+this.children.moveTo(gameObject, 2);
+```
+
+`this.children` is the scene display list, also found at `this.sys.displayList`.
+
+Game objects in containers can be moved the same way by the container's methods:
+
+```js
+container.bringToTop(gameObject);
+// etc.
+```
+
+You can assign a depth-sort order (z-index):
+
+```js
+gameObject.setDepth(1);
+```
+
+`depth` (z-index) is a sort order, not a position in the display list. All game objects have a default `depth` of 0. Larger depths sort to the front of smaller depths. The sorting happens right before the scene renders. Game objects keep their `depth` after sorting.
+
+Game objects in containers can't be depth sorted this way.
+
 State
 -----
 
