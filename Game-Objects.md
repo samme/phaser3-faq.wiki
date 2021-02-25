@@ -243,6 +243,11 @@ And the corners in world coordinates are
 const { x, y } = gameObject.getTopLeft(undefined, true); // etc.
 ```
 
+Geometry
+--------
+
+A game object's center can be used as a point and its bounds (see above) can be used as a rectangle.
+
 Alpha
 -----
 
