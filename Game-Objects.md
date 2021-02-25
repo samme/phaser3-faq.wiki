@@ -394,13 +394,15 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 }
 ```
 
-Phaser game object classes don't **add** themselves to the scene, so `super()` will not do that. Add the game object in the scene:
+Phaser game object classes don't **add** themselves to the scene, so `super()` will not do that.
+
+Add the game object separately, in the scene:
 
 ```js
 this.add.existing(new MummySprite(this, 0, 0));
 ```
 
-or in the class:
+or add it from the class:
 
 ```js
 this.scene.add.existing(this);
@@ -419,6 +421,31 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 ```
 
 Otherwise your game object may freeze.
+
+A game object's `update()` method isn't called automatically. You can
+
+- call the `update()` method yourself
+- add the game object to a group with `runChildUpdate = true`.
+- bind to the scene's UPDATE event:
+
+```js
+class MummySprite extends Phaser.GameObjects.Sprite {
+  constructor () {
+    // …
+    const { events } = this.scene;
+
+    events.on('update', this.update, this);
+
+    this.once('destroy', function () {
+      events.off('update', this.update, this);
+    }, this);
+  }
+
+  update (systems, time, delta) {
+    // …
+  }
+}
+```
 
 Problems
 --------
