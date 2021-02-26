@@ -69,7 +69,7 @@ Actually, `path` can be a [Phaser.Curves.Curve](https://photonstorm.github.io/ph
 
 The other parameters we already know from [this.add.sprite()](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#sprite).
 
-Finally, `startFollow()`: from [PathFollower](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html) again, jump to the [startFollow](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html#startFollow) method:
+Finally, `startFollow()`: from [PathFollower](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html) again, jump to the [startFollow](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html#startFollow) method. Or search for `PathFollower.startFollow` in Phaser Chains.
 
 > #### startFollow( [config] [, startAt])
 > 
@@ -81,4 +81,39 @@ Indeed, `config` can be a number, like in our example (`4000`). Both arguments a
 ball1.startFollow();
 ```
 
-Now the ball moves faster. We'll see why soon.
+Now the ball moves faster.
+
+Let's try [Yoyo Follower](http://phaser.io/examples/v3/view/paths/followers/yoyo-follower), that looks fun.
+
+We have a different curve here:
+
+```js
+var curve = new Phaser.Curves.CubicBezier(startPoint, controlPoint1, controlPoint2, endPoint);
+```
+
+But the follower looks much the same:
+
+```js
+var ball = this.add.follower(curve, 50, 260, 'ball');
+```
+
+`startFollow()` is different, though. Here is our config object:
+
+```js
+ball.startFollow({
+    duration: 3000,
+    yoyo: true,
+    ease: 'Sine.easeInOut'
+});
+```
+
+Returning to [startFollow](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html#startFollow), we see that `config` is actually a union of two config types, [PathConfig](https://photonstorm.github.io/phaser3-docs/Phaser.Types.GameObjects.PathFollower.html#.PathConfig) and [NumberTweenBuilderConfig](https://photonstorm.github.io/phaser3-docs/Phaser.Types.Tweens.html#.NumberTweenBuilderConfig).
+
+Let's check [PathConfig](https://photonstorm.github.io/phaser3-docs/Phaser.Types.GameObjects.PathFollower.html#.PathConfig): there is `duration`, default `1000`. That explains why `startFollow()` with no arguments ran faster than duration `4000`. The other config properties here we haven't used, but we can guess where to find them: `rotateToPath` is probably in [Rotate To Path](http://phaser.io/examples/v3/view/paths/followers/rotate-to-path); `rotationOffset` in [Rotation Offset](http://phaser.io/examples/v3/view/paths/followers/rotation-offset); and `startAt` in [Start At](http://phaser.io/examples/v3/view/paths/followers/start-at).
+
+Now [NumberTweenBuilderConfig](https://photonstorm.github.io/phaser3-docs/Phaser.Types.Tweens.html#.NumberTweenBuilderConfig): here are `ease` and `yoyo` and some other properties we may know from Tweens. Try adding `loop: true` or `delay: 500` to our `startFollow()` config and see what happens.
+
+As for the rest in this category:
+
+- [Change Path](http://phaser.io/examples/v3/view/paths/followers/change-path) introduces a new method, [setPath()](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html#setPath).
+- [Pause and Resume](http://phaser.io/examples/v3/view/paths/followers/pause-and-resume) use [pauseFollow()](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html#pauseFollow) and [resumeFollow()](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html#resumeFollow), naturally.
