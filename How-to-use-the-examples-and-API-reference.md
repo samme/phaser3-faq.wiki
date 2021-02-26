@@ -41,14 +41,44 @@ Let's look at [Basic Follower](http://phaser.io/examples/v3/view/paths/followers
 var points = [50, 400, 200, 200, 350, 300, 500, 500, 700, 400];
 var curve = new Phaser.Curves.Spline(points);
 // […]
+
 var ball1 = this.add.follower(curve, 50, 350, 'ball');
 // […]
+
 //  Providing just a number sets the duration for following the path
 ball1.startFollow(4000);
 ```
 
-We can identify `Phaser.Curves.Spline`. From the API reference again, choose **Classes** ▸ [Phaser.Curves.Spline](https://photonstorm.github.io/phaser3-docs/Phaser.Curves.Spline.html):
+We can identify `Phaser.Curves.Spline`: choose **Classes** ▸ [Phaser.Curves.Spline](https://photonstorm.github.io/phaser3-docs/Phaser.Curves.Spline.html):
 
 > Create a smooth 2d spline curve from a series of points.
 
-For `this.add.follower()`, choose **Scene** (`this` is the scene) ▸ [add](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and jump to [follower()](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#follower).
+And `this.add.follower()`: **Scene** (`this` is the scene) ▸ [add](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and jump to [follower()](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#follower). Or search for `this.add.follower` in Phaser Chains.
+
+> #### follower(path, x, y, texture [, frame])
+> 
+> Creates a new PathFollower Game Object and adds it to the Scene. […]
+> 
+> Parameters:
+> 
+> | Name | Type               | Argument | Description                                 |
+> | ---- | ------------------ | -------- | ------------------------------------------- |
+> | path | Phaser.Curves.Path |          | The Path this PathFollower is connected to. |
+
+Actually, `path` can be a [Phaser.Curves.Curve](https://photonstorm.github.io/phaser3-docs/Phaser.Curves.Curve.html) as well, like our `Phaser.Curves.Spline`. 
+
+The other parameters we already know from [this.add.sprite()](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#sprite).
+
+Finally, `startFollow()`: from [PathFollower](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html) again, jump to the [startFollow](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.PathFollower.html#startFollow) method:
+
+> #### startFollow( [config] [, startAt])
+> 
+> Starts this PathFollower following its given Path. […]
+
+Indeed, `config` can be a number, like in our example (`4000`). Both arguments are optional, so we could call it like
+
+```js
+ball1.startFollow();
+```
+
+Now the ball moves faster. We'll see why soon.
