@@ -19,7 +19,7 @@ From the [API reference](https://photonstorm.github.io/phaser3-docs/index.html),
 > 
 > PathFollowers are bound to a single Path at any one time and can traverse the length of the Path, from start to finish, forwards or backwards, or from any given point on the Path to its end. They can optionally rotate to face the direction of the path, be offset from the path coordinates or rotate independently of the Path.
 
-Let's find some examples. This is tricky, because Path Follower isn't in [http://phaser.io/examples/v3/category/game-objects](Game Objects) with the others; it's in [Paths/Followers](http://phaser.io/examples/v3/category/paths/followers). Now we see
+Let's find some examples. This is tricky, because Path Follower isn't in [Game Objects](http://phaser.io/examples/v3/category/game-objects) with the others; it's in [Paths/Followers](http://phaser.io/examples/v3/category/paths/followers). Now we see
 
 > - Basic Follower
 > - Change Path
