@@ -4,7 +4,7 @@ Strategy
 - Load assets before using them
 - Load shared assets in a "boot" scene and nonshared assets in the scene they will be used in 
 - Use a scene payload to load small assets before `preload()`, if needed
-- For special cases, run the scene loader manually and use 
+- For special cases, run the scene loader manually and use event callbacks
 
 Assets
 ------
@@ -33,16 +33,18 @@ All the "load" methods queue a file by key (name) and URL.
 ```js
 this.load.image('treasure', 'treasure.png');
 // OR
-this.load.image({ key: 'treasure', url: 'treasure.png'});
+this.load.image({ key: 'treasure', url: 'treasure.png' });
 ```
 
-If you don't care for the key–URL distinction, pass the URL as `key` and omit `url`:
+If you don't care for the key/URL distinction, pass the URL as `key` and omit `url`:
 
 ```js
 this.load.image('treasure.png');
 // OR
 this.load.image({ key: 'treasure.png'});
 ```
+
+Then keys and URLs are identical.
 
 Each method can take an array, so there is no need to loop:
 
@@ -70,6 +72,10 @@ const files = {
   image: {/* … */},
   spritesheet: {/* … */},
 };
+
+this.load.animation(files.animation);
+this.load.audio(files.audio);
+// …
 ```
 
 But by then you're nearly writing a [File Pack](https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.PackFile.html):
