@@ -2,7 +2,7 @@ Strategy
 --------
 
 - Load assets before using them
-- Load shared assets in a "boot" scene and nonshared assets in the scene they will be used in 
+- Load shared assets in a "preloader" scene and nonshared assets in the scene they will be used in 
 - Use a scene payload to load small assets before `preload()`, if needed
 - For special cases, run the scene loader manually and use event callbacks
 
@@ -20,11 +20,6 @@ The loader
 
 Each scene has a loader plugin, `this.load`, for loading assets.
 
-preload()
----------
-
-`preload()` is a special scene method that lets you queue files for loading. When `preload()` returns, if the scene loader has any files queued (added), it will start loading automatically and the scene `create()` method will be called only after loading is finished.
-
 Adding files to the loader
 --------------------------
 
@@ -36,7 +31,7 @@ this.load.image('treasure', 'treasure.png');
 this.load.image({ key: 'treasure', url: 'treasure.png' });
 ```
 
-If you don't care for the key/URL distinction, pass the URL as `key` and omit `url`:
+If you don't care for the key/URL distinction, pass the URL itself as `key` and omit `url`:
 
 ```js
 this.load.image('treasure.png');
@@ -44,9 +39,19 @@ this.load.image('treasure.png');
 this.load.image({ key: 'treasure.png'});
 ```
 
-Then keys and URLs are identical.
+Then the asset key and URL are identical.
 
-Each method can take an array, so there is no need to loop:
+The loader will not add assets with duplicate keys (per asset type) at all:
+
+```js
+// MISTAKE
+this.load.image('sky', 'sky1.png');
+this.load.image('sky', 'sky2.png');
+// 'sky1.png' is loaded and stored as 'sky'.
+// 'sky2.png' is not added or loaded.
+```
+
+Each "load" method can take an array, so there is no need to loop:
 
 ```js
 this.load.image([
@@ -91,7 +96,40 @@ this.load.pack('pack1', {
 });
 ```
 
-The pack section name (`section1`) looks redundant here, but it is required.
+preload()
+---------
+
+Most of the time you will load assets in a scene `preload()` method.
+
+When `preload()` returns, the loader starts automatically only if has any files queued, then `create()` is called only after loading finishes.
+
+If no files are queued, the loader doesn't start or complete and `create()` is called immediately. This is what happens during a typical scene restart. No loading at all happens during the second scene cycle.
+
+Scene payload
+-------------
+
+A scene payload lets you load assets right when the scene starts:
+
+```js
+const sceneConfig = {
+  pack: {
+    files: [
+      { type: 'json', key: 'settings', url: 'settings.json' },
+      { type: 'image', key: 'bar', url: 'bar.png' }
+    ]
+  },
+  init: function () {
+    this.game.registry.merge(this.cache.json.get('settings'));
+  },
+  preload: function () {
+    const loadingBar = this.add.image(0, 0, 'bar');
+    // …
+  }
+};
+```
+
+It's best for small assets you want to use right away, before `create()`. The scene does nothing at all until the payload completes.
+
 
 
 
