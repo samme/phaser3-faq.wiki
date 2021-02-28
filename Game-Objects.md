@@ -97,7 +97,7 @@ Permanently remove a game object:
 sprite.destroy();
 ```
 
-Destroyed game objects can't be reused. You can detect a destroyed game object by `gameObject.scene === undefined`.
+Destroyed game objects can't be reused. You can detect a destroyed game object by `gameObject.scene === undefined`. (It has `active === false` and `visible === false` as well.)
 
 All game objects are destroyed when the scene is stopped, so you don't need to do that yourself.
 
@@ -115,7 +115,7 @@ console.log(sprite.frame.name); // → 1
 
 The `texture` argument (`'mummy'`) is the key (name) of the texture to load into the sprite when creating it. It has no other significance.
 
-Textured game objects can't be created without a texture. They will receive the "default" texture (32 × 32 transparent):
+Textured game objects can't be created without a texture. Instead they will receive the "default" texture (32 × 32 transparent):
 
 ```js
 const sprite = this.add.sprite(0, 0);
@@ -128,8 +128,11 @@ Use an invisible sprite instead, or a Zone.
 Change texture frames:
 
 ```js
+// numbered frames
 sprite.setFrame(2);
-
+// OR
+// named frames
+sprite.setFrame('walkLeft');
 ```
 
 Change texture:
@@ -256,21 +259,21 @@ Alpha
 Tint
 ----
 
-Tint is an additive color effect on a game object's texture, a bit like dye:
+**Tint** is a dye-like color effect on a game object's texture.
 
 ```js
 sprite.setTint(0xff4136);
 ```
 
-Tints are stronger away from white (0xffffff), weaker toward white, and more opaque toward black (0). Pure white is no tint at all and pure black is a complete (opaque) black.
+Mathematically, tint multiplies each texture pixel by the tint color, so a tinted pixel is never brighter than an untinted one. White tint (0xffffff or 1) has no effect and black tint (0) makes all pixels black. In the texture, white pixels tint completely and black pixels not at all.
 
-Tint fill is an opaque fill, like a paint bucket fill:
+**Tint fill** is an opaque fill, like a paint bucket fill:
 
 ```js
 sprite.setTintFill(0x01ff70);
 ```
 
-`clearTint()` removes both kinds.
+`clearTint()` removes both kinds of tint.
 
 The four corners of a game object's texture can be tinted separately, forming gradients:
 
@@ -320,6 +323,7 @@ Scroll factor
 Scroll factor controls how much game objects move (relative to the game canvas) when the camera is scrolled.
 
 ```js
+// No scrolling
 gameObject.setScrollFactor(0, 0);
 ```
 
@@ -440,8 +444,8 @@ Otherwise your game object may freeze.
 
 A game object's `update()` method isn't called automatically. You can
 
-- call the `update()` method yourself
-- add the game object to a group with `runChildUpdate = true`.
+- call the `update()` method yourself; or
+- add the game object to a group with `runChildUpdate = true`; or
 - bind to the scene's UPDATE event:
 
 ```js
