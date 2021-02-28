@@ -11,7 +11,7 @@ Assets
 
 There are many [types](https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.html), and you can read about all of them.
 
-Assets need to be loaded (in the game caches or Texture Manager) before you can use them, but once loaded, they are available everywhere.
+Assets need to be loaded before you can use them, but once loaded, they are available everywhere. It doesn't matter which loader or scene loaded them. Once loaded they are in the Texture Manager (`this.textures`) or the asset caches (`this.cache`).
 
 Use unique keys (names) for assets.
 
@@ -80,10 +80,11 @@ const files = {
 
 this.load.animation(files.animation);
 this.load.audio(files.audio);
+this.load.image(files.images);
 // …
 ```
 
-But by then you're nearly writing a [File Pack](https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.PackFile.html):
+A [File Pack](https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.PackFile.html) could do as well:
 
 ```js
 this.load.pack('pack1', {
@@ -101,14 +102,14 @@ preload()
 
 Most of the time you will load assets in a scene `preload()` method.
 
-When `preload()` returns, the loader starts automatically only if has any files queued, then `create()` is called only after loading finishes.
+When `preload()` returns, the loader starts automatically only if it has any files queued, then `create()` is called only after loading finishes.
 
 If no files are queued, the loader doesn't start or complete and `create()` is called immediately. This is what happens during a typical scene restart. No loading at all happens during the second scene cycle.
 
 Scene payload
 -------------
 
-A scene payload lets you load assets right when the scene starts:
+A scene payload lets you load assets completely while the scene is starting:
 
 ```js
 const sceneConfig = {
@@ -130,6 +131,22 @@ const sceneConfig = {
 
 It's best for small assets you want to use right away, before `create()`. The scene does nothing at all until the payload completes.
 
+Removing assets
+---------------
 
+You can remove assets to save memory.
+
+Remove textures from the Texture Manager:
+
+```js
+this.textures.remove('conch');
+```
+
+and other assets from their respective caches:
+
+```js
+this.cache.audio.remove('chime');
+this.cache.json.remove('settings');
+```
 
 
