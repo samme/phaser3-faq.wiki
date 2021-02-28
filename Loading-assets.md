@@ -31,12 +31,17 @@ this.load.image('treasure', 'treasure.png');
 this.load.image({ key: 'treasure', url: 'treasure.png' });
 ```
 
-If you don't care for the key/URL distinction, pass the URL itself as `key` and omit `url`:
+As a shortcut, passing `key` only sets the `url` as well, using a default extension (by asset type):
 
 ```js
-this.load.image('treasure.png');
-// OR
-this.load.image({ key: 'treasure.png'});
+// `url` will be 'treasure.png'
+this.load.image('treasure');
+```
+
+If you don't care for the key/URL distinction, you can pass:
+
+```js
+this.load.image({ key: 'treasure.png', extension: '' });
 ```
 
 Then the asset key and URL are identical.
@@ -55,9 +60,9 @@ Each "load" method can take an array, so there is no need to loop:
 
 ```js
 this.load.image([
-  'conch.png',
-  'treasure.png',
-  'trident.png'
+  'conch',
+  'treasure',
+  'trident'
 ]);
 ```
 
@@ -97,6 +102,8 @@ this.load.pack('pack1', {
 });
 ```
 
+You can add assets to the load queue while the loader is running. `load.multiatlas()`, `load.pack()`, and `load.spine()` do this.
+
 preload()
 ---------
 
@@ -134,7 +141,7 @@ It's best for small assets you want to use right away, before `create()`. The sc
 Removing assets
 ---------------
 
-You can remove assets to save memory.
+You can remove assets to save memory. Remove any game objects or scene objects (e.g., Sounds) using these assets first! 
 
 Remove textures from the Texture Manager:
 
@@ -149,4 +156,5 @@ this.cache.audio.remove('chime');
 this.cache.json.remove('settings');
 ```
 
+Removing assets in to reuse their keys for different assets is usually a bad idea.
 
