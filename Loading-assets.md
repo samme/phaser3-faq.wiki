@@ -77,16 +77,16 @@ Thus you could write your own manifest pretty easily:
 
 ```js
 const files = {
-  animation: {/* … */},
-  audio: {/* … */},
-  image: {/* … */},
-  spritesheet: {/* … */},
+  animation: [/* … */],
+  audio: [/* … */],
+  image: [/* … */],
+  spritesheet: [/* … */],
 };
 
 this.load.animation(files.animation);
 this.load.audio(files.audio);
 this.load.image(files.images);
-// …
+this.load.spritesheet(files.spritesheet};
 ```
 
 A [File Pack](https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.PackFile.html) could do as well:
@@ -102,7 +102,15 @@ this.load.pack('pack1', {
 });
 ```
 
-You can add assets to the load queue while the loader is running. `load.multiatlas()`, `load.pack()`, and `load.spine()` do this.
+You can add assets to the load queue while the loader is running. `load.multiatlas()`, `load.pack()`, and `load.spine()` work this way.
+
+```
+this.load.json('level1');
+this.load.on('filecomplete-level1', (key, type, data) => {
+  this.load.image(data.images);
+  this.load.spritesheet(data.spritesheets);
+});
+```
 
 preload()
 ---------
@@ -111,12 +119,12 @@ Most of the time you will load assets in a scene `preload()` method.
 
 When `preload()` returns, the loader starts automatically only if it has any files queued, then `create()` is called only after loading finishes.
 
-If no files are queued, the loader doesn't start or complete and `create()` is called immediately. This is what happens during a typical scene restart. No loading at all happens during the second scene cycle.
+If no files are queued when `preload()` returns, the loader doesn't start or complete and `create()` is called immediately.
 
 Scene payload
 -------------
 
-A scene payload lets you load assets completely while the scene is starting:
+A scene payload lets you load assets right when the scene starts.
 
 ```js
 const sceneConfig = {
@@ -156,5 +164,5 @@ this.cache.audio.remove('chime');
 this.cache.json.remove('settings');
 ```
 
-Removing assets in to reuse their keys for different assets is usually a bad idea.
+Removing assets to reuse their keys for different assets is usually a bad idea.
 
