@@ -64,9 +64,7 @@ this.load.image([
   'treasure',
   'trident'
 ]);
-```
 
-```js
 this.load.spritesheet({
   { key: 'mermaid', url: 'mermaid.png', frameConfig: { frameWidth: 16, frameHeight: 16 } },
   { key: 'merman', url: 'merman', frameConfig: { frameWidth: 16, frameHeight: 16 } }
@@ -102,15 +100,17 @@ this.load.pack('pack1', {
 });
 ```
 
-You can add assets to the load queue while the loader is running. `load.multiatlas()`, `load.pack()`, and `load.spine()` work this way.
+You can add assets to the load queue while the loader is running:
 
-```
+```js
 this.load.json('level1');
 this.load.on('filecomplete-level1', (key, type, data) => {
   this.load.image(data.images);
   this.load.spritesheet(data.spritesheets);
 });
 ```
+
+`load.multiatlas()`, `load.pack()`, and `load.spine()` work this way.
 
 preload()
 ---------
@@ -124,7 +124,7 @@ If no files are queued when `preload()` returns, the loader doesn't start or com
 Scene payload
 -------------
 
-A scene payload lets you load assets right when the scene starts.
+A scene payload lets you load assets right when the scene starts. The scene waits for the payload to download completely before it continues.
 
 ```js
 const sceneConfig = {
@@ -144,7 +144,7 @@ const sceneConfig = {
 };
 ```
 
-It's best for small assets you want to use right away, before `create()`. The scene does nothing at all until the payload completes.
+It's best for small assets you want to use right away, before `create()`.
 
 Removing assets
 ---------------
