@@ -15,6 +15,9 @@ Assets need to be loaded before you can use them, but once loaded, they are avai
 
 Use unique keys (names) for assets.
 
+Where to load assets
+--------------------
+
 The loader
 ----------
 
@@ -49,11 +52,11 @@ Then the asset key and URL are identical.
 The loader will not add assets with duplicate keys (per asset type) at all:
 
 ```js
-// MISTAKE
 this.load.image('sky', 'sky1.png');
+// MISTAKE:
 this.load.image('sky', 'sky2.png');
-// 'sky1.png' is loaded and stored as 'sky'.
-// 'sky2.png' is not added or loaded.
+// 'sky1.png' will be loaded and stored as 'sky'.
+// 'sky2.png' will not be added or loaded.
 ```
 
 Each "load" method can take an array, so there is no need to loop:
@@ -145,6 +148,9 @@ const sceneConfig = {
 ```
 
 It's best for small assets you want to use right away, before `create()`.
+
+Background loading
+------------------
 
 Removing assets
 ---------------
