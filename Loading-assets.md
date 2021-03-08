@@ -68,10 +68,10 @@ this.load.image([
   'trident'
 ]);
 
-this.load.spritesheet({
+this.load.spritesheet([
   { key: 'mermaid', url: 'mermaid.png', frameConfig: { frameWidth: 16, frameHeight: 16 } },
   { key: 'merman', url: 'merman', frameConfig: { frameWidth: 16, frameHeight: 16 } }
-});
+]);
 ```
 
 Thus you could write your own manifest pretty easily:
@@ -151,6 +151,55 @@ It's best for small assets you want to use right away, before `create()`.
 
 Background loading
 ------------------
+
+To load assets outside of `create()`, you add files as usual, listen for completion events, and then start the loader yourself.
+
+```js
+this.load
+  .image(['conch', 'treasure', 'trident'])
+  .once('complete', () => {
+    // All files complete
+  })
+  .start();
+```
+
+It's fine if two processes both "start" the loader:
+
+```js
+button1.once('pointerdown', () => {
+  this.load
+    .video('macaque')
+    .once('filecomplete-video-macaque', () => {
+      this.add.video(0, 0, 'macaque');
+    })
+    .start();
+});
+
+button2.once('pointerdown', () => {
+  this.load
+    .video('macaw')
+    .once('filecomplete-video-macaw', () => {
+      this.add.video(0, 0, 'macaw');
+    })
+    .start();
+});
+```
+
+Other scenes should listen for "add" events from the game caches or Texture Manager:
+
+```js
+this.cache.audio.on('add', (cache, key) => {
+  if (key === 'music') {
+    this.sound.play('music');
+  }
+});
+
+this.textures.on('addtexture', (key) => {
+  if (key === 'map') {
+    this.add.image(0, 0, 'map');
+  }
+});
+```
 
 Removing assets
 ---------------
