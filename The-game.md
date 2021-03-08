@@ -8,6 +8,7 @@ new Phaser.Game({
     }
   }
 });
+```
 
 There are a lot of [config options](https://photonstorm.github.io/phaser3-docs/Phaser.Types.Core.html#.GameConfig), and you can read about all of them.
 
