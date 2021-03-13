@@ -1,6 +1,6 @@
-Textures are images with named frames. Frames are areas on the texture that can be painted on the game canvas.
+Textures are images with named frames. Frames are rectangular areas on a texture.
 
-`__BASE` is a special frame that represents the entire texture area.
+`__BASE` is a special frame that represents the entire texture.
 
 Texture sources
 ---------------
