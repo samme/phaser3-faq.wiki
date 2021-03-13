@@ -251,6 +251,13 @@ Geometry
 
 A game object's center can be used as a point and its bounds (see above) can be used as a rectangle.
 
+Crop
+----
+
+
+Input
+-----
+
 Alpha
 -----
 
