@@ -1,6 +1,13 @@
-Textures are images with named frames. Frames are rectangular areas on a texture.
+Textures are images with named frames.
 
-`__BASE` is a special frame that represents the entire texture.
+Frames are rectangular areas on a texture. `__BASE` is a special frame that represents the entire texture.
+
+There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSING` (32 × 32 green slashed box), and `__WHITE` (2 × 2 white). You could even use them if you like:
+
+```js
+// Starfield!
+this.add.blitter('__WHITE');
+```
 
 Texture sources
 ---------------
