@@ -14,11 +14,17 @@ this.add.blitter('__WHITE');
 Texture sources
 ---------------
 
-A single-image texture has no frames except `__BASE`.
+Textures are created for you when you load images.
 
-A spritesheet texture has identically sized frames in rows and columns, named numerically.
+`load.image()` makes a texture with exactly one frame, `__BASE`.
 
-A texture atlas has frames of any size in any arrangement.
+`load.spritesheet()` makes a texture with identically sized frames in rows and columns, named numerically, starting at `0`.
+
+`load.atlas()` makes a texture with frames of any size and arrangement. The frame names come from the atlas metadata.
+
+The docs sometimes describe spritesheet frame "indexes" vs. atlas frame "keys", but they are same thing — frame names.
+
+The blank textures are Canvas Texture and Render Texture.
 
 
 
