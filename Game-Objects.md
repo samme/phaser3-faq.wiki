@@ -249,11 +249,18 @@ const { x, y } = gameObject.getTopLeft(undefined, true); // etc.
 Geometry
 --------
 
-A game object's center can be used as a point and its bounds (see above) can be used as a rectangle.
+A game object's center can be used as a point and its bounds can be used as a rectangle.
 
 Crop
 ----
 
+Crop clips the visible area of a game object's texture frame. 
+
+```js
+image.setCrop(0, 0, 64, 32);
+```
+
+The values are in texture coordinates, where (0, 0) is the top-left of the texture.
 
 Input
 -----
