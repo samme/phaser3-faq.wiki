@@ -254,7 +254,7 @@ A game object's center can be used as a point and its bounds can be used as a re
 Crop
 ----
 
-Crop clips the visible area of a game object's texture frame. 
+Crop clips the visible area of a game object's texture frame. It doesn't move the texture.
 
 ```js
 image.setCrop(0, 0, 64, 32);
@@ -264,6 +264,54 @@ The values are in texture coordinates, where (0, 0) is the top-left of the textu
 
 Input
 -----
+
+Use `setInteractive()` to let a game object receive input events. Any game object can be made interactive, but only some have an automatic hit area. For the others you need to provide a hit area and hit test function.
+
+For game objects with a texture frame (`frame`) or a nonzero `width` and `height`, `setInteractive()` with no arguments creates a rectangular hit area of the same size:
+
+```js
+const sprite = this.add.sprite(0, 0, 'mummy').setInteractive();
+
+console.log(sprite.input.hitArea); // → Rectangle { x: 0, y: 0, width: 32, height: 48 }
+```
+
+`hitArea` is in local coordinates, where (0, 0) is the top-left of the game object.
+
+We can construct the same hit area manually. We must pass a hit area **and** hit test function:
+
+```js
+sprite.setInteractive(
+  new Phaser.Geom.Rectangle(0, 0, sprite.frame.realWidth, sprite.frame.realHeight),
+  Phaser.Geom.Rectangle.Contains
+);
+```
+
+We can use any geometry shape, with the corresponding `Contains` function:
+
+```js
+sprite.setInteractive(
+  new Phaser.Geom.Circle(sprite.displayOriginX, sprite.displayOriginY, sprite.width),
+  Phaser.Geom.Circle.Contains
+);
+```
+
+And we can use our own hit area and test function:
+
+```js
+sprite.setInteractive({
+  hitArea: [
+    new Phaser.Geom.Circle(0, 0, 32),
+    new Phaser.Geom.Circle(64, 64, 32),
+    new Phaser.Geom.Circle(128, 128, 32)
+  ],
+
+  hitAreaCallback: (hitArea, x, y, gameObject) => {
+    return hitArea[0].contains(x, y) ||
+        hitArea[1].contains(x, y) ||
+        hitArea[2].contains(x, y);
+  }
+});
+```
 
 Alpha
 -----
