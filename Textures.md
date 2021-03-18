@@ -101,3 +101,18 @@ texture.add('walk05', 0, 80, 0, 16, 24);
 
 console.log(texture.firstFrame); // -> 0
 ```
+
+The blank textures are Canvas Textures and Render Textures.
+
+Canvas Texture
+--------------
+
+Render Texture
+--------------
+
+A Render Texture is actually a game object.
+
+```js
+const rt = this.make.renderTexture({ width: 100, height: 100 }, false);
+const texture = rt.save('bubbles');
+```
