@@ -1,6 +1,6 @@
 Textures are images with frames.
 
-Frames are named rectangular areas on a texture. `__BASE` is a special frame that represents the entire texture.
+Frames are named rectangular areas on a texture. The docs call frame names "indexes" (for spritesheets) or "keys" (for atlases), but they are the same thing. `__BASE` is a special frame that represents the entire texture.
 
 Textures are stored in the Texture Manager, `this.textures` in a scene.
 
@@ -89,12 +89,12 @@ const texture = this.textures.get('image');
 
 console.log(texture.firstFrame); // -> '__BASE'
 
-// Spritesheet style names
+// Frames named like a spritesheet
 texture.add(0, 0, 0, 0, 16, 24);
 texture.add(1, 0, 16, 0, 16, 24);
 texture.add(2, 0, 32, 0, 16, 24);
 
-// Atlas style names
+// Frames named like an atlas
 texture.add('walk03', 0, 0, 48, 16, 24);
 texture.add('walk04', 0, 64, 0, 16, 24);
 texture.add('walk05', 0, 80, 0, 16, 24);
