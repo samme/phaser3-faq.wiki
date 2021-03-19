@@ -1,6 +1,6 @@
 Textures are images with frames.
 
-Frames are named rectangular areas on a texture. The docs call frame names "indexes" (for spritesheets) or "keys" (for atlases), but they are the same thing. `__BASE` is a special frame that represents the entire texture.
+Frames are named rectangular areas on a texture. The docs call frame names "indexes" (for spritesheets) or "keys" (for atlases), but they are the same thing. All textures have a special frame, `__BASE`, that represents the entire texture.
 
 Textures are stored in the Texture Manager, `this.textures` in a scene.
 
@@ -15,6 +15,15 @@ There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSIN
 ```js
 // Starfield!
 this.add.blitter('__WHITE');
+```
+
+A game object holds its current texture and frame in `texture` and `frame`:
+
+```js
+const mummy = this.add.sprite(0, 0, 'mummy', 1);
+
+mummy.texture === this.textures.get('mummy'); // → true
+mummy.frame === this.textures.get('mummy').get(1); // → true
 ```
 
 Texture sources
@@ -40,7 +49,7 @@ function create() {
 }
 ```
 
-`load.spritesheet()` makes a texture with identically sized frames in rows and columns, named numerically, starting at `0`.
+`load.spritesheet()` makes a texture with identically sized frames in rows and columns, named as consecutive integers, starting at `0`.
 
 ```js
 function preload() {
@@ -80,25 +89,25 @@ function create() {
 }
 ```
 
-The docs sometimes describe spritesheet frame "indexes" vs. atlas frame "keys", but they are same thing, frame names.
-
-You can add frames to any texture:
+You can add frames to any texture. A single-frame texture can be made to work like a spritesheet or atlas this way.
 
 ```js
 const texture = this.textures.get('image');
 
+// This is a single-frame texture
 console.log(texture.firstFrame); // -> '__BASE'
 
-// Frames named like a spritesheet
+// Add frames, named like a spritesheet
 texture.add(0, 0, 0, 0, 16, 24);
 texture.add(1, 0, 16, 0, 16, 24);
 texture.add(2, 0, 32, 0, 16, 24);
 
-// Frames named like an atlas
+// Add frames, named like an atlas
 texture.add('walk03', 0, 0, 48, 16, 24);
 texture.add('walk04', 0, 64, 0, 16, 24);
 texture.add('walk05', 0, 80, 0, 16, 24);
 
+// `firstFrame` is the default frame
 console.log(texture.firstFrame); // -> 0
 ```
 
