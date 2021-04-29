@@ -1,0 +1,1 @@
+Cameras are recreated each time the scene starts.
