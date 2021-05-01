@@ -1,4 +1,4 @@
-Game Objects are semipermanent objects you add to a game scene. Most are "sprites" of some sort.
+Game Objects are semipermanent objects you add to a game scene. Most are "[sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))" of some sort.
 
 Strategy
 --------
