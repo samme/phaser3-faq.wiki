@@ -60,7 +60,7 @@ Game objects can be instantiated and then added manually:
 const sprite = this.add.existing(new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy'));
 ```
 
-Game objects can be created in a disabled state:
+Game objects can be created in a disabled or invisible state:
 
 ```js
 const sprite = this.add.sprite(0, 0, 'mummy').setActive(false).setVisible(false);
@@ -158,7 +158,7 @@ Position, origin, and size
 
 `x` and `y` are the game object's local position (if within a Container) or local and world position (if not within a Container).
 
-`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Most game objects have a default origin of (0.5, 0.5), the center. Flipping, rotation, and scaling happen from the origin.
+`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Flipping, rotation, and scaling happen from the origin. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Container and Graphics have a nonconfigurable origin of (0, 0).
 
 For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size. `displayWidth` is `width * scaleX` and `displayHeight` is `height * scaleY`.
 
@@ -277,7 +277,7 @@ console.log(sprite.input.hitArea); // → Rectangle { x: 0, y: 0, width: 32, hei
 
 `hitArea` is in local coordinates, where (0, 0) is the top-left of the game object.
 
-We can construct the same hit area manually. We must pass a hit area **and** hit test function:
+You can construct the same hit area manually. You must pass a hit area **and** hit test function:
 
 ```js
 sprite.setInteractive(
@@ -286,7 +286,7 @@ sprite.setInteractive(
 );
 ```
 
-We can use any geometry shape, with the corresponding `Contains` function:
+You can use any geometry shape, with the corresponding `Contains` function:
 
 ```js
 sprite.setInteractive(
@@ -295,7 +295,7 @@ sprite.setInteractive(
 );
 ```
 
-And we can use our own hit area and test function:
+You can use your own hit area and test function:
 
 ```js
 sprite.setInteractive({
@@ -327,7 +327,7 @@ Tint
 sprite.setTint(0xff4136);
 ```
 
-Mathematically, tint multiplies each texture pixel by the tint color, so a tinted pixel is never brighter than an untinted one. White tint (0xffffff or 1) has no effect and black tint (0) makes all pixels black. In the texture, white pixels tint completely and black pixels not at all.
+Mathematically, tint multiplies each texture pixel by the tint color, so a tinted pixel is never brighter than an untinted one. White tint (0xffffff) has no effect and black tint (0x000000) makes all pixels black. In the texture, white pixels tint completely and black pixels not at all.
 
 **Tint fill** is an opaque fill, like a paint bucket fill:
 
@@ -426,7 +426,7 @@ Each game object emits ADDED_TO_SCENE, REMOVED_FROM_SCENE, and DESTROY.
 
 Interactive game objects also emit interaction events.
 
-Videos also emit playback events.
+Video game objects also emit playback events.
 
 Creation patterns
 -----------------
