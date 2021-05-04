@@ -160,7 +160,7 @@ Position, origin, and size
 
 `x` and `y` are the game object's local position (if within a Container) or local and world position (if not within a Container).
 
-`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Flipping, rotation, and scaling happen from the origin. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Container and Graphics have a nonconfigurable origin of (0, 0).
+`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Flipping, rotation, and scaling happen from the origin. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Container and Graphics have a nonconfigurable origin of (0, 0), as they're dimensionless.
 
 For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size. `displayWidth` is `width * scaleX` and `displayHeight` is `height * scaleY`.
 
@@ -256,7 +256,7 @@ A game object's center can be used as a point and its bounds can be used as a re
 Crop
 ----
 
-Crop clips the visible area of a game object's texture frame. It doesn't move the texture.
+Crop clips the visible area of a game object's texture frame.
 
 ```js
 image.setCrop(0, 0, 64, 32);
@@ -329,7 +329,7 @@ Tint
 sprite.setTint(0xff4136);
 ```
 
-Mathematically, tint multiplies each texture pixel by the tint color, so a tinted pixel is never brighter than an untinted one. White tint (0xffffff) has no effect and black tint (0x000000) makes all pixels black. In the texture, white pixels tint completely and black pixels not at all.
+Mathematically, tint multiplies each texture pixel by the tint color, so a tinted pixel is never brighter than an untinted one. White tint (0xffffff) has no effect and black tint (0x000000) makes all pixels black. In the texture, white pixels tint completely and black pixels not at all. So white images are good for tintable shapes or bitmap text.
 
 **Tint fill** is an opaque fill, like a paint bucket fill:
 
@@ -362,7 +362,7 @@ this.children.moveDown(gameObject);
 this.children.moveTo(gameObject, 2);
 ```
 
-`this.children` is the scene display list, also found at `this.sys.displayList`.
+(`this.children` is the scene display list, also found at `this.sys.displayList`.)
 
 Game objects in containers can be moved the same way by the container's methods:
 
@@ -379,7 +379,7 @@ gameObject.setDepth(1);
 
 `depth` (z-index) is a sort order, not a position in the display list. All game objects have a default `depth` of 0. Larger depths sort to the front of smaller depths. The sorting happens right before the scene renders. Game objects keep their `depth` after sorting.
 
-Game objects in containers can't be depth sorted this way.
+Game objects in layers can also be depth sorted this way, but game objects in containers can't.
 
 Scroll factor
 -------------
@@ -433,7 +433,7 @@ Video game objects also emit playback events.
 Creation patterns
 -----------------
 
-`make` methods are flexible and work well with structured data, like JSON.
+The `make` methods are flexible and work well with structured data, like JSON.
 
 Groups provide `create()` and `createMultiple()` methods.
 
