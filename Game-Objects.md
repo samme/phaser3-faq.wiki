@@ -1,4 +1,6 @@
-Game Objects are semipermanent objects you add to a game scene. Most are "[sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))" of some sort.
+Game objects are semipermanent objects you add to a game scene. Most are "[sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))" of some sort.
+
+Game objects are added to a scene's display list or update list or both. All game objects except Group are added to the display list; DOM Element, Group, Mesh, Particle Emitter, Particle Emitter Manager, Path Follower, Rope, Sprite, and Video are added to the update list. The update list calls a game object's `preUpdate()` method.
 
 Strategy
 --------
