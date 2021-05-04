@@ -10,10 +10,10 @@ Strategy
 Game Objects
 ------------
 
-* Bitmap Text: an image displaying text from a bitmap font
-* Blitter: a container for Bobs (simple images). Good for custom particle effects or tile rendering
-* Container: a display container for other objects
-* DOM Element: a proxy holding an HTML element
+* Bitmap Text: an image of text from a bitmap font
+* Blitter: a display container for Bobs (simple images). Good for custom particle effects or tile rendering
+* Container: a display container for other game objects
+* DOM Element: a proxy for an HTML element
 * Extern: for external rendering
 * Graphics: a boundless drawing surface for primitive shapes
 * Group: a logical grouping of other game objects
@@ -24,12 +24,12 @@ Game Objects
 * Particle Emitter Manager: a source of and container for particle emitters
 * Path Follower: a Sprite that follows a Path
 * Point Light: a spotlight effect
-* Render Texture: an image holding a modifiable texture. Good for persistent effects (decals, stamps) or composing textures
+* Render Texture: an image with a modifiable texture. Good for persistent effects (decals, stamps) or composing textures
 * Rope: a Sprite of linked texture strips
 * Shape: a shape image
-* Sprite: an image with animation
+* Sprite: a texture image with animation
 * Shader: an image drawn by a shader
-* Text: an image displaying Canvas text
+* Text: an image of Canvas text
 * Tilemap Layer: a special image displaying a layer in a tilemap
 * Tile Sprite: an image with a tiling texture
 * Video: an image showing a video
