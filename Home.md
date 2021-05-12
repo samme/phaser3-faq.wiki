@@ -56,9 +56,19 @@ Phaser v3.50 (**not** 3.5) is a major revision of Phaser 3, with a lot of new fe
 
 [Phaser Examples](http://phaser.io/examples) are all updated for v3.50 but you may find some older Phaser 3 tutorials are not.
 
+### What is Phaser 4?
+
+Phaser 4 is the next-generation version, in early development.
+
+- [Welcome to Phaser 4](https://phaser.discourse.group/t/welcome-to-phaser-4/9535)
+
 ### When will Phaser 4 be done?
 
-Not for a while. Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
+Soon, but not really soon. Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
+
+### Can I use Phaser 4 in production?
+
+No.
 
 ### Which Phaser am I using?
 
