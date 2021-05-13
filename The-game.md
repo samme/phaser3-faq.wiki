@@ -34,4 +34,11 @@ new Phaser.Game({
 });
 ```
 
+Events
+------
 
+Game or "core" events are emitted from the game's `events`.
+
+`FOCUS` and `BLUR` represent the game window or frame gaining or losing focus by the user's mouse clicks or key presses.
+
+`HIDDEN` and `VISIBLE` represent the game tab or window being hidden, switched away from, minimized, or restored, per the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Operating systems can differ here. `PAUSE` and `RESUME` usually occur also.
