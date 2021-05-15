@@ -1,13 +1,13 @@
-Textures are images with frames.
-
-Frames are named rectangular areas on a texture. The docs call frame names "indexes" (for spritesheets) or "keys" (for atlases), but they are the same thing. All textures have a special frame, `__BASE`, that represents the entire texture.
+Textures are images with frames. Frames are named rectangular areas on a texture. The docs call frame names "indexes" (for spritesheets) or "keys" (for atlases), but they are the same thing. All textures have a special frame, `__BASE`, that represents the entire texture.
 
 Textures are stored in the Texture Manager, `this.textures` in a scene.
 
 ```js
-function create() {
-  console.log(this.textures.getTextureKeys()); // -> ['mummy', 'bat', 'torch', …]
-}
+// List all the texture keys
+console.log(this.textures.getTextureKeys()); // -> ['mummy', 'bat', 'torch', …]
+
+// List the frame names for a texture
+console.log(this.textures.get('mummy').getFrameNames()); // → [0, 1, 2, …]
 ```
 
 There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSING` (32 × 32 green slashed box), and `__WHITE` (2 × 2 white). You don't need to use them, but you could:
@@ -26,12 +26,53 @@ mummy.texture === this.textures.get('mummy'); // → true
 mummy.frame === this.textures.get('mummy').get(1); // → true
 ```
 
+You can set each texture's filter mode:
+
+```js
+// Nearest-neighbor filter (pixelated)
+this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.NEAREST);
+
+// Linear filter (antialiased)
+this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.LINEAR);
+```
+
 Texture sources
 ---------------
 
 Textures are created for you when you load images.
 
-`load.image()` makes a texture with exactly one frame, `__BASE`.
+- `load.image()` creates a texture with the single frame `__BASE`.
+- `load.image()` creates a texture with frames named as integers starting from 0, plus `__BASE`.
+- `load.atlas()` creates a texture with frames named in the atlas data, plus `__BASE`.
+
+The blank textures are Canvas Texture and Render Texture.
+
+You can add frames to any texture, but likely you'll only do this for Canvas Textures or Render Textures.
+
+Canvas Texture
+--------------
+
+A Canvas Texture is the only way to do per-pixel modifications.
+
+Render Texture
+--------------
+
+In WebGL rendering mode a Render Texture is more performant than a Canvas Texture. It's also better suited for drawing several game objects or textures in different ways.
+
+A Render Texture is actually a game object. If you want to compose a multiframe texture with it, create the game object off the scene display list and then "save" the texture to access it:
+
+```js
+const rt = this.make.renderTexture({ width: 100, height: 100 }, false);
+const texture = rt.saveTexture('bubbles');
+
+texture.draw(/*…*/);
+texture.addFrame(/*…*/);
+```
+
+Appendix: TMI
+-------------
+
+### Texture from `load.image()`
 
 ```js
 function preload() {
@@ -49,7 +90,7 @@ function create() {
 }
 ```
 
-`load.spritesheet()` makes a texture with identically sized frames in rows and columns, named as consecutive integers, starting at `0`.
+### Texture from `load.spritesheet()`
 
 ```js
 function preload() {
@@ -69,7 +110,7 @@ function create() {
 }
 ```
 
-`load.atlas()` makes a texture with frames of any size and arrangement. The frame names come from the atlas metadata.
+### Texture from `load.atlas()`
 
 ```js
 function preload() {
@@ -89,7 +130,7 @@ function create() {
 }
 ```
 
-You can add frames to any texture. A single-frame texture can be made to work like a spritesheet or atlas this way.
+### Add frames
 
 ```js
 const texture = this.textures.get('image');
@@ -109,19 +150,4 @@ texture.add('walk05', 0, 80, 0, 16, 24);
 
 // `firstFrame` is the default frame
 console.log(texture.firstFrame); // -> 0
-```
-
-The blank textures are Canvas Textures and Render Textures.
-
-Canvas Texture
---------------
-
-Render Texture
---------------
-
-A Render Texture is actually a game object.
-
-```js
-const rt = this.make.renderTexture({ width: 100, height: 100 }, false);
-const texture = rt.save('bubbles');
 ```
