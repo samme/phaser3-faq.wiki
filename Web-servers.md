@@ -1,9 +1,10 @@
 For most Phaser work you need to run a web server on your machine ("locally").
 
-Mac OS
-------
+Mac OS or Unix
+--------------
 
-    python3 -m http.server 8000
+    python  -m http.server 8000 # Unix
+    python3 -m http.server 8000 # MacOS
 
     ruby -run -ehttpd . -p8000
 
