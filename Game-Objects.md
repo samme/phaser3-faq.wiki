@@ -1,6 +1,6 @@
 Game objects are semipermanent objects you add to a game scene. Most are "[sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))" of some sort.
 
-Game objects are added to a scene's display list or update list or both. All game objects except Group are added to the display list; DOM Element, Group, Mesh, Particle Emitter, Particle Emitter Manager, Path Follower, Rope, Sprite, and Video are added to the update list. The update list calls a game object's `preUpdate()` method.
+All game objects except Group are added to the scene display list. DOM Element, Group, Mesh, Particle Emitter, Particle Emitter Manager, Path Follower, Rope, Sprite, and Video are added to the scene update list.
 
 Strategy
 --------
@@ -8,34 +8,7 @@ Strategy
 - Create and add game objects in the scene's `create()` method, usually
 - Toggle a game object's `active` and `visible` properties to enable or disable it
 - Destroy a game object to permanently remove it
-
-Game Objects
-------------
-
-* Bitmap Text: an image of text from a bitmap font
-* Blitter: a display container for Bobs (simple images). Good for custom particle effects or tile rendering
-* Container: a display container for other game objects
-* DOM Element: a proxy for an HTML element
-* Extern: for external rendering
-* Graphics: a boundless drawing surface for primitive shapes
-* Group: a logical grouping of other game objects
-* Image: a texture image
-* Layer: a visual grouping of other game objects. No transforms
-* Mesh: a display of textured vertices
-* Particle Emitter: a stream of particles at a location
-* Particle Emitter Manager: a source of and container for particle emitters
-* Path Follower: a Sprite that follows a Path
-* Point Light: a spotlight effect
-* Render Texture: an image with a modifiable texture. Good for persistent effects (decals, stamps) or composing textures
-* Rope: a Sprite of linked texture strips
-* Shape: a shape image
-* Sprite: a texture image with animation
-* Shader: an image drawn by a shader
-* Text: an image of Canvas text
-* Tilemap Layer: a special image displaying a layer in a tilemap
-* Tile Sprite: an image with a tiling texture
-* Video: an image showing a video
-* Zone: a nonvisible rectangular area. Good for input, physics, or aligning things
+- Avoid creating or destroying game objects very frequently
 
 Create a game object
 --------------------
