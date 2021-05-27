@@ -107,7 +107,7 @@ You can add assets to the load queue while the loader is running:
 
 ```js
 this.load.json('level1');
-this.load.on('filecomplete-level1', (key, type, data) => {
+this.load.on('filecomplete-json-level1', (key, type, data) => {
   this.load.image(data.images);
   this.load.spritesheet(data.spritesheets);
 });
