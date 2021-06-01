@@ -2,7 +2,7 @@ Strategy
 --------
 
 - Load assets before using them
-- Load shared assets in a "preloader" scene and nonshared assets in the scene they will be used in 
+- Load shared assets in a "preloader" scene and any non-shared assets in the scene they will be used in 
 - Use a scene payload to load small assets before `preload()`, if needed
 - For special cases, run the scene loader manually and use event callbacks
 
@@ -17,6 +17,10 @@ Use unique keys (names) for assets.
 
 Where to load assets
 --------------------
+
+In a single-scene game, you'll load assets in that scene, naturally.
+
+In a multi-scene game, it's convenient to load shared assets in a "boot" or "preloader" scene and then start the other scenes afterwards. Any non-shared assets can be loaded in the scene that uses them, and remove if necessary when that scene shuts down.
 
 The loader
 ----------
@@ -62,11 +66,7 @@ this.load.image('sky', 'sky2.png');
 Each "load" method can take an array, so there is no need to loop:
 
 ```js
-this.load.image([
-  'conch',
-  'treasure',
-  'trident'
-]);
+this.load.image([ 'conch', 'treasure', 'trident' ]);
 
 this.load.spritesheet([
   { key: 'mermaid', url: 'mermaid.png', frameConfig: { frameWidth: 16, frameHeight: 16 } },
@@ -152,7 +152,7 @@ It's best for small assets you want to use right away, before `create()`.
 Background loading
 ------------------
 
-To load assets outside of `create()`, you add files as usual, listen for completion events, and then start the loader yourself.
+To load assets outside of `preload()`, you add files as usual, listen for completion events, and then start the loader yourself.
 
 ```js
 this.load
