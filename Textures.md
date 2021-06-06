@@ -1,13 +1,12 @@
-Textures are images with frames. Frames are named rectangular areas on a texture. The docs call frame names "indexes" (for spritesheets) or "keys" (for atlases), but they are the same thing. All textures have a special frame, `__BASE`, that represents the entire texture.
-
 Textures are stored in the Texture Manager, `this.textures` in a scene.
 
 ```js
 // List all the texture keys
-console.log(this.textures.getTextureKeys()); // -> ['mummy', 'bat', 'torch', …]
+console.log(this.textures.getTextureKeys()); // → ['mummy', 'bat', 'torch', …]
+```
 
-// List the frame names for a texture
-console.log(this.textures.get('mummy').getFrameNames()); // → [0, 1, 2, …]
+// Texture exists?
+console.log(this.textures.exists('mummy')); // → true
 ```
 
 There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSING` (32 × 32 green slashed box), and `__WHITE` (2 × 2 white). You don't need to use them, but you could:
@@ -16,6 +15,26 @@ There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSIN
 // Starfield!
 this.add.blitter('__WHITE');
 ```
+
+`textures.get()` **always** returns a texture; it will be the "missing" texture if the given texture key is not found (there is no warning in this case!).
+
+```js
+console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null);
+```
+
+Textures have a key (name), a default frame, a list of frames, one or more source images, and zero or more data source images (normal maps). There are two types, Texture and CanvasTexture. RenderTexture is a game object that holds a special texture.
+
+Frames are named areas on a texture. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
+
+```
+// List the frame names for a texture
+console.log(this.textures.get('mummy').getFrameNames()); // → [0, 1, 2, …]
+
+// Show the entire texture on a game object
+this.add.image(0, 0, 'mummy', '__BASE');
+```
+
+You can add frames to any texture, but you will likely do this only for blank textures (CanvasTexture and RenderTexture).
 
 A game object holds its current texture and frame in `texture` and `frame`:
 
@@ -36,18 +55,30 @@ this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.NEAREST);
 this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.LINEAR);
 ```
 
-Texture sources
----------------
+Textures from loaded images
+---------------------------
 
-Textures are created for you when you load images.
+This is the usual way, and the textures are created automatically once the images are downloaded.
 
 - `load.image()` creates a texture with the single frame `__BASE`.
 - `load.image()` creates a texture with frames named as integers starting from 0, plus `__BASE`.
 - `load.atlas()` creates a texture with frames named in the atlas data, plus `__BASE`.
 
-The blank textures are Canvas Texture and Render Texture.
+Textures from images
+--------------------
 
-You can add frames to any texture, but likely you'll only do this for Canvas Textures or Render Textures.
+If you already have a complete [image](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement "HTMLImageElement") or canvas somehow, you can add it to the Texture Manager directly, e.g.,
+
+```js
+this.textures.addSpriteSheet('mummy', sourceImage, frameConfig);
+```
+
+The arguments for these methods are similar to those of the `load()` methods.
+
+Blank textures
+--------------
+
+The blank textures are CanvasTexture and RenderTexture (actually its `texture`). With both of them, you draw on the `__BASE` frame and then add or clone frames if you need multiple frames.
 
 Canvas Texture
 --------------
