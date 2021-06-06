@@ -3,7 +3,6 @@ Textures are stored in the Texture Manager, `this.textures` in a scene.
 ```js
 // List all the texture keys
 console.log(this.textures.getTextureKeys()); // → ['mummy', 'bat', 'torch', …]
-```
 
 // Texture exists?
 console.log(this.textures.exists('mummy')); // → true
