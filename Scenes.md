@@ -1,0 +1,1 @@
+Scenes are the "worlds" of your Phaser game and where you will do most of your work.
