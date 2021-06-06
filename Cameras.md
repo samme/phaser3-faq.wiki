@@ -12,8 +12,23 @@ The camera `viewport` is its "window" or visible area on the game canvas. `x` (l
 
     { x: 0, y: 0, width: this.scale.width, height: this.scale.height }
 
-The camera `worldView` is the area of the game world it can "see", based on its scroll, rotation, and zoom, in game world coordinates. `midPoint` and `worldView`, `displayWidth`, and `displayHeight` refer to this view area. `midPoint` and `worldView` are updated **only** after the first scene render. If you never scroll, zoom, or rotate a camera then its world view is identical to its viewport.
+The camera `worldView` is the area of the game world it can "see", based on its scroll, rotation, and zoom, in game world coordinates. `midPoint` and `worldView`, `displayWidth`, and `displayHeight` refer to this view area.
 
-`scrollX`, `scrollY`, and `setScroll()` modify the camera scroll coordinates, relative to (0, 0), the top-left. `centerOn()` and `pan()` scroll the center of the camera's world view, so they are a more natural choice for many cases. Scroll coordinates are unzoomed.
+`midPoint` and `worldView` are updated **only** after the first scene render. If you need to use these earlier than that, use
+
+```js
+function create () {
+  // …
+  this.cameras.main.preRender();
+}
+```
+
+If you never scroll, zoom, or rotate a camera then its world view is identical to its viewport.
+
+`scrollX`, `scrollY` are the camera scroll coordinates, where (0, 0) is the initial scroll position. They represent the distance between the top-left of the camera's world view and its viewport. `setScroll()` sets `scrollX` and `scrollY` directly. `centerOn()` and `pan()` also scroll the camera, but their arguments target the **center** of the camera world view (`midPoint`), so they are a more natural choice for many cases. Scroll coordinates are unzoomed.
+
+Camera bounds limit the camera's scroll movement. They're in world coordinates. If the camera world view is smaller than the bounds (e.g. you set them too small or you zoomed the camera out), then only the top and left edges of the bounds take effect. By default there are no bounds.
+
+Camera follow has the camera automatically scroll to keep a game object in view. The camera deadzone is an area where the follow target can move (relative to the viewport) without scrolling the camera.
 
 Cameras are recreated each time the scene starts.
