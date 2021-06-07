@@ -23,11 +23,15 @@ console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null);
 
 Textures have a key (name), a default frame, a list of frames, one or more source images, and zero or more data source images (normal maps). There are two types, Texture and CanvasTexture. RenderTexture is a game object that holds a special texture.
 
-Frames are named areas on a texture. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
+Frames are rectangular areas on a texture. Frames have a name, position, several dimensions (`realWidth` and `realHeight` are most important), and an optional custom pivot point. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
 
-```
+```js
 // List the frame names for a texture
 console.log(this.textures.get('mummy').getFrameNames()); // → [0, 1, 2, …]
+
+// Get texture frame dimensions
+const { name, realWidth, realHeight } = this.textures.getFrame('mummy', 1);
+console.log(name, realWidth, realHeight); // → '1', 37, 45
 
 // Show the entire texture on a game object
 this.add.image(0, 0, 'mummy', '__BASE');
@@ -41,7 +45,7 @@ A game object holds its current texture and frame in `texture` and `frame`:
 const mummy = this.add.sprite(0, 0, 'mummy', 1);
 
 mummy.texture === this.textures.get('mummy'); // → true
-mummy.frame === this.textures.get('mummy').get(1); // → true
+mummy.frame === this.textures.getFrame('mummy', 1); // → true
 ```
 
 You can set each texture's filter mode:
@@ -60,7 +64,7 @@ Textures from loaded images
 This is the usual way, and the textures are created automatically once the images are downloaded.
 
 - `load.image()` creates a texture with the single frame `__BASE`.
-- `load.image()` creates a texture with frames named as integers starting from 0, plus `__BASE`.
+- `load.image()` creates a texture with frames named as integers starting from '0', plus `__BASE`.
 - `load.atlas()` creates a texture with frames named in the atlas data, plus `__BASE`.
 
 Textures from images
