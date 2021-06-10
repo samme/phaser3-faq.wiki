@@ -103,10 +103,11 @@ Use an invisible sprite instead, or a Zone.
 Change texture frames:
 
 ```js
-// numbered frames
+// Spritesheet-style frame names
 sprite.setFrame(2);
-// OR
-// named frames
+sprite.setFrame('2');
+
+// Atlas-style frame names
 sprite.setFrame('walkLeft');
 ```
 
