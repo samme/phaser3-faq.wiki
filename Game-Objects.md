@@ -202,7 +202,7 @@ World position and bounds
 
 These are for game objects in Containers.
 
-The game object's center in world coordinates is
+The game object's position in world coordinates is
 
 ```js
 const { tx, ty } = gameObject.getWorldTransformMatrix();
