@@ -215,10 +215,16 @@ const rect = gameObject.getBounds(undefined, true);
 // → Rectangle { x, y, width, height, left, top, right, bottom … }
 ```
 
-And the corners in world coordinates are
+The corners in world coordinates are
 
 ```js
 const { x, y } = gameObject.getTopLeft(undefined, true); // etc.
+```
+
+And the center in world coordinates is
+
+```js
+const { x, y } = gameObject.prepareBoundsOutput(gameObject.getCenter(), true);
 ```
 
 Geometry
