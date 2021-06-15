@@ -1,3 +1,5 @@
+Textures and texture frames are assigned to game objects (where they are rendered) or drawn onto other textures.
+
 Textures are stored in the Texture Manager, `this.textures` in a scene.
 
 ```js
@@ -15,10 +17,10 @@ this.add.blitter('__WHITE');
 `textures.get()` **always** returns a texture; it will be the "missing" texture if the given texture key is not found. To avoid ambiguity, do
 
 ```js
-console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null);
+console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null); // → Texture { key: 'mummy', … } | null
 ```
 
-Textures have a key, a default frame name, a list of frames, one or more source images, and zero or more data source images (normal maps). There are two types, Texture and CanvasTexture. RenderTexture is a game object that holds a special texture. 
+Textures have a key, a first frame name, a list of frames, one or more source images, and zero or more data source images (normal maps). There are two types, Texture and CanvasTexture. RenderTexture is a game object that holds a special texture. 
 
 Frames are rectangular areas on a texture. Frames have a name, position, several dimensions (`realWidth` and `realHeight` are most important), and an optional custom pivot point. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
 
@@ -101,14 +103,26 @@ texture.refresh();
 Render Texture
 --------------
 
-A Render Texture is actually a game object. If you want to use the texture separately, create the game object off the scene display list and then "save" the texture to access it by key:
+A Render Texture is actually a game object. If you want to use the texture separately, on a different game object, create the Render Texture off the scene display list and then "save" the texture to access it by key:
 
 ```js
 const rt = this.make.renderTexture({ width: 100, height: 100 }, false);
 const texture = rt.saveTexture('bubbles');
+this.add.tileSprite(0, 0, 1000, 1000, 'bubbles');
+```
 
-texture.draw(/*…*/);
+Use the draw methods of the Render Texture:
+
+```js
+rt.draw(/*…*/);
+// OR
+rt.drawFrame(/*…*/);
+```
+
+But use the frame methods of the texture:
+
+```js
 texture.addFrame(/*…*/);
-
-this.add.image(0, 0, 'bubbles');
+// OR
+texture.cloneFrame(/*…*/);
 ```
