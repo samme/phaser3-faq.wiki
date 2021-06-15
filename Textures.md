@@ -17,7 +17,8 @@ this.add.blitter('__WHITE');
 `textures.get()` **always** returns a texture; it will be the "missing" texture if the given texture key is not found. To avoid ambiguity, do
 
 ```js
-console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null); // → Texture { key: 'mummy', … } | null
+console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null);
+// → Texture { key: 'mummy', … } | null
 ```
 
 Textures have a key, a first frame name, a list of frames, one or more source images, and zero or more data source images (normal maps). There are two types, Texture and CanvasTexture. RenderTexture is a game object that holds a special texture. 
