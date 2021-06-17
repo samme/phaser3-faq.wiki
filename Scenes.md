@@ -1,5 +1,53 @@
 Scenes are the "worlds" of your Phaser game and where you will do most of your work.
 
+## Scene callbacks
+
+The scene callback methods are `init()`, `preload()`, `create()`, and `update()`. The archetypal callback pattern is
+
+```js
+// Configure the scene
+function init(data) {}
+
+// Queue assets for downloading
+function preload() {}
+
+// Create game objects with loaded assets
+function create(data) {}
+
+// Work on game objects at each game step
+function update(time, delta) {}
+```
+
+If you're not using `preload()` then `init()` is not much different from `create()`.
+
+Within the scene callbacks, `this` is the scene (and `this.scene` is the scene plugin!). If you don't much like `this` you can assign it:
+
+```js
+let scene;
+
+function init() {
+  scene = this;
+
+  this.events.once('shutdown', () => {
+    scene = null;
+  });
+}
+```
+
+Or you can destructure it within a callback:
+
+```js
+function create() {
+  const { add, cameras, events } = this;
+}
+```
+
+## Scene creation
+
+Loosely speaking, a "scene definition" is a config object, class/function, or instance that can be added to the Scene Manager. From the definition, the Scene Manager creates an object, if necessary, adds the object to its list, and initializes it. Scenes in the Manager are unique objects/instances identified by key. A scene definition can produce any number of scenes.
+
+## The scene life cycle
+
 ## Problems restarting a scene
 
 Causes include:
