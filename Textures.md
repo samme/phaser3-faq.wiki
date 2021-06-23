@@ -91,7 +91,7 @@ A Canvas Texture is the only way to do per-pixel modifications.
 const texture = this.textures.createCanvas('canvas', width, height);
 
 // Draw another texture frame onto it
-texture.drawFrame(texture, frame, x, y);
+texture.drawFrame('texture', 'frame', x, y);
 
 // Or use Canvas 2D
 const ctx = texture.getContext();
