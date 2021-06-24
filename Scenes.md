@@ -138,6 +138,18 @@ new Phaser.Game({
 
 ## The scene life cycle
 
+A scene that's been instantiated but not yet added has status `PENDING`.
+
+A scene that has been added but never started has status `INIT`.
+
+A scene that has been started from `START`, `LOADING` (if assets were queued during `preload()`), and `CREATING` to `RUNNING`.
+
+A `RUNNING` scene can change to `PAUSED` or `SLEEPING` and back by pause/resume or sleep/wake.
+
+A scene that has been stopped has status `SHUTDOWN`. It can be started again.
+
+A scene that has been removed/destroyed has status `DESTROYED`. It can't be used again.
+
 ## Problems restarting a scene
 
 Causes include:
