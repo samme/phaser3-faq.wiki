@@ -53,6 +53,8 @@ Or you can destructure it within a callback:
 ```js
 function create() {
   const { add, cameras, events } = this;
+
+  add.sprite(/*…*/);
 }
 ```
 
