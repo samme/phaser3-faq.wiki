@@ -18,7 +18,19 @@ function create(data) {}
 function update(time, delta) {}
 ```
 
-If you're not using `preload()` then `init()` is not much different from `create()`.
+`init()` is not often used.
+
+If don't use `preload()` then the pattern is simply:
+
+```js
+// Create game objects
+function create(data) {}
+
+// Work on game objects at each game step
+function update(time, delta) {}
+```
+
+Either `init()` or `create()` can be used.
 
 Within the scene callbacks, `this` is the scene (and `this.scene` is the scene plugin!). If you don't much like `this` you can assign it:
 
