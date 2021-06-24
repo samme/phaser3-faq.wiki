@@ -142,7 +142,7 @@ A scene that's been instantiated but not yet added has status `PENDING`.
 
 A scene that has been added but never started has status `INIT`.
 
-A scene that has been started from `START`, `LOADING` (if assets were queued during `preload()`), and `CREATING` to `RUNNING`.
+When a scene starts it goes through statuses `START`, `LOADING` (if assets were queued during `preload()`), and `CREATING` to `RUNNING`.
 
 A `RUNNING` scene can change to `PAUSED` or `SLEEPING` and back by pause/resume or sleep/wake.
 
