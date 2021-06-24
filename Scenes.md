@@ -68,6 +68,8 @@ Scenes in the Manager are unique objects/instances identified by key. Each scene
 
 ### Examples: single-scene game
 
+It's simplest to use the game config:
+
 ```js
 new Phaser.Game({
   scene: { create: function () {/*…*/} }
@@ -101,6 +103,46 @@ class Scene extends Phaser.Scene {
 
 new Phaser.Game({
   scene: Scene
+});
+```
+
+You may also add explicitly, although there's no great advantage in this case:
+
+```js
+new Phaser.Game({
+  callbacks: {
+    preBoot: (game) => {
+      game.scene.add('default', { create: function () {/*…*/} }, true);
+    }
+  }
+});
+```
+
+```js
+class Scene extends Phaser.Scene {
+  create () {/*…*/}
+}
+
+new Phaser.Game({
+  callbacks: {
+    preBoot: (game) => {
+      game.scene.add('default', Scene, true);
+    }
+  }
+});
+```
+
+```js
+class Scene extends Phaser.Scene {
+  create () {/*…*/}
+}
+
+new Phaser.Game({
+  callbacks: {
+    preBoot: (game) => {
+      game.scene.add('default', new Scene(), true);
+    }
+  }
 });
 ```
 
