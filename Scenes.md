@@ -66,6 +66,44 @@ You create/add a scene using a **scene definition** (my term), which is a config
 
 Scenes in the Manager are unique objects/instances identified by key. Each scene is booted (initialized) by the Manager when it's added. It may then be started or not.
 
+### Examples: single-scene game
+
+```js
+new Phaser.Game({
+  scene: { create: function () {/*…*/} }
+});
+```
+
+```js
+class Scene extends Phaser.Scene {
+  create () {/*…*/}
+}
+
+new Phaser.Game({
+  scene: Scene
+});
+```
+
+```js
+class Scene extends Phaser.Scene {
+  create () {/*…*/}
+}
+
+new Phaser.Game({
+  scene: new Scene()
+});
+```
+
+```js
+class Scene extends Phaser.Scene {
+  create () {/*…*/}
+}
+
+new Phaser.Game({
+  scene: Scene
+});
+```
+
 ## The scene life cycle
 
 ## Problems restarting a scene
