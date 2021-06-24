@@ -96,17 +96,7 @@ new Phaser.Game({
 });
 ```
 
-```js
-class Scene extends Phaser.Scene {
-  create () {/*…*/}
-}
-
-new Phaser.Game({
-  scene: Scene
-});
-```
-
-You may also add explicitly, although there's no great advantage in this case:
+You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` means start the scene after adding.
 
 ```js
 new Phaser.Game({
