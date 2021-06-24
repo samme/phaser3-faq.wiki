@@ -56,7 +56,9 @@ function create() {
 
 ## Scene creation
 
-Loosely speaking, a "scene definition" is a config object, class/function, or instance that can be added to the Scene Manager. From the definition, the Scene Manager creates an object, if necessary, adds the object to its list, and initializes it. Scenes in the Manager are unique objects/instances identified by key. A scene definition can produce any number of scenes.
+**Creating/adding** a scene is different from **starting** a scene, although they can happen at the same time.
+
+You create/add a scene from the game config (`scene` property) or `scene.add()`, using a **scene definition** (my term). A scene definition is a config object, class/function, or instance that the Scene Manager uses to create a scene. Scenes in the Manager are unique objects/instances identified by key. A scene definition can produce any number of scenes.
 
 ## The scene life cycle
 
