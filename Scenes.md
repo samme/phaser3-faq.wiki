@@ -60,7 +60,9 @@ function create() {
 
 **Creating/adding** a scene is different from **starting** a scene, although they can happen at the same time.
 
-You create/add a scene from the game config (`scene` property) or `scene.add()`, using a **scene definition** (my term). A scene definition is a config object, class/function, or instance that the Scene Manager uses to create a scene. Scenes in the Manager are unique objects/instances identified by key. A scene definition can produce any number of scenes.
+You create/add a scene using a **scene definition** (my term), which is a config object, class/function, or instance. The Scene Manager uses the definition to create a scene. A scene definition can produce any number of scenes.
+
+Scenes in the Manager are unique objects/instances identified by key. Each scene is booted (initialized) by the Manager when it's added. It may then be started or not.
 
 ## The scene life cycle
 
