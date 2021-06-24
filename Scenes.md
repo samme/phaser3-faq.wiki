@@ -68,7 +68,7 @@ Scenes in the Manager are unique objects/instances identified by key. Each scene
 
 ### Examples: single-scene game
 
-It's simplest to use the game config:
+It's simplest to use the game config. When only one scene is given, it is started automatically.
 
 ```js
 new Phaser.Game({
