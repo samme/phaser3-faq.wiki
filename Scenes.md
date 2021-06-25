@@ -152,13 +152,13 @@ A scene that has been removed/destroyed has status `DESTROYED`. It can't be used
 
 ## Problems restarting a scene
 
-Causes include:
+Some common causes:
 
 - Your own state variables haven't been reset
 - You're working on an invalid object from the previous scene cycle, e.g. a game object or camera
   - Often, a destroyed game object's method is still registered to an event emitter
 
-### Examples
+### Example: bad state after restart
 
 ```js
 let gameOver = false;
@@ -184,4 +184,34 @@ function update() {
     // GAME OVER :(
   }
 }
+```
+
+### Example: invalid game objects after restart
+
+```js
+const sprites = [];
+
+function create () {
+  sprites.push(this.add.sprite(/*…*/));
+}
+
+function update (time) {
+  for (const sprite of sprites) {
+    sprite.setData('time', time);
+    // > TypeError: null is not an object (evaluating 'gem.data.set')
+  }
+}
+```
+
+Here you get an error after restarting the scene. The destroyed sprites from the last cycle are still in the `sprites` array. Rewrite as
+
+```js
+function create () {
+  sprites.push(this.add.sprite(/*…*/));
+
+  this.events.once('shutdown', () => {
+    sprites.length = 0;
+  });
+}
+// etc.
 ```
