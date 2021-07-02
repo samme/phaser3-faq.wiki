@@ -5,14 +5,14 @@ Bitmap mask
 
 ![A bunny masked by a ring](https://labs.phaser.io/screenshots/display/masks/bitmap%20mask%20alpha.png)
 
-A bitmap mask is created from any textured game object (e.g., Image).
+A bitmap mask is created from any textured game object (e.g., Image). The mask shows through alpha 1 pixels on the source texture or (if inverted) through alpha 0 pixels. The pixel color doesn't matter.
 
 Geometry mask
 -------------
 
 ![A sci-fi scene masked by a Pacman shape](https://labs.phaser.io/screenshots/display/masks/geometry%20mask/image%20mask%20arc.png)
 
-A geometry mask is created from a Graphics game object.
+A geometry mask is created from a Graphics game object. The masked shows through filled regions on the graphic or (if inverted) through unfilled regions. The fill color doesn't matter.
 
 Creating masks
 --------------
