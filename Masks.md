@@ -1,8 +1,21 @@
-Cameras and game objects can be masked.
+You can mask cameras and game objects. There are two kinds of masks.
 
-A bitmap mask is created from any textured game object (e.g., Image). 
+Bitmap mask
+-----------
+
+![A bunny masked by a ring](https://labs.phaser.io/screenshots/display/masks/bitmap%20mask%20alpha.png)
+
+A bitmap mask is created from any textured game object (e.g., Image).
+
+Geometry mask
+-------------
+
+![A sci-fi scene masked by a Pacman shape](https://labs.phaser.io/screenshots/display/masks/geometry%20mask/image%20mask%20arc.png)
 
 A geometry mask is created from a Graphics game object.
+
+Creating masks
+--------------
 
 There a few ways to create masks but the clearest are
 
