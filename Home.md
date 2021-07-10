@@ -22,6 +22,10 @@ And see next questions.
 
 - [Making your first game](https://phaser.io/tutorials/making-your-first-phaser-3-game)
 
+### Are then any large/real games made with Phaser?
+
+Yes, see [featured games](http://phaser.io/games).
+
 ### Should I use Phaser 3 or Phaser 2/CE?
 
 Probably Phaser 3, especially if you're new to both of them.
