@@ -318,19 +318,23 @@ No, but you can position children around (0, 0).
 
 You can use the traditional ES5 form, the Phaser.Class helper, or ES6 classes.
 
-The most common mistake is to add the instance to the scene incorrectly, or not at all. From the scene, you can call
+The most common mistake is to add the instance to the scene incorrectly or not at all. From the scene, you can call
 
-    this.add.existing( new ExtendedObject(this, /* ... */) );
+    // `this` is the scene
+    this.add.existing( new ExtendedObject(this, x, y, texture, frame) );
 
 or from the class
 
+    // `this` is the new game object
     this.scene.add.existing(this);
 
-For a physics-enabled game object, use the physics plugin's `existing` method as well.
+For a physics-enabled game object, use the physics plugin's `existing` method also:
 
-    this.physics.add.existing( new ExtendedObject(this, /* ... */) );
+    this.physics.add.existing( new ExtendedObject(this, x, y, texture frame) );
 
-When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) of the parent class. Make sure you're passing the parent constructor's arguments correctly.
+Every game object constructor's first argument is `scene`. _Cannot read property 'queueDepthSort' of undefined_ often comes from omitting this argument.
+
+When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) of the parent class. Make sure you're passing every required argument to the parent constructor.
 
 You can also write your own [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and call it, or register your game object with the plugin manager.
 
