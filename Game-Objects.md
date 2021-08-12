@@ -410,7 +410,7 @@ Events
 
 Game objects emit events directly.
 
-Each game object emits ADDED_TO_SCENE, REMOVED_FROM_SCENE, and DESTROY.
+Each game object emits `ADDED_TO_SCENE`, `REMOVED_FROM_SCENE`, and `DESTROY`. `ADDED_TO_SCENE` and `REMOVED_FROM_SCENE` are fired for any display list, e.g., containers. Only `DESTROY` happens only once.
 
 Interactive game objects also emit interaction events.
 
