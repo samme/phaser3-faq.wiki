@@ -123,7 +123,7 @@ rt.drawFrame(/*…*/);
 But use the frame methods of the texture:
 
 ```js
-texture.addFrame(/*…*/);
+texture.add(/*…*/);
 // OR
 texture.cloneFrame(/*…*/);
 ```
