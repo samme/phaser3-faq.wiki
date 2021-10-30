@@ -396,7 +396,7 @@ _embedded_ is a collision/overlap between two bodies where, on at least axis, bo
 
 ### Why do my tilemap tiles show small gaps/lines/seams?
 
-It's a visual artifact of normal WebGL rendering. Use a tool to extrude the tileset image.
+It's a visual artifact of normal WebGL rendering. Use a tool to [extrude the tileset image](https://github.com/sporadic-labs/tile-extruder).
 
 ### Why do I get the warning _The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page_?
 
