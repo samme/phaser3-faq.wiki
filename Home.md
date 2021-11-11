@@ -68,7 +68,7 @@ Phaser 4 is the next-generation version, in early development.
 
 ### When will Phaser 4 be done?
 
-Soon, but not really soon. Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
+Early 2022. Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
 
 ### Can I use Phaser 4 in production?
 
