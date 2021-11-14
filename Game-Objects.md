@@ -435,6 +435,18 @@ function createMummy(x, y) {
 }
 ```
 
+If you don't like `call()`:
+
+```js
+function create() {
+  const mummy = createMummy(this, 0, 0);
+}
+
+function createMummy(scene, x, y) {
+  return scene.add.mummy(x, y, 'mummy');
+}
+```
+
 You can add creator and factory methods without extending classes:
 
 ```js
