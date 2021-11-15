@@ -333,8 +333,8 @@ sprite.setTint(0xff4136, 0xffdc00, 0x2ecc40, 0x0074d9);
 sprite.tintTopLeft = 0xff4136; // etc.
 ```
 
-Depth
------
+Depth and render order
+----------------------
 
 Game objects are rendered by their position in the display list, start to end (or back to front). By default this is the order you added them to the scene in.
 
@@ -342,7 +342,9 @@ You can move them within the display list:
 
 ```js
 this.children.bringToTop(gameObject);
+
 this.children.sendToBack(gameObject);
+
 this.children.moveUp(gameObject);
 this.children.moveDown(gameObject);
 this.children.moveTo(gameObject, 2);
@@ -363,7 +365,9 @@ You can assign a depth-sort order (z-index):
 gameObject.setDepth(1);
 ```
 
-`depth` (z-index) is a sort order, not a position in the display list. All game objects have a default `depth` of 0. Larger depths sort to the front of smaller depths. The sorting happens right before the scene renders. Game objects keep their `depth` after sorting.
+`depth` (z-index) is **a sort order, not a position in the display list**. All game objects have a default `depth` of 0. Larger depths sort to the front of smaller depths. The sorting happens right before the scene renders. Game objects keep their `depth` after sorting.
+
+You can use fractional or negative values for `depth`. You don't need to use gigantic values. Depth `1` will sort above depth `0` no matter how many display objects there are. 
 
 Game objects in layers can also be depth sorted this way, but game objects in containers can't.
 
