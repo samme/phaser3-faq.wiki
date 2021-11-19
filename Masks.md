@@ -5,7 +5,7 @@ Bitmap mask
 
 ![A bunny masked by a ring](https://labs.phaser.io/screenshots/display/masks/bitmap%20mask%20alpha.png)
 
-A bitmap mask is created from any textured game object (e.g., Image). The mask shows through alpha 1 pixels on the source texture or (if inverted) through alpha 0 pixels. The pixel color doesn't matter.
+A bitmap mask is created from any textured game object (e.g., Image, Blitter, Particle Manager). The mask shows through pixels with alpha 1 on the source texture or (if inverted) through pixels with alpha 0. Alpha values between 1 and 0 show partly. The pixel color doesn't matter.
 
 Geometry mask
 -------------
@@ -70,3 +70,5 @@ You move, rotate, or scale the mask source, not the mask object itself. For bitm
 Several game objects can share a mask, but a game object can have only one mask. 
 
 The mask always acts in global space, in one place, the mask source.
+
+The mask source (game object) mustn't be in inside a Container.
