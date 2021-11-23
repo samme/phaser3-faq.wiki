@@ -20,17 +20,31 @@ You can calculate a container's bounds, the smallest rectangle containing all of
 const { left, right, top, bottom, width, height } = container.getBounds();
 ```
 
+Non-exclusive containers
+------------------------
+
+![A rainbow band twirled through several non-exclusive containers](http://phaser.io/images/examples/3/game%20objects/container/twirl%206.png)
+
+When containers are given `exclusive = false`, a game object can be added to several of them at once. Visually it gets duplicated.
+
 Input
 -----
 
 As containers are dimensionless, you should pass a hit area or assign a `width` and `height` first.
 
-The hit area's top-left (x, y) is always placed on the container's top-left, but if the container has no size then this will be its position (x, y).
+The hit area's top-left (x, y) is always placed on the container's top-left, but if the container has no size then its top-left is identical to its position (x, y).
 
 Masks
 -----
 
 Containers and children can be masked, but the mask source (game object) must be outside any container.
+
+Physics
+-------
+
+You can add a physics body to a container, but not its children.
+
+For Arcade Physics you should call the container's `setSize()` first or use `setBodySize()` after.
 
 Alternatives to containers
 --------------------------
