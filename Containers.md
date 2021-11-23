@@ -1,4 +1,8 @@
+![Sprites in a container](http://phaser.io/images/examples/3/game%20objects/container/add%20array%20of%20sprites%20to%20container.png)
+
 Containers are display containers for other game objects. 
+
+![Local and world coordinates for a sprite and container](http://phaser.io/images/examples/3/game%20objects/container/parent%20matrix.png)
 
 When you add a child game object to a container, the child's `x` and `y` values don't change, but they become local coordinates, relative to the container's position. At render time the child is transformed into the container's space and drawn there. The local coordinates (0, 0) map onto the container's own `x` and `y`.
 
