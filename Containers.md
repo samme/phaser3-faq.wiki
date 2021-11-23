@@ -13,13 +13,15 @@ These `width` and `height` values are used for input, physics, and camera cullin
 You can calculate a container's bounds, the smallest rectangle containing all of its children:
 
 ```js
-const bounds = container.getBounds();
+const { left, right, top, bottom, width, height } = container.getBounds();
 ```
 
 Input
 -----
 
-As containers are dimensionless, you should either pass a hit area or assign a `width` and `height` first.
+As containers are dimensionless, you should pass a hit area or assign a `width` and `height` first.
+
+The hit area's top-left (x, y) is always placed on the container's top-left, but if the container has no size then this will be its position (x, y).
 
 Masks
 -----
