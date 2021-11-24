@@ -249,7 +249,7 @@ In multi-scene games, a scene can be a "screen", a menu, a level, or a window.
 
 - Within a scene's method hooks (init, preload, create, update), `this` is [the scene itself](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
-- If you pass a callback that uses `this`, **you must also pass a callback context**. Pass `this` if you want to keep the scene context.
+- If you pass a callback that uses `this`, **you must also pass a callback context** or use an [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Pass `this` if you want to keep the scene context. An arrow function will also keep the same context.
 - If you pass a callback that doesn't use `this`, you don't need to pass a callback context.
 
 ### Can I use just one scene?
