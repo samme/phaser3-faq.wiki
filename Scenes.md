@@ -156,7 +156,41 @@ There are a lot of ways, because it depends on what you want to do, and Phaser l
 
 The basic operation pairs are pause/resume, sleep/wake, and stop/start.
 
-The "double" scene control methods are `start()` and `switch()`, as they affect both the target scene and the calling scene.
+The "double" scene control methods are `start()` and `switch()`. They affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
+
+### start()
+
+`start('target')` starts the target scene and stops the calling scene. It's equivalent to `stop().launch('target')`.
+
+If you want to start a scene without stopping anything, use `launch('target')` instead.
+
+```js
+// In scene A: stop A, start B
+this.scene.start('B');
+
+// In scene B: stop B, start C
+this.scene.start('C');
+
+// In scene C: stop C, start A again
+this.scene.start('A');
+```
+
+### switch()
+
+`switch('target')` starts or wakes the target scene and sleeps the calling scene. It has no two-method equivalent but is similar to `sleep().run('target')`. (The difference is in how `run()` handles paused scenes.)
+
+```js
+// In scene A: sleep A, start B
+this.scene.switch('B');
+
+// In scene B: sleep B, start C
+this.scene.switch('C');
+
+// In scene C: sleep C, wake C
+this.scene.switch('A');
+```
+
+Note that in this example, each scene is started only once; thereafter it's awakened instead.
 
 ## Problems restarting a scene
 
