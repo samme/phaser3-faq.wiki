@@ -150,6 +150,14 @@ A scene that has been stopped has status `SHUTDOWN`. It can be started again.
 
 A scene that has been removed/destroyed has status `DESTROYED`. It can't be used again.
 
+## Changing scenes
+
+There are a lot of ways, because it depends on what you want to do, and Phaser lets you run multiple scenes at once.
+
+The basic operation pairs are pause/resume, sleep/wake, and stop/start.
+
+The "double" scene control methods are `start()` and `switch()`, as they affect both the target scene and the calling scene.
+
 ## Problems restarting a scene
 
 Some common causes:
