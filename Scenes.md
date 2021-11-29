@@ -96,7 +96,7 @@ new Phaser.Game({
 });
 ```
 
-You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` means start the scene after adding.
+You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` means start the scene at the time that's added.
 
 ```js
 new Phaser.Game({
@@ -138,7 +138,7 @@ new Phaser.Game({
 
 ## The scene life cycle
 
-A scene that's been instantiated but not yet added has status `PENDING`.
+A scene that's been instantiated but not yet added to the manager has status `PENDING`. It will get added at the next manager update.
 
 A scene that has been added but never started has status `INIT`.
 
@@ -154,7 +154,7 @@ A scene that has been removed/destroyed has status `DESTROYED`. It can't be used
 
 There are a lot of ways, because it depends on what you want to do, and Phaser lets you run multiple scenes at once.
 
-The basic operation pairs are pause/resume, sleep/wake, and stop/start.
+The basic operation pairs are pause–resume, sleep–wake, and stop–start.
 
 The "double" scene control methods are `start()` and `switch()`. They affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
 
@@ -162,7 +162,7 @@ The "double" scene control methods are `start()` and `switch()`. They affect bot
 
 `start('target')` starts the target scene and stops the calling scene. It's equivalent to `stop().launch('target')`.
 
-If you want to start a scene without stopping anything, use `launch('target')` instead.
+If you want to start a second scene without stopping anything, use `launch('target')` instead.
 
 ```js
 // In scene A: stop A, start B
