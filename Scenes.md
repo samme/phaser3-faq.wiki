@@ -142,9 +142,9 @@ A scene that's been instantiated but not yet added to the manager has status `PE
 
 A scene that has been added but never started has status `INIT`.
 
-When a scene starts it goes through statuses `START`, `LOADING` (if assets were queued during `preload()`), and `CREATING` to `RUNNING`.
+When a scene starts it goes through statuses `START`, `LOADING` (if assets were queued during `preload()`), and `CREATING` to `RUNNING`. Its methods `init()`, `preload()`, and `create()` are called also, if they exist. `update()` is called continuously while the scene is active.
 
-A `RUNNING` scene can change to `PAUSED` or `SLEEPING` and back by pause/resume or sleep/wake.
+A `RUNNING` scene can change to `PAUSED` and back by pause/resume or to `SLEEPING` and back by sleep/wake.
 
 A scene that has been stopped has status `SHUTDOWN`. It can be started again.
 
@@ -154,7 +154,13 @@ A scene that has been removed/destroyed has status `DESTROYED`. It can't be used
 
 There are a lot of ways, because it depends on what you want to do, and Phaser lets you run multiple scenes at once.
 
-The basic operation pairs are pause–resume, sleep–wake, and stop–start.
+The basic operation pairs are pause–resume, sleep–wake, and shutdown–start.
+
+Usually, with a typical game scene, you will enter the scene with start and exit with shutdown. The player starts over each time.
+
+But to move to an intermission scene and back, you might exit the game scene with sleep and then reenter with wake. The game scene is hidden in the meantime, but then the player returns to the same state they left.
+
+And to move to a modal scene and back, you might exit the game scene with pause and then reenter with resume. In this case the game scene is still visible but suspended.
 
 The "double" scene control methods are `start()` and `switch()`. They affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
 
