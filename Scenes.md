@@ -162,6 +162,8 @@ But to move to an intermission scene and back, you might exit the game scene wit
 
 And to move to a modal scene and back, you might exit the game scene with pause and then reenter with resume. In this case the game scene is still visible but suspended.
 
+With scenes like menu or title screens that you expect the player to revisit, you have a choice of sleep–wake or shutdown–start. The sleep–wake pattern may be more manageable. It's easier to reason about scenes that start only once.
+
 The "double" scene control methods are `start()` and `switch()`. They affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
 
 ### start()
