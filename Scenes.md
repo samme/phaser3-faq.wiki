@@ -20,7 +20,7 @@ function update(time, delta) {}
 
 `init()` is not often used.
 
-Before `create()`, you may create non-asset based game objects (e.g., Shapes) or game objects from assets already loaded.
+You can create game objects in any method, but if you've queued assets in `preload()` then you won't be able to use those assets before `create()`.
 
 If don't use `preload()` then the pattern is simply:
 
