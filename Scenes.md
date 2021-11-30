@@ -96,7 +96,7 @@ new Phaser.Game({
 });
 ```
 
-You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` means start the scene at the time that's added.
+You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` (the third argument) means start the scene at the time that's added.
 
 ```js
 new Phaser.Game({
