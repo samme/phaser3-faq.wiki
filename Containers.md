@@ -53,7 +53,9 @@ If several game objects are positioned together only once but never moved therea
 
 If you need to manage only alpha, blend modes, depth, masks, or visibility together (i.e. no transforms), you can use a layer instead.
 
-If you need to translate (shift) a bunch of same-texture images, a Blitter can be used instead.
+If you need to translate (shift) a bunch of same-texture images, a blitter can be used instead.
+
+Particle emitters can be translated, scaled, or rotated via their particle manager instead.
 
 For a scrolling/zooming "window", an extra camera may be a better choice.
 
