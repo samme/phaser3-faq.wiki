@@ -12,7 +12,7 @@ Containers are dimensionless, but you can give them an artificial size:
 container.setSize(100, 50);
 ```
 
-These `width` and `height` values are used for input, physics, and camera culling only. Initially they are zero. Containers have a nonconfigurable origin of (0.5, 0.5), used in the same contexts. The `width`, `height`, and origin don't influence child positioning at all.
+These `width` and `height` values and the container's origin (0.5, 0.5) are used for input, physics, and camera culling only. They don't influence child positioning at all. The `width` and `height` are initially zero.
 
 You can calculate a container's bounds, the smallest rectangle containing all of its children:
 
