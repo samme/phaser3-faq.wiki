@@ -1,3 +1,5 @@
+![A spritesheet containing a knight animation ](http://labs.phaser.io/assets/animations/knight.png)
+
 In Phaser, an animation is a timed texture–frame sequence played on a Sprite game object. (Other "animations" are done with tweens or timer events.)
 
 Animations have to be created first, then played. They can be stored globally or locally (on one game object), but they work the same way.
