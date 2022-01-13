@@ -237,7 +237,7 @@ const { x, y } = gameObject.prepareBoundsOutput(gameObject.getCenter(), true);
 Geometry
 --------
 
-A game object's center can be used as a point and its bounds can be used as a rectangle.
+You can convert most game objects to a `Phaser.Geom` point, circle, or rectangle for some geometric calculations (e.g. intersections).
 
 Crop
 ----
@@ -394,6 +394,9 @@ bat.state = 'movingLeft';
 treasure.state = 10;
 ```
 
+Data
+----
+
 Use the data store for a more structured approach, or lots of data:
 
 ```js
@@ -401,7 +404,18 @@ mummy.setData('health', 3);
 mummy.getData('health'); // → 3
 ```
 
-Use `name` to identify your game objects.
+You can store other game objects. The data store is cleared when the parent game object is destroyed.
+
+```js
+mummy.setData('familiar', cat);
+// …
+mummy.destroy();
+```
+
+Name
+----
+
+Use `name` to identify your game objects. Phaser won't use this, but it can help in debugging.
 
 ```js
 this.add.sprite(0, 0, 'bat').setName('bat1');
@@ -415,6 +429,8 @@ Events
 Game objects emit events directly.
 
 Each game object emits `ADDED_TO_SCENE`, `REMOVED_FROM_SCENE`, and `DESTROY`. `ADDED_TO_SCENE` and `REMOVED_FROM_SCENE` are fired for any display list, e.g., containers. Only `DESTROY` happens only once.
+
+Animatable game objects (e.g. Sprite) also emit animation events.
 
 Interactive game objects also emit interaction events.
 
