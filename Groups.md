@@ -120,8 +120,8 @@ Beware that `createMultiple()` applies default values (`setAlpha`, `setXY`, etc.
 
 ![Space invaders as a group pool](https://labs.phaser.io/screenshots/game%20objects/group/sprite%20pool.png)
 
-Here you recycle game objects instead of creating and destroying them.
+In pooling you create game objects once and then recycle them as needed.
 
-Inactive/free/dead game objects are retrieved and reactivated when needed.
+Inactive game objects (also called dead or unused) are retrieved and reactivated when needed.
 
-Active/used/alive game objects are deactivated when no longer needed.
+Active game objects (also called alive or used) are deactivated when no longer needed.
