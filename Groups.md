@@ -59,7 +59,7 @@ group.children.each((member) => {
 Update group members
 --------------------
 
-`update()` is called via the scene `PRE_UPDATE` event, before scene `update()`.
+Use `runChildUpdate` to call group members' `update()` method automatically. It will happen via the scene `PRE_UPDATE` event, before scene `update()`.
 
 Updatable game objects should be in only one updating group, so they don't get updated twice per step.
 
@@ -81,18 +81,15 @@ group.runChildUpdate = false;
 
 ## Groups in colliders
 
+You can add a physics collider for a group.
+
 ```js
-group.add(spriteInGroup);
-// …
-this.add.overlap(sprite, group);
-// …
-// No problem:
-spriteInGroup.destroy();
+this.add.overlap(group);
 ```
 
 ## Batch creation
 
-The `classType` must have type signature `(x, y, texture, frame)`, like Image or Sprite.
+The `classType` must have constructor arguments `(x, y, texture, frame)`, like Image or Sprite.
 
 ```js
 const group = this.add.group({
@@ -120,6 +117,8 @@ group.createMultiple({
 Beware that `createMultiple()` applies default values (`setAlpha`, `setXY`, etc.) **after** member constructors and `createCallback` are called.
 
 ## Groups as pools
+
+![Space invaders as a group pool](https://labs.phaser.io/screenshots/game%20objects/group/sprite%20pool.png)
 
 Here you recycle game objects instead of creating and destroying them.
 
