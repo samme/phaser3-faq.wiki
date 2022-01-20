@@ -12,7 +12,7 @@ Geometry mask
 
 ![A sci-fi scene masked by a Pacman shape](https://labs.phaser.io/screenshots/display/masks/geometry%20mask/image%20mask%20arc.png)
 
-A geometry mask is created from a Graphics game object. The masked shows through filled regions on the graphic or (if inverted) through unfilled regions. The fill color doesn't matter.
+A geometry mask is created from a Graphics game object. The mask shows through filled regions on the graphic or (if inverted) through unfilled regions. The fill color doesn't matter.
 
 Creating masks
 --------------
@@ -37,10 +37,16 @@ const image = this.add.image(/*…*/).setVisible(false);
 const image = this.make.image({/*…*/}, false);
 ```
 
+But for debugging you may want to keep the mask source partly visible:
+
+```js
+const image = this.add.image(/*…*/).setAlpha(0.5);
+```
+
 With a geometry mask any filled shapes in the graphic will clip the mask targets. The fill color doesn't matter, so I usually use `0` (black). You can fill as many shapes as you need.
 
 ```js
-graphics.fillStyle(0).fillCircle(0, 0, 100);
+graphics.fillStyle(0).fillCircle(0, 0, 100).fillCircle(25, 25, 50);
 ```
 
 Then assign the masks to cameras or game objects:
@@ -67,8 +73,6 @@ mask.invertAlpha = true;
 
 You move, rotate, or scale the mask source, not the mask object itself. For bitmap masks, you can also change the source alpha.
 
-Several game objects can share a mask, but a game object can have only one mask. 
-
-The mask always acts in global space, in one place, the mask source.
+Several game objects can share a mask, but a game object can have only one mask. The mask always acts in global space.
 
 The mask source (game object) mustn't be in inside a Container.
