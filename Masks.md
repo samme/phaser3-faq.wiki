@@ -43,7 +43,7 @@ But for debugging you may want to keep the mask source partly visible:
 const image = this.add.image(/*…*/).setAlpha(0.5);
 ```
 
-With a geometry mask any filled shapes in the graphic will clip the mask targets. The fill color doesn't matter, so I usually use `0` (black). You can fill as many shapes as you need.
+With a geometry mask any filled shapes in the graphic reveal the mask targets. The fill color doesn't matter, so I usually use `0` (black). You can fill as many shapes as you need.
 
 ```js
 graphics.fillStyle(0).fillCircle(0, 0, 100).fillCircle(25, 25, 50);
