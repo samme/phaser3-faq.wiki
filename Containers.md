@@ -46,6 +46,11 @@ You can add a physics body to a container, but not its children.
 
 For Arcade Physics you should call the container's `setSize()` first or use `setBodySize()` after.
 
+Extending containers
+--------------------
+
+Remember that child coordinates are local. The constructor arguments `x` `y` are for the container itself.
+
 Alternatives to containers
 --------------------------
 
