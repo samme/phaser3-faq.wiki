@@ -99,8 +99,7 @@ texture.drawFrame('texture', 'frame', x, y);
 // Or use the Canvas 2D methods
 const ctx = texture.getContext();
 // …
-
-// Always refresh when finished
+// then refresh (in WebGL mode)
 texture.refresh();
 ```
 
