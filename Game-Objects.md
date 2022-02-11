@@ -140,7 +140,7 @@ Position, origin, and size
 
 `x` and `y` are the game object's local position (if within a Container) or local and world position (if not within a Container).
 
-`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Flipping, rotation, and scaling happen from the origin. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Container and Graphics have a nonconfigurable origin of (0, 0), as they're dimensionless.
+`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Rotation and scaling happen from the origin; flipping happens across the center. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Container and Graphics have a nonconfigurable origin of (0, 0), as they're dimensionless.
 
 For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size. `displayWidth` is `width * scaleX` and `displayHeight` is `height * scaleY`.
 
