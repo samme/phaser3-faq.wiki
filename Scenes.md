@@ -194,11 +194,11 @@ this.scene.switch('B');
 // In scene B: sleep B, start C
 this.scene.switch('C');
 
-// In scene C: sleep C, wake C
+// In scene C: sleep C, *wake* A
 this.scene.switch('A');
 ```
 
-Note that in this example, each scene is started only once; thereafter it's awakened instead.
+Here each scene is started only once, and never shut down.
 
 ## Problems restarting a scene
 
@@ -220,7 +220,7 @@ function update() {
 }
 ```
 
-After restart it's _GAME OVER_ immediately. Rewrite as
+After restarting the scene it's _GAME OVER_ immediately, because the `gameOver` variable hasn't been reset. Rewrite as
 
 ```js
 let gameOver;
@@ -242,13 +242,13 @@ function update() {
 const sprites = [];
 
 function create () {
-  sprites.push(this.add.sprite(/*…*/));
+  sprites.push(this.physics.add.sprite(/*…*/));
 }
 
 function update (time) {
   for (const sprite of sprites) {
-    sprite.setData('time', time);
-    // > TypeError: null is not an object (evaluating 'gem.data.set')
+    sprite.setVelocity(1, 1);
+    // > TypeError: undefined is not an object (evaluating 'this.body.setVelocityX')
   }
 }
 ```
@@ -257,11 +257,10 @@ Here you get an error after restarting the scene. The destroyed sprites from the
 
 ```js
 function create () {
-  sprites.push(this.add.sprite(/*…*/));
+  // …
 
   this.events.once('shutdown', () => {
     sprites.length = 0;
   });
 }
-// etc.
 ```
