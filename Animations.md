@@ -15,18 +15,19 @@ You will usually need to remember the texture frame names. If you forgot, use
 
 ```js
 function create () {
-  console.log(this.textures.get('KEY').getFrameNames());
+  // 'TEXTURE' is the texture key you loaded it with
+  console.log(this.textures.get('TEXTURE').getFrameNames());
 }
 ```
 
-`generateFrameNumbers()` is used for spritesheet-style (numeric) texture frame names and `generateFrameNames()` is used for atlas-style frame names. Log the output of these methods. They produce only valid frame names, so they will reject incorrect texture keys or incorrect frame name patterns.
+`this.textures.generateFrameNumbers()` is used for spritesheet-style (numeric) texture frame names and `this.textures.generateFrameNames()` is used for atlas-style frame names. Log the output of these methods. They produce only valid frame names, so they will reject incorrect texture keys or incorrect frame name patterns.
 
 You don't have to use the generator methods. You can write the animation configs by hand. 
 
 Trouble
 -------
 
-Test your animations first before you add game logic.
+**Test your animations first** before you add game logic.
 
 ```js
 this.add.sprite(32, 32).play('idle');
