@@ -20,7 +20,7 @@ function create () {
 }
 ```
 
-The helper methods `this.textures.generateFrameNumbers()` and `this.textures.generateFrameNames()` both **select** texture frame names according to a pattern and then **generate** an array of [https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame](AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They produce only valid frame names. Log the output of these methods if you run into trouble.
+The helper methods `this.textures.generateFrameNumbers()` and `this.textures.generateFrameNames()` both **select** texture frame names according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They produce only valid frame names. Log the output of these methods if you run into trouble.
 
 You don't have to use the generator methods. You can write the animation configs by hand. 
 
