@@ -21,7 +21,9 @@ Run in your project directory:
 
     http-server . -c-1 --open
 
-`-c-1` means _don't cache_ and --open means _open a browser_.
+`-c-1` means _don't cache_ and `--open` means _open a browser_.
+
+If there's a `public` folder inside the current directory then `http-server` will serve from there instead.
 
 Windows
 -------
