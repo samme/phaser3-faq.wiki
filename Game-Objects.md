@@ -2,11 +2,7 @@ Game objects are semipermanent objects you add to a game scene. Most are "[sprit
 
 The scene keeps a display list for rendering game objects and an update list for updating them.
 
-All game objects except Group go on the display list.
-
-Group goes on the update list only.
-
-DOM Element, Mesh, Particle Emitter, Particle Emitter Manager, Path Follower, Rope, Sprite, and Video go on both lists.
+All game objects except Group go on the display list. Group goes on the update list only. DOM Element, Mesh, Particle Emitter Manager, Path Follower, Rope, Sprite, and Video go on both lists.
 
 Strategy
 --------
