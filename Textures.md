@@ -67,7 +67,7 @@ Usually you won't be creating textures directly. Phaser creates textures for you
 
 In Phaser terms a "spritesheet" has uniform cells in rows or columns and an "atlas" has frames in any size and position.
 
-With `load.spritesheet()` you pass the frame dimensions, but with `load.atlas()` you usually load all of the frame data from a second file. Atlases are usually created by special tools.
+With `load.spritesheet()` you pass the frame data directly, but with `load.atlas()` you usually load the frame from a second file. Phaser can load atlases created by Texture Packer (any "Phaser 3" format) or Unity.
 
 Textures from complete images
 -----------------------------
@@ -80,10 +80,16 @@ this.textures.addSpriteSheet('mummy', sourceImage, frameConfig);
 
 The arguments for these methods are similar to those of the `load()` methods.
 
+You can also duplicate a texture this way:
+
+```js
+this.textures.addImage('nileCopy', this.textures.get('nile').getSourceImage());
+```
+
 Blank textures
 --------------
 
-The blank textures are CanvasTexture and RenderTexture (actually its `texture`). With both of them, you draw on the `__BASE` frame and then add or clone frames if you need multiple frames.
+The blank textures are CanvasTexture and RenderTexture (actually its `texture`). With both of them, you can add or clone frames if you need multiple frames.
 
 Canvas Texture
 --------------
