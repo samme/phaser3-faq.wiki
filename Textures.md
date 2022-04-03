@@ -1,30 +1,32 @@
-A texture is an image (or sometimes multiple images). A texture frame is a rectangular area on a texture.
+**Textures** have a key, a first frame name, a map of frames, one or more source images, and zero or more data source images (normal maps). There are two texture classes, Texture and CanvasTexture. RenderTexture is a game object class that holds a CanvasTexture and a special FrameBuffer for WebGL rendering. 
+
+**Frames** are rectangular areas on a texture. Frames have a name, position, several dimensions (`realWidth` and `realHeight` are most important), and an optional custom pivot point. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
 
 You assign texture frames to game objects or draw texture frames onto other textures.
 
 Textures are stored in the Texture Manager, `this.textures` in a scene.
+
+There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSING` (32 × 32 green slashed box), and `__WHITE` (2 × 2 white).
 
 ```js
 // List all the texture keys
 console.log(this.textures.getTextureKeys()); // → ['mummy', 'bat', 'torch', …]
 ```
 
-There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSING` (32 × 32 green slashed box), and `__WHITE` (2 × 2 white).
-
-`textures.get()` **always** returns a texture; it will be the `__MISSING` texture if the given texture key is not found. To avoid ambiguity, use `textures.exists()` first:
-
 ```js
+// Get a texture from the manager
 console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null);
-// → Texture { key: 'mummy', … } | null
 ```
 
-**Textures** have a key, a first frame name, a list of frames, one or more source images, and zero or more data source images (normal maps). There are two texture classes, Texture and CanvasTexture. RenderTexture is a game object class that holds a CanvasTexture and a special FrameBuffer for WebGL rendering. 
-
-**Frames** are rectangular areas on a texture. Frames have a name, position, several dimensions (`realWidth` and `realHeight` are most important), and an optional custom pivot point. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
-
-You can add frames to any texture, but in practice you will probably do this only when creating "blank" textures (see below).
+`textures.get()` **always** returns a texture; it will be the `__MISSING` texture if no such key exists.
 
 ```js
+// Get a texture frame from the manager
+this.textures.getFrame('mummy', 0);
+
+// Get a frame from the texture
+this.textures.get('mummy').get(0);
+
 // List the frame names for a texture
 console.log(this.textures.get('mummy').getFrameNames()); // → ['0', '1', '2', …]
 
@@ -36,7 +38,7 @@ console.log(name, realWidth, realHeight); // → 1, 37, 45
 this.add.image(0, 0, 'mummy', '__BASE');
 ```
 
-A game object holds its current texture and frame in `texture` and `frame`:
+A textured game object holds its current texture and frame in `texture` and `frame`:
 
 ```js
 const mummy = this.add.sprite(0, 0, 'mummy', 1);
@@ -44,6 +46,8 @@ const mummy = this.add.sprite(0, 0, 'mummy', 1);
 mummy.texture === this.textures.get('mummy'); // → true
 mummy.frame === this.textures.getFrame('mummy', 1); // → true
 ```
+
+These are direct references.
 
 You can set each texture's filter mode:
 
@@ -65,9 +69,7 @@ Usually you won't be creating textures directly. Phaser creates textures for you
 - `load.atlas()` creates a texture with frames named in the atlas data, plus `__BASE`.
 - `load.multiatlas()` creates the same, with multiple source images
 
-In Phaser terms a "spritesheet" has uniform cells in rows or columns and an "atlas" has frames in any size and position.
-
-With `load.spritesheet()` you pass the frame data directly, but with `load.atlas()` you usually load the frame from a second file. Phaser can load atlases created by Texture Packer (any "Phaser 3" format) or Unity.
+In Phaser terms a "spritesheet" has uniform cells in rows or columns and an "atlas" has frames in any size and position. Phaser can load atlases created by Texture Packer (any "Phaser 3" format) or Unity.
 
 Textures from complete images
 -----------------------------
@@ -80,16 +82,17 @@ this.textures.addSpriteSheet('mummy', sourceImage, frameConfig);
 
 The arguments for these methods are similar to those of the `load()` methods.
 
-You can also duplicate a texture this way:
+You can make a second texture from the same source this way:
 
 ```js
 this.textures.addImage('nileCopy', this.textures.get('nile').getSourceImage());
 ```
 
-Blank textures
---------------
+Adding frames
+-------------
 
-The blank textures are CanvasTexture and RenderTexture (actually its `texture`). With both of them, you can add or clone frames if you need multiple frames.
+You can add frames to any texture, but in practice you'll probably do this only for blank textures (below).
+
 
 Canvas Texture
 --------------
