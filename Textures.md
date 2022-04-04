@@ -10,29 +10,22 @@ There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSIN
 
 ```js
 // List all the texture keys
-console.log(this.textures.getTextureKeys()); // → ['mummy', 'bat', 'torch', …]
+const keys = this.textures.getTextureKeys(); // → ['mummy', 'bat', 'torch', …]
 ```
 
 ```js
 // Get a texture from the manager
-console.log(this.textures.exists('mummy') ? this.textures.get('mummy') : null);
+const texture = this.textures.exists('mummy') ? this.textures.get('mummy') : null;
 ```
 
 `textures.get()` **always** returns a texture; it will be the `__MISSING` texture if no such key exists.
 
 ```js
-// Get a texture frame from the manager
-this.textures.getFrame('mummy', 0);
-
-// Get a frame from the texture
-this.textures.get('mummy').get(0);
-
 // List the frame names for a texture
-console.log(this.textures.get('mummy').getFrameNames()); // → ['0', '1', '2', …]
+const frameNames = this.textures.get('mummy').getFrameNames(); // → ['0', '1', '2', …]
 
 // Get texture frame dimensions
 const { name, realWidth, realHeight } = this.textures.getFrame('mummy', 1);
-console.log(name, realWidth, realHeight); // → 1, 37, 45
 
 // Show the entire texture on a game object
 this.add.image(0, 0, 'mummy', '__BASE');
@@ -46,8 +39,6 @@ const mummy = this.add.sprite(0, 0, 'mummy', 1);
 mummy.texture === this.textures.get('mummy'); // → true
 mummy.frame === this.textures.getFrame('mummy', 1); // → true
 ```
-
-These are direct references.
 
 You can set each texture's filter mode:
 
@@ -80,8 +71,6 @@ If you already have a complete [image](https://developer.mozilla.org/en-US/docs/
 this.textures.addSpriteSheet('mummy', sourceImage, frameConfig);
 ```
 
-The arguments for these methods are similar to those of the `load()` methods.
-
 You can make a second texture from the same source this way:
 
 ```js
@@ -91,33 +80,44 @@ this.textures.addImage('nileCopy', this.textures.get('nile').getSourceImage());
 Adding frames
 -------------
 
-You can add frames to any texture, but in practice you'll probably do this only for blank textures (below).
+You can add frames to any texture, but usually you do this to create extra frames for a Canvas or Render Texture (below).
 
+    texture.add(frameName, sourceIndex, x, y, width, height);
+
+You can use numeric or string frame names. `sourceIndex` is `0` for single-source textures.
 
 Canvas Texture
 --------------
 
 A Canvas Texture is the only way to do per-pixel modifications.
 
+You can create a blank canvas texture with `createCanvas()`:
+
+    const texture = this.textures.createCanvas('key', width, height);
+
+Or you can use `generate()`, good for small pixel-art:
+
+    const texture = this.textures.generate('key', { data: [/*…*/], palette: Phaser.Create.Palettes.ARNE16 });
+
+Use `drawFrame()` to draw another texture frame onto the Canvas Texture:
+
+    texture.drawFrame('mummy', 1, x, y);
+
+You can use the Canvas 2D API directly:
+
 ```js
-const texture = this.textures.createCanvas('canvas', width, height);
-
-// Draw another texture frame onto it
-texture.drawFrame('texture', 'frame', x, y);
-
-// Or use the Canvas 2D methods
 const ctx = texture.getContext();
 // …
-// then refresh (in WebGL mode)
+// Refresh when finished, in WEBGL rendering
 texture.refresh();
 ```
 
 Render Texture
 --------------
 
-A Render Texture is actually a game object (like Sprite) holding a Canvas Texture and rendering with a FrameBuffer (in WebGL mode).
+A Render Texture is actually a game object (like Sprite) holding a Canvas Texture and rendering with a FrameBuffer (in WEBGL rendering). It also has a `canvas` property but you should leave that alone.
 
-If you want to use the texture separately, create the Render Texture off the scene display list:
+If you want to use the texture separately from the game object, create the Render Texture off the scene display list:
 
     const rt = this.make.renderTexture({ width: 100, height: 100 }, false);
 
@@ -135,21 +135,27 @@ If you're not so concerned with the key you can read the texture directly off th
     
     this.add.tileSprite(0, 0, 1000, 1000, textures);
 
-The tricky part with Render Texture is you must remember to use the drawing methods of the Render Texture:
+Render Texture drawing is a lot more sophisticated than Canvas Texture.
+
+Use the drawing methods of the Render Texture itself, **not** its `texture`:
 
 ```js
-rt.draw(/*…*/);
-// OR
-rt.drawFrame(/*…*/);
+rt.draw(gameObject);
 
-// WRONG:
-rt.texture.drawFrame(/*…*/);
+rt.drawFrame(textureKey, frameName, x, y, alpha, tint);
+
+rt.erase(gameObject);
+rt.erase(textureFrame);
+rt.erase('textureKey');
 ```
 
-But use the frame methods of the texture:
+If you're drawing a lot of frames at once you should batch them:
 
-```js
-texture.add(/*…*/);
-// OR
-texture.cloneFrame(/*…*/);
 ```
+rt.beginDraw();
+rt.batchDraw(/*…*/); // etc.
+rt.batchDrawFrame(/*…*/); // etc.
+rt.endDraw();
+```
+
+To erase end with `endDraw(true)` instead.
