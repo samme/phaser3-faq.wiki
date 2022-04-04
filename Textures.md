@@ -86,6 +86,17 @@ You can add frames to any texture, but usually you do this to create extra frame
 
 You can use numeric or string frame names. `sourceIndex` is `0` for single-source textures.
 
+With frame objects it seems you have to add them manually:
+
+```js
+const aspFrame = this.textures.cloneFrame('asp', 0);
+const batTexture = this.textures.get('bat');
+
+batTexture.frames[aspFrame.name] = aspFrame;
+
+batTexture.frameTotal += 1;
+```
+
 Canvas Texture
 --------------
 
