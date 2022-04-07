@@ -10,13 +10,15 @@ A particle manager is the actual game object on the scene display list and updat
 Particle emitters
 -----------------
 
-    const emitter1 = particles.createEmitter();
+    const emitter1 = particles.createEmitter({/* options */});
 
 ### Flow
 
 Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. Phaser's `frequency` is actually a time interval (period) so the true frequency is 1000 / `frequency`. The particle flow per second is
 
     quantity * 1000 / frequency
+
+The default frequency is `0`, which means every update, but since that can vary you may want to give an explicit value instead.
 
 Particles last for `lifespan` in ms and then disappear.
 
