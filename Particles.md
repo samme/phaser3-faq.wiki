@@ -3,14 +3,18 @@
 Particle managers
 -----------------
 
-    const particles = this.add.particles('textureKey');
+    const manager = this.add.particles('textureKey');
 
 A particle manager is the actual game object on the scene display list and update list. You can change its position, rotation, scale, alpha, visibility, and depth like other game objects, and you can add or remove emitters at any time.
 
 Particle emitters
 -----------------
 
-    const emitter1 = particles.createEmitter({/* options */});
+    const emitter1 = manager.createEmitter({/* config */});
+
+You can reconfigure an emitter at any time with `fromJSON(/* config */)`, or set individual properties by method, e.g. `setPosition()`.
+
+Emitters are on by default; if you want explosions only then create it with `{ on: false }`.
 
 ### Flow
 
