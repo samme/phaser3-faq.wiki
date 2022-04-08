@@ -22,7 +22,7 @@ Emitters are on unless you use `{ on: false }`.
 
 Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. Phaser's `frequency` is actually a time interval (period) so the true frequency is 1000 / `frequency`. The particle flow per second is
 
-    quantity * 1000 / frequency
+    1000 * quantity / frequency
 
 The default frequency is `0`, which means every update, but since that can vary you may want to give an explicit value instead.
 
@@ -57,6 +57,10 @@ Emitter ops (operations? operators? — we will never know) are meta. They can h
 For "emit-only" ops you can give a single value, a random range, a stepped range, or a custom function.
 
 For the other ops you can give a random range or a stepped range (for the emit phase); or a single value, an eased range, or a custom function (for the update phase); or an object with `onEmit` and `onUpdate` to work in both phases.
+
+A stepped range advances at one step per particle emit, so the step cycle interval is
+
+    1000 * quantity / frequency / steps
 
 These will make more sense if you look at the examples.
 
