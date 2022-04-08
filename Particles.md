@@ -26,7 +26,7 @@ Emitters in flow mode (the default mode) release particles periodically, based o
 
 The default frequency is `0`, which means every update, but since that can vary you may want to give an explicit value instead.
 
-Particles last for `lifespan` in ms and then disappear.
+Particles last for `lifespan` (ms) and then disappear.
 
 You can stop emitter flow with `stop()` and restart with `start()`.
 
@@ -60,11 +60,17 @@ For the other ops you can give a random range or a stepped range (for the emit p
 
 These will make more sense if you look at the examples.
 
+### Death zones
+
+They kill the particles when they enter or leave the zone (as you specify). Position the zone accordingly!
+
 ### Emit zones
 
-###### A random zone (red particles) and an edge zone (yellow particles)
-
 ![](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/random%20emit%20zone.png)
+
+Random emit zones can use a Geom shape, path, or curve source, or anything with a `getRandomPoint()` method. For Geom shapes the zone is the shape's area.
+
+Edge emit zones can use a Geom shape, path, or curve source, or anything with a `getPoints(quantity, stepRate)` method. For Geom shapes the points come from the shape edges. For [a custom source](http://phaser.io/examples/v3/view/game-objects/particle-emitter/digital-rain "Digital Rain") the "edges" can be anything; you're really generating a sequence of points.
 
 ### Bounds
 
