@@ -1,5 +1,7 @@
 ![Flare particles burst](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/fireworks.png)
 
+Particles are not so difficult, but there are a lot of details. Read the docs and examples closely.
+
 Particle managers
 -----------------
 
@@ -50,6 +52,8 @@ With `moveTo` the particles move continuously toward the target coordinates and 
 
 ### Emitter ops
 
+![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
+
 Emitter ops (operations? operators? — we will never know) are meta. They can hold a single value or a rule for generating a value.
 
 For "emit-only" ops you can give a single value, a random range, a stepped range, or a custom function.
@@ -57,6 +61,13 @@ For "emit-only" ops you can give a single value, a random range, a stepped range
 For the other ops you can give a random range or a stepped range (for the emit phase); or a single value, an eased range, or a custom function (for the update phase); or an object with `onEmit` and `onUpdate` to work in both phases.
 
 These will make more sense if you look at the examples.
+
+Gravity wells
+-------------
+
+Gravity wells can be added to the particle manager. 
+
+    manager.addGravityWell(/* TODO */);
 
 Particles
 ---------
