@@ -2,21 +2,21 @@
 
 Particles are not so difficult, but there are a lot of details. Read the docs and examples closely.
 
-Particle managers
------------------
+Particle manager
+----------------
 
     const manager = this.add.particles('textureKey');
 
 A particle manager is the actual game object on the scene display list and update list. You can change its position, rotation, scale, alpha, visibility, and depth like other game objects, and you can add or remove emitters at any time.
 
-Particle emitters
------------------
+Particle emitter
+----------------
 
     const emitter1 = manager.createEmitter({/* config */});
 
 You can reconfigure an emitter at any time with `fromJSON(/* config */)`, or set individual properties by method, e.g. `setPosition()`.
 
-Emitters are on by default; if you want explosions only then create it with `{ on: false }`.
+Emitters are on unless you use `{ on: false }`.
 
 ### Flow
 
@@ -32,23 +32,21 @@ You can stop emitter flow with `stop()` and restart with `start()`.
 
 ### Explode
 
-`explode()` switches out of flow mode and releases particles immediately. `emitParticle()` does the same without switching out of flow mode. Both use emitter's current `quantity`, `x`, and `y` but you can override these with the method arguments. Other properties you can simply update between emits:
+`explode()` switches out of flow mode and releases particles immediately. It uses the passed `quantity`, `x`, and `y` values or the same values from the emitter. but you can override these with the method arguments.
 
-```
-emitter
-  .setAngle(0)
-  .emitParticle(1);
-```
+### Emit particles manually
+
+`emitParticle()` works like `explode()` but it doesn't switch the emitter out of flow mode.
 
 ### Motion
 
 Particles are "fired" from the emitter with a velocity determined by
 
-- `angle` and `speed` if set; or
 - the `moveToX` and `moveToY` coordinates if set; or
-- `speedX` and `speedY`
+- `speedX` and `speedY` if set; or
+- `angle` and `speed`
 
-With `moveTo` the particles move continuously toward the target coordinates and arrive at the end of their lifespan.
+With `moveTo` the particles move continuously toward the target coordinates and arrive at the end of their life.
 
 ### Emitter ops
 
@@ -62,6 +60,16 @@ For the other ops you can give a random range or a stepped range (for the emit p
 
 These will make more sense if you look at the examples.
 
+### Emit zones
+
+###### A random zone (red particles) and an edge zone (yellow particles)
+
+![](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/random%20emit%20zone.png)
+
+### Bounds
+
+When set the particles bounce off the interior edges, depending on the emitter `bounce`.
+
 Gravity wells
 -------------
 
@@ -72,6 +80,6 @@ Gravity wells can be added to the particle manager.
 Particles
 ---------
 
-You receive a particle in the `onDeath`, `onEmit`, `onUpdate`, and gravity well update callbacks.
+You receive a particle in the `deathCallback`, `emitCallback`, `onEmit`, `onUpdate`, and gravity well `update()` callbacks.
 
 `lifeT` is the particle's standardized life, from 0 (start) to 1 (end).
