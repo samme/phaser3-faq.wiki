@@ -12,11 +12,11 @@ A particle manager is the actual game object on the scene display list and updat
 Particle emitter
 ----------------
 
-    const emitter1 = manager.createEmitter({/* config */});
+    const emitter1 = manager.createEmitter(config);
 
-You can reconfigure an emitter at any time with `fromJSON(/* config */)`, or set individual properties by method, e.g. `setPosition()`.
+You can reconfigure an emitter at any time with `fromJSON(config)`, or set individual properties by method, e.g. `setPosition(x, y)`.
 
-Emitters are on unless you use `{ on: false }`.
+Emitters are on when created unless you use `{ on: false }`.
 
 ### Flow
 
@@ -32,7 +32,7 @@ You can stop emitter flow with `stop()` and restart with `start()`.
 
 ### Explode
 
-`explode()` switches out of flow mode and releases particles immediately. It uses the passed `quantity`, `x`, and `y` values or the same values from the emitter. but you can override these with the method arguments.
+`explode()` switches out of flow mode and releases particles immediately. It uses the passed `quantity`, `x`, and `y` values or the same values from the emitter.
 
 ### Emit particles manually
 
@@ -43,26 +43,38 @@ You can stop emitter flow with `stop()` and restart with `start()`.
 Particles are "fired" from the emitter with a velocity determined by
 
 - the `moveToX` and `moveToY` coordinates if set; or
-- `speedX` and `speedY` if set; or
-- `angle` and `speed`
+- `speedX` and `speedY` if set (point); or
+- `angle` and `speed` (radial)
 
 With `moveTo` the particles move continuously toward the target coordinates and arrive at the end of their life.
 
 ### Emitter ops
 
-![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
-
-Emitter ops (operations? operators? — we will never know) are meta. They can hold a single value or a rule for generating a value.
+Emitter ops (operations? operators? — we will never know) can hold a single value or a rule for generating a value.
 
 For "emit-only" ops you can give a single value, a random range, a stepped range, or a custom function.
 
 For the other ops you can give a random range or a stepped range (for the emit phase); or a single value, an eased range, or a custom function (for the update phase); or an object with `onEmit` and `onUpdate` to work in both phases.
 
-A stepped range advances at one step per particle emit, so the step cycle interval is
-
-    1000 * quantity / frequency / steps
-
 These will make more sense if you look at the examples.
+
+#### Stepped ranges
+
+![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
+
+A stepped range advances at one step per particle emit, so the step cycle interval (start to end) is
+
+    frequency * steps / quantity
+
+For example,
+
+    { frequency: 10, quantity: 1, angle: { start: 0, end: 360, steps: 100 } }
+
+will step the angle from 0 to 360 over 1000ms. Visually the angle is "moving" through one turn.
+
+When `quantity` equals `steps`, the whole range is encompassed at once, making a uniform spread: 
+
+    { frequency: 1000, quantity: 100, angle: { start: 0, end: 360, steps: 100 } }
 
 ### Death zones
 
