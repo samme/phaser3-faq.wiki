@@ -26,7 +26,7 @@ Emitters in flow mode (the default mode) release particles periodically, based o
 
 The default frequency is `0`, which means every update, but since that can vary you may want to give an explicit value instead.
 
-Particles last for `lifespan` (ms) and then disappear.
+Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
 
 You can stop emitter flow with `stop()` and restart with `start()`.
 
