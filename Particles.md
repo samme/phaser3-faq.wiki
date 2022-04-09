@@ -18,15 +18,15 @@ You can reconfigure an emitter at any time with `fromJSON(config)`, or set indiv
 
 Emitters are on when created unless you use `{ on: false }`.
 
+Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
+
 ### Flow
 
-Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. Phaser's `frequency` is actually a time interval (period) so the true frequency is 1000 / `frequency`. The particle flow per second is
+Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. The flow can be on or off. Phaser's `frequency` is actually a time interval (period) so the true frequency is 1000 / `frequency`. The particle flow per second is
 
     1000 * quantity / frequency
 
 The default frequency is `0`, which means every update, but since that can vary you may want to give an explicit value instead.
-
-Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
 
 You can stop emitter flow with `stop()` and restart with `start()`.
 
@@ -84,9 +84,9 @@ They kill the particles when they enter or leave the zone (as you specify). Posi
 
 ![](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/random%20emit%20zone.png)
 
-Random emit zones can use a Geom shape, path, or curve source, or anything with a `getRandomPoint()` method. For Geom shapes the zone is the shape's area.
+Random emit zones release each particle at a random position given by a source. The source can be a Geom shape, path, curve, or anything with a `getRandomPoint(point)` method. Geom sources give a random position within their area. `getRandomPoint(point)` is called each time a particle is released.
 
-Edge emit zones can use a Geom shape, path, or curve source, or anything with a `getPoints(quantity, stepRate)` method. For Geom shapes the points come from the shape edges. For [a custom source](http://phaser.io/examples/v3/view/game-objects/particle-emitter/digital-rain "Digital Rain") the "edges" can be anything; you're really generating a sequence of points.
+Edge emit zones release each particle from a sequence of positions given by a source. The source can be a Geom shape, path, curve, or anything with a `getPoints(quantity, stepRate)` method. Geom sources place the points on their edges, start to end. The point sequence is generated once when the zone is created; you can call `edgeZone.updateSource()` to create a new sequence.
 
 ### Bounds
 
@@ -97,7 +97,7 @@ Gravity wells
 
 Gravity wells can be added to the particle manager. 
 
-    manager.addGravityWell(/* TODO */);
+    manager.createGravityWell({ x: 0, y: 0, power: 2, epsilon: 100, gravity: 50 });
 
 Particles
 ---------
