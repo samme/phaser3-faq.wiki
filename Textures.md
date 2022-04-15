@@ -38,6 +38,26 @@ const mummyFrame1 = this.textures.get('mummy').get(1);
 const { realWidth, realHeight } = this.textures.getFrame('mummy', 1);
 ```
 
+A texture itself has no dimensions, technically; for those you want to read from the base frame:
+
+```js
+const { realWidth, realHeight } = this.textures.getFrame('mummy', '__BASE');
+// OR
+const { realWidth, realHeight } = this.textures.getFrame('mummy');
+```
+
+#### Set a texture's filter mode
+
+```js
+// Nearest-neighbor filter (pixelated)
+this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.NEAREST);
+
+// Linear filter (antialiased)
+this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.LINEAR);
+```
+
+#### Working from a game object
+
 You can use the same methods on a game object's `texture` and `frame`.
 
 ```js
@@ -49,16 +69,6 @@ console.log(mummy.frame.name); // → 1
 const mummyFrame1 = mummy.texture.get(1);
 
 const { realWidth, realHeight } = mummy.texture.getFrame('mummy', 1);
-```
-
-#### Set a texture's filter mode
-
-```js
-// Nearest-neighbor filter (pixelated)
-this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.NEAREST);
-
-// Linear filter (antialiased)
-this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.LINEAR);
 ```
 
 Textures from loaded images
@@ -80,13 +90,17 @@ If you already have a complete [image](https://developer.mozilla.org/en-US/docs/
 
 ```js
 this.textures.addImage('nile', sourceImage);
+```
 
+```js
 this.textures.addSpriteSheet('mummy', sourceImage, frameConfig);
+```
 
+```js
 this.textures.addAtlas('atlas', sourceImage, atlasData);
 ```
 
-You can make a second texture from the same source this way:
+You can make a second texture from the same source this way, maybe if you wanted to use a different frame set:
 
 ```js
 this.textures.addImage('nileCopy', this.textures.get('nile').getSourceImage());
