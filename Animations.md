@@ -24,6 +24,48 @@ The helper methods `this.textures.generateFrameNumbers()` and `this.textures.gen
 
 You don't have to use the generator methods. You can write the animation configs by hand. 
 
+Playing animations
+------------------
+
+This animation will never advance, because it starts anew each update:
+
+```js
+function update () {
+  sprite.play('run');
+}
+```
+
+You probably wouldn't write that, but you might write
+
+```js
+function update () {
+  if (runKeyIsDown) {
+    sprite.play('run');
+  } else {
+    sprite.play('idle');
+  }
+}
+```
+
+Same problem. You should use `ignoreIfPlaying = true`.
+
+```js
+function update () {
+  if (runKeyIsDown) {
+    sprite.play('run', true);
+  } else {
+    sprite.play('idle', true);
+  }
+}
+```
+
+Events
+------
+
+Use animation chaining instead of event handlers when possible. Chaining is easier to understand and debug.
+
+Be very careful with event handlers. For most cases you will want to use `once()`. Bear in mind that most events fire for any animation, but you can examine the animation key in the callback arguments.
+
 Trouble
 -------
 
