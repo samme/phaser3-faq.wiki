@@ -1,22 +1,22 @@
 ![A spritesheet containing a knight animation ](http://labs.phaser.io/assets/animations/knight.png)
 
-In Phaser, an animation is a timed texture–frame sequence played on a Sprite game object. (Other "animations" are done with tweens or timer events.)
+In Phaser, an animation is a timed texture–frame sequence played on a Sprite game object.
 
 Animations have to be created first, then played. They can be stored globally or locally (on one game object), but they work the same way.
 
-Animations can use any texture or texture frame in the game's texture manager. Every animation frame references exactly one texture frame. There is no implicit reference to a texture or a sprite.
+Animations can use any texture frame, even from different textures. Each animation frame references one unique texture frame. There is no implicit reference to a texture or a Sprite.
 
 Creating animations
 -------------------
 
-Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a sprite.
+Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a Sprite.
 
 You will usually need to remember the texture frame names. If you forgot, use
 
 ```js
 function create () {
-  // 'TEXTURE' is the texture key you loaded it with
-  console.log(this.textures.get('TEXTURE').getFrameNames());
+  // Use the texture key you loaded it with
+  console.log(this.textures.get(textureKey).getFrameNames());
 }
 ```
 
@@ -27,10 +27,13 @@ You don't have to use the generator methods. You can write the animation configs
 Trouble
 -------
 
-**Test your animations first** before you add game logic.
+If you get errors loading or parsing spritesheets/atlases, stop and fix those first before creating animations.
+
+**Test your animations** before you add game logic.
 
 ```js
 this.add.sprite(32, 32).play('idle');
 this.add.sprite(32, 64).play('walk');
+this.add.sprite(32, 96).play('run');
 // etc.
 ```
