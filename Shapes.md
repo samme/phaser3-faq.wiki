@@ -8,11 +8,19 @@ Shapes have natural dimensions (`width` and `height`) so they're easy to use wit
 
     (width, height) * (scaleX, scaleY) == (displayWidth, displayHeight)
 
-For some shapes you can use `setSize()`, `setTo()` to resize their geometry data. For shapes without those methods you may be able to hack it:
+For some shapes you can use `setSize()` or `setTo()` to resize their geometry data:
+
+```js
+rectangle.setSize(width, height);
+
+triangle.setTo(x1, y1, x2, y2, x3, y3);
+```
+
+For shapes without those methods you may be able to hack it:
 
 ```js
 // Modify the geometry
-shape.data
+shape.data /* … */
 
 shape.updateDisplayOrigin();
 shape.updateData();
@@ -23,6 +31,12 @@ Most shapes have a fill style and stroke style that can be changed at any time. 
 ```js
 // OOPS no fillStyle
 this.add.circle(0, 0, 10);
+
+// Filled
+this.add.circle(0, 0, 10, red);
+
+// Unfilled, stroked
+this.add.circle(0, 0, 10).setStrokeStyle(5, orange);
 ```
 
 Shapes can't be tinted and have a single alpha value.
