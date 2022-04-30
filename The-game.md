@@ -10,15 +10,16 @@ new Phaser.Game({
 });
 ```
 
-There are a lot of [config options](https://photonstorm.github.io/phaser3-docs/Phaser.Types.Core.html#.GameConfig), and you can read about all of them. For historical reasons, some config values can be set in two places: e.g., `width` and `height` are the same as `scale.width` and `scale.height`. For most cases, you should add scenes and any plugins directly to the game config (`scenes`, `plugins`), as that's the simplest method.
+Configuration
+-------------
 
-You rarely need to extend Phaser.Game, because you can do most everything through the configuration object or events.
+There are a lot of [config options](https://photonstorm.github.io/phaser3-docs/Phaser.Types.Core.html#.GameConfig), and you can read about all of them. For historical reasons, some config values can be set in two places: e.g., `width` and `height` are the same as `scale.width` and `scale.height`. For most cases, you should add scenes and any plugins directly to the game config (`scenes`, `plugins`), as that's the simplest method.
 
 Any special startup work should usually be done in the `preBoot` or `postBoot` callbacks.
 
-`preBoot` runs only after [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event). `game.config` and `game.device` are available. **Some** `game.config` values could still be modified here and still take effect. Most game systems have not been set up yet. You can add scenes here. The game's `BOOT` event happens around the same time.
+`preBoot` runs only after [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event). `game.config` and `game.device` are available. **Some** `game.config` values could still be modified here and still take effect. Most game systems have not been set up yet. You can add scenes to the game here. The game's `BOOT` event happens around the same time.
 
-`postBoot` runs after all the game systems are ready and immediately before the first game loop step occurs. The game's `READY` event happens around the same time.
+`postBoot` runs after all the game systems are ready and immediately before the first game loop step occurs. The game's `READY` event happens around the same time. The game loop starts immediately after `postBoot`.
 
 ```js
 new Phaser.Game({
@@ -33,6 +34,14 @@ new Phaser.Game({
   }
 });
 ```
+
+### Rendering
+
+Phaser.AUTO (the default) is WebGL if available or Canvas 2d otherwise.
+
+The default settings are `antialias: true`, `antialiasGL: true`, and `roundPixels: false`.
+
+`pixelArt: true` **includes** `antialias: false`, `antialiasGL: false`, and `roundPixels: true`.
 
 Events
 ------
