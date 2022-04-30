@@ -1,6 +1,6 @@
 ![Flare particles burst](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/fireworks.png)
 
-Particles are not so difficult, but there are a lot of details. Read the docs and examples closely.
+Particles are fun and not so difficult, but there are a lot of details. Read the docs and examples closely.
 
 Particle manager
 ----------------
@@ -28,7 +28,7 @@ Emitters in flow mode (the default mode) release particles periodically, based o
 
 The default frequency is `0`, which means every update, but since that can vary you may want to give an explicit value instead.
 
-You can stop emitter flow with `stop()` and restart with `start()`.
+You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `on` property. `start()` starts a new flow cycle immediately.
 
 ### Explode
 
