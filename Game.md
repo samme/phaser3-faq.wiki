@@ -21,7 +21,7 @@ Any special startup work should usually be done in the `preBoot` or `postBoot` c
 
 `preBoot` runs only after [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event). `game.config` and `game.device` are available. **Some** `game.config` values can still be modified here. Most game systems have not been set up yet. You can add scenes to the game here. The game's `BOOT` event happens around the same time.
 
-`postBoot` runs after all the game systems are ready and immediately before the first game loop step occurs. The game's `READY` event happens around the same time. The game loop starts immediately after `postBoot`.
+`postBoot` runs after all the game systems are ready. The game's `READY` event happens around the same time. The game loop starts immediately after `postBoot`.
 
 ```js
 new Phaser.Game({
