@@ -1,10 +1,8 @@
+![Four cameras showing a giant robot](https://labs.phaser.io/screenshots/camera/cameras%20from%20state%20config.png)
+
 Cameras display the game objects in a scene. You create or access them from the scene camera manager, `this.cameras`. By default there is one camera, which you can use from `this.cameras.main` or `this.cameras.cameras[0]`.
 
-```js
-this.cameras.main === this.cameras.cameras[0]; // → true
-```
-
-`main` is just a shortcut to the first camera or any other camera you assign. It behaves the same as any other camera.
+If you create multiple cameras then `main` is used as the default in some Phaser functions that accept a camera argument. You can assign any camera as main.
 
 `this.cameras.default` is a non-rendering camera that represents a camera's default state (not resized or transformed).
 
@@ -36,12 +34,16 @@ If you never scroll, zoom, or rotate a camera then its world view is identical t
 Scrolling
 ---------
 
-`scrollX`, `scrollY` are the camera scroll coordinates, where (0, 0) is the initial scroll position. They represent the distance between the top-left of the camera's world view and its viewport. `setScroll()` sets `scrollX` and `scrollY` directly. `centerOn()` and `pan()` also scroll the camera, but their arguments target the **center** of the camera world view (`midPoint`), so they are a more natural choice for many cases. Scroll coordinates are unzoomed.
+`scrollX`, `scrollY` are the camera scroll coordinates, where (0, 0) is the initial scroll position. They represent the distance between the top-left of the camera's world view and its viewport. `setScroll()` sets `scrollX` and `scrollY` directly.
+
+`centerOn()` and `pan()` also scroll the camera, but their arguments target the **center** of the camera world view (`midPoint`), so they are a more natural choice for many cases.
+
+Scroll coordinates are unzoomed.
 
 Bounds
 ------
 
-Camera bounds limit the camera's scroll movement: e.g., if the right edge of the camera meets the right edge of the camera bounds, then the camera will stop scrolling from right to left. Camera bounds are in world coordinates. By default there are no bounds, so the camera view can move anywhere.
+Camera bounds limit the camera's scroll movement: e.g., if the right edge of the camera meets the right edge of the camera bounds, then the camera will stop scrolling rightward. Camera bounds are in world coordinates. By default there are no bounds, so the camera view can move anywhere.
 
 If the camera world view is smaller than the bounds (e.g. you set them too small or you zoomed the camera out), then only the top and left edges of the bounds take effect.
 
