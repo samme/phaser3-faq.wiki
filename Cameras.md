@@ -50,4 +50,6 @@ If the camera world view is smaller than the bounds (e.g. you set them too small
 Follow
 ------
 
-Camera follow has the camera automatically scroll to keep a game object in view. The camera deadzone (if set) is an area where the follow target can move (relative to the viewport) without scrolling the camera.
+Camera follow has the camera automatically scroll to keep a game object in view.
+
+The camera deadzone (if set) is an area where the follow target can move (relative to the viewport) without scrolling the camera. The deadzone is always centered on the follow target, in world coordinates.
