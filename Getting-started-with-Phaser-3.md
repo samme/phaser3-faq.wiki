@@ -9,4 +9,4 @@ Web
 On your computer
 ----------------
 
-You will need a web server.
+You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-servers).
