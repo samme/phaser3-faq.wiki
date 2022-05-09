@@ -3,8 +3,11 @@ For most Phaser work you need to run a web server on your machine ("locally").
 Mac OS or Unix
 --------------
 
-    python  -m http.server 8000 # Unix
-    python3 -m http.server 8000 # MacOS
+    # Unix
+    python  -m http.server 8000
+
+    # MacOS
+    python3 -m http.server
 
     ruby -run -ehttpd . -p8000
 
@@ -17,18 +20,20 @@ Install once:
 
     npm i -g http-server
 
-Run in your project directory:
+Go to your project directory and run:
 
+    cd my-phaser-project
     http-server . -c-1 --open
 
 `-c-1` means _don't cache_ and `--open` means _open a browser_.
 
-If there's a `public` folder inside the current directory then `http-server` will serve from there instead.
+`http-server` will serve from a `public` folder in the current directory (if it exists) or the current directory.
 
 Windows
 -------
 
 - [Laragon](https://laragon.org)
+- WAMP is probably more trouble than it's worth
 
 Other
 -----
