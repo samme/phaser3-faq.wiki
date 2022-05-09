@@ -17,7 +17,7 @@ A geometry mask is created from a Graphics game object. The mask shows through f
 Creating masks
 --------------
 
-There a few ways to create masks but the clearest are
+You create a mask from a game object **source**. There a few ways to do it but the clearest are
 
 ```js
 const image = this.add.image(/*…*/);
@@ -27,6 +27,12 @@ const mask = image.createBitmapMask();
 ```js
 const graphics = this.add.graphics(/*…*/);
 const mask = graphics.createGeometryMask();
+```
+
+You can invert the mask:
+
+```js
+mask.invertAlpha = true;
 ```
 
 Typically you don't want to show the mask source directly. You can either hide it or keep it off the display list:
@@ -49,7 +55,11 @@ With a geometry mask any filled shapes in the graphic reveal the mask targets. T
 graphics.fillStyle(0).fillCircle(0, 0, 100).fillCircle(25, 25, 50);
 ```
 
-Then assign the masks to cameras or game objects:
+The mask source mustn't be in inside a Container.
+
+You move, rotate, or scale the mask source, not the mask object itself. For bitmap masks, you can also change the source alpha.
+
+Then assign the mask to a **target**, which is a camera or game object:
 
 ```js
 this.cameras.main.setMask(mask);
@@ -59,20 +69,14 @@ this.cameras.main.setMask(mask);
 layer.setMask(mask);
 ```
 
-or remove them:
+or remove the mask from a target:
+
+```js
+this.cameras.main.clearMask(mask);
+```
 
 ```js
 layer.clearMask();
 ``` 
 
-You can invert the mask:
-
-```js
-mask.invertAlpha = true;
-```
-
-You move, rotate, or scale the mask source, not the mask object itself. For bitmap masks, you can also change the source alpha.
-
-Several game objects can share a mask, but a game object can have only one mask. The mask always acts in global space.
-
-The mask source (game object) mustn't be in inside a Container.
+Several game objects (targets) can use the same mask, but one game object can use only one mask. The mask always acts in global space. It's not a local effect like a crop rectangle.
