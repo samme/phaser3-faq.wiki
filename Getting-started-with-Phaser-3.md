@@ -1,5 +1,25 @@
-Choosing a Phaser script
-------------------------
+
+
+On the web
+----------
+
+No setup required. Fork or remix:
+
+- [Glitch Phaser 3 game template](https://glitch.com/edit/#!/phaser-3-game-template)
+- [Codepen First Phaser 3 game](https://codepen.io/samme/pen/XYJaQE)
+- [Codepen Phaser 3 game template](https://codepen.io/samme/pen/YeEWom)
+- [Codesandbox Phaser 3 with Parcel](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
+
+You can upload your own assets on Glitch and Codepen.
+
+On your computer
+----------------
+
+You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-servers), unless your bundler has one.
+
+You don't have to use a bundler. The simplest setup is one HTML page, a Phaser script, and your game script.
+
+### Choosing a Phaser script
 
 Generally, use the most recent stable Phaser 3 version for a new project. But some people prefer v3.24.1 (vs. v3.50+) for mobile performance.
 
@@ -22,27 +42,9 @@ I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g.,
 
 You can choose any script in the `dist` directory, and you can switch versions in the dropdown menu.
 
-On the web
-----------
+### Autocomplete, Intellisense, suggestions
 
-No setup required. Fork or remix:
-
-- [Glitch Phaser 3 game template](https://glitch.com/edit/#!/phaser-3-game-template)
-- [Codepen First Phaser 3 game](https://codepen.io/samme/pen/XYJaQE)
-- [Codepen Phaser 3 game template](https://codepen.io/samme/pen/YeEWom)
-- [Codesandbox Phaser 3 with Parcel](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
-
-You can upload your own assets on Glitch and Codepen.
-
-On your computer
-----------------
-
-You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-servers), unless your bundler has one.
-
-You don't have to use a bundler.
-
-Modules
--------
+### Modules
 
 Phaser 3 is a CommonJS module, not an [ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), so you can't use it as a module directly in the browser:
 
@@ -61,7 +63,7 @@ You can write your own code in ES modules (without a bundler); just use the `Pha
 NPM
 ---
 
-You could use npm by itself, but most people use it together with a bundler.
+You could use npm only to install (download) Phaser, but most people use it together with a bundler.
 
     npm install phaser
 
@@ -69,17 +71,18 @@ You may want to stay within a minor version, e.g.
 
     npm install phaser@~3.55
 
-Custom builds
--------------
+### Custom builds
 
 See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
 
-Bundlers
---------
+### Bundlers
 
 Bundlers usually come with a dev web server.
 
 Webpack is notoriously complicated, but better than it used to be. Parcel and Rollup work. ESBuild and Vite are newer and faster.
 
-TypeScript
-----------
+You can find project templates on GitHub.
+
+### Typescript
+
+
