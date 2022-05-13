@@ -1,25 +1,20 @@
-On the web
-----------
+Choosing a Phaser script
+------------------------
 
-Fork/remix:
+Generally, use the most recent stable Phaser 3 version for a new project. But some people prefer v3.24.1 (vs. v3.50+) for mobile performance.
 
-- [Glitch Phaser 3 game template](https://glitch.com/edit/#!/phaser-3-game-template)
-- [Codepen first Phaser 3 game](https://codepen.io/samme/pen/XYJaQE)
-- [Codepen Phaser 3 game template](https://codepen.io/samme/pen/YeEWom)
-- [Codesandbox Phaser 3 with Parcel](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
+You can use any of the alternative builds:
 
-On your computer
-----------------
+- `phaser`
+- `phaser-arcade-physics` — without Matter Physics
+- `phaser-facebook-instant-games` — with FBIG plugin
+- `phaser-ie9` — with IE9 support
 
-You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-servers).
+Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) when publishing.
 
-Download Phaser
----------------
+### CDN
 
-CDN
----
-
-I use [Phaser on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g., 
+I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g., 
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js" integrity="sha256-SUsGCepd5yz53CJAE0MkfQGpVapI+SZw8SGGgpZBg4E=" crossorigin="anonymous"></script>
@@ -27,10 +22,41 @@ I use [Phaser on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g.,
 
 You can choose any script in the `dist` directory, and you can switch versions in the dropdown menu.
 
+On the web
+----------
+
+No setup required. Fork or remix:
+
+- [Glitch Phaser 3 game template](https://glitch.com/edit/#!/phaser-3-game-template)
+- [Codepen First Phaser 3 game](https://codepen.io/samme/pen/XYJaQE)
+- [Codepen Phaser 3 game template](https://codepen.io/samme/pen/YeEWom)
+- [Codesandbox Phaser 3 with Parcel](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
+
+You can upload your own assets on Glitch and Codepen.
+
+On your computer
+----------------
+
+You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-servers), unless your bundler has one.
+
+You don't have to use a bundler.
+
 Modules
 -------
 
-Phaser 3 is a CommonJS module, not an ES module. 
+Phaser 3 is a CommonJS module, not an [ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), so you can't use it as a module directly in the browser:
+
+```html
+<!-- NO -->
+<script type="module" src="phaser.js"></script>
+``` 
+
+```js
+// NO, unless with a bundler
+import Phaser from 'phaser';
+```
+
+You can write your own code in ES modules (without a bundler); just use the `Phaser` global like usual.
 
 NPM
 ---
@@ -43,7 +69,17 @@ You may want to stay within a minor version, e.g.
 
     npm install phaser@~3.55
 
+Custom builds
+-------------
+
+See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
+
 Bundlers
 --------
 
+Bundlers usually come with a dev web server.
 
+Webpack is notoriously complicated, but better than it used to be. Parcel and Rollup work. ESBuild and Vite are newer and faster.
+
+TypeScript
+----------
