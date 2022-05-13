@@ -30,7 +30,7 @@ You can use any of the alternative builds:
 - `phaser-facebook-instant-games` — with FBIG plugin
 - `phaser-ie9` — with IE9 support
 
-Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) when publishing.
+Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) when publishing. (I know some tutorials don't do this.)
 
 ### CDN
 
@@ -40,7 +40,7 @@ I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g.,
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js" integrity="sha256-SUsGCepd5yz53CJAE0MkfQGpVapI+SZw8SGGgpZBg4E=" crossorigin="anonymous"></script>
 ```
 
-You can choose any script in the `dist` directory, and you can switch versions in the dropdown menu.
+You can choose any script in the `dist` directory, and you can switch Phaser versions in the dropdown menu.
 
 ### Autocomplete, Intellisense, suggestions
 
@@ -60,8 +60,7 @@ import Phaser from 'phaser';
 
 You can write your own code in ES modules (without a bundler); just use the `Phaser` global like usual.
 
-NPM
----
+### npm
 
 You could use npm only to install (download) Phaser, but most people use it together with a bundler.
 
@@ -77,9 +76,7 @@ See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-cus
 
 ### Bundlers
 
-Bundlers usually come with a dev web server.
-
-Webpack is notoriously complicated, but better than it used to be. Parcel and Rollup work. ESBuild and Vite are newer and faster.
+[Webpack](https://webpack.js.org) is notoriously complicated, but better than it used to be. [Parcel](https://parceljs.org) and [Rollup](https://rollupjs.org) are easier. [ESBuild](https://esbuild.github.io) and [Vite](https://vitejs.dev) are newer and faster.
 
 You can find project templates on GitHub.
 
