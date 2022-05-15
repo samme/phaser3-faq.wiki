@@ -42,9 +42,9 @@ Containers and children can be masked, but the mask source (game object) must be
 Physics
 -------
 
-You can add a physics body to a container, but not its children.
+You can add a physics body to a container. You should call the container's `setSize()` first or use `setBodySize()` after.
 
-For Arcade Physics you should call the container's `setSize()` first or use `setBodySize()` after.
+Container children can also have physics bodies.
 
 Extending containers
 --------------------
