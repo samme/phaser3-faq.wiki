@@ -72,7 +72,7 @@ You may want to stay within a minor version, e.g.
 
 ### Custom builds
 
-See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
+They're done with Webpack and Phaser's source files. See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
 
 ### Bundlers
 
@@ -82,4 +82,8 @@ You can find project templates on GitHub.
 
 ### Typescript
 
+The type definitions are included in an npm install. You can also download them from GitHub or jsDelivr, in the `types` directory.
 
+You may need to use [type assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions) to resolve some ambiguities.
+
+If you find errors in Phaser's types, open an issue.
