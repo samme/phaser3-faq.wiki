@@ -28,9 +28,11 @@ new Phaser.Game({
   // …
   callbacks: {
     preBoot: function (game) {
+      // Config has been parsed
       console.log(game.config);
     },
     postBoot: function (game) {
+      // Game canvas has been created
       console.log(game.canvas);
     }
   }
@@ -39,9 +41,17 @@ new Phaser.Game({
 
 ### Rendering
 
-Phaser.AUTO (the default) is [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) if available or [Canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) otherwise.
+`Phaser.AUTO` (the default) is [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) if available or [Canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) otherwise. If you pass `Phaser.WEBGL` then you should probably handle the no-WebGL case:
 
-The default settings are `antialias: true`, `antialiasGL: true`, and `roundPixels: false`.
+```js
+try {
+  new Phaser.Game({ type: Phaser.WEBGL });
+} catch (err) {
+  alert('This game requires WebGL.');
+}
+```
+
+The default rendering settings are `antialias: true`, `antialiasGL: true`, and `roundPixels: false`.
 
 `pixelArt: true` **includes** `antialias: false`, `antialiasGL: false`, and `roundPixels: true`.
 
@@ -50,6 +60,6 @@ Events
 
 Game or "core" events are emitted from the game's `events`.
 
-`FOCUS` and `BLUR` represent the game window or frame gaining or losing focus by the user's mouse clicks or key presses.
+`FOCUS` and `BLUR` happen when the game window or frame gains or loses focus by the user's mouse clicks or key presses.
 
-`HIDDEN` and `VISIBLE` represent the game tab or window being hidden, switched away from, minimized, or restored, per the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Operating systems can differ here. `PAUSE` and `RESUME` events usually occur at the same time.
+`HIDDEN` and `VISIBLE` happen when the game tab or window is hidden, switched away from, minimized, or restored, per the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Operating systems can differ here. `PAUSE` and `RESUME` events usually occur at the same time.
