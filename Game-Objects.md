@@ -1,8 +1,32 @@
 Game objects are semipermanent objects you add to a game scene. Most are "[sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))" of some sort.
 
-The scene keeps a display list for rendering game objects and an update list for updating them.
+The scene keeps a **display list** for rendering game objects and an **update list** for updating them.
 
-All game objects except Group go on the display list. Group goes on the update list only. DOM Element, Mesh, Particle Emitter Manager, Path Follower, Rope, Sprite, and Video go on both lists.
+| Display List             | Update List              |
+| ------------------------ | ------------------------ |
+| Bitmap Text              |                          |
+| Blitter                  |                          |
+| Container                |                          |
+| DOM Element              |                          |
+| Extern                   | Extern                   |
+| Graphics                 |                          |
+|                          | Group                    |
+| Image                    |                          |
+| Layer                    |                          |
+| Mesh                     | Mesh                     |
+| Particle Emitter Manager | Particle Emitter Manager |
+| Path Follower            | Path Follower            |
+| Point Light              |                          |
+| Render Texture           |
+| Rope                     | Rope                     |
+| Shader                   |                          |
+| Shape                    |                          |
+| Sprite                   | Sprite                   |
+| Text                     |                          |
+| Tile Sprite              |                          |
+| Video                    | Video                    |
+
+(As of v3.60.)
 
 Strategy
 --------
