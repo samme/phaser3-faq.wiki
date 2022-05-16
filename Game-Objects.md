@@ -17,16 +17,17 @@ The scene keeps a **display list** for rendering game objects and an **update li
 | Particle Emitter Manager | Particle Emitter Manager |
 | Path Follower            | Path Follower            |
 | Point Light              |                          |
-| Render Texture           |
+| Render Texture           |                          |
 | Rope                     | Rope                     |
 | Shader                   |                          |
 | Shape                    |                          |
 | Sprite                   | Sprite                   |
 | Text                     |                          |
 | Tile Sprite              |                          |
+| Tilemap Layer            |                          |
 | Video                    | Video                    |
 
-(As of v3.60.)
+(As of Phaser v3.60.)
 
 Strategy
 --------
