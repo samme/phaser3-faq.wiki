@@ -225,6 +225,8 @@ const left = gameObject.x - gameObject.originX * gameObject.displayWidth;
 const top = gameObject.y - gameObject.originY * gameObject.displayHeight;
 ```
 
+The `getLocalPoint()` method converts world coordinates into a game object's local coordinates.
+
 World position and bounds
 -------------------------
 
