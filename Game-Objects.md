@@ -257,7 +257,7 @@ const { x, y } = gameObject.prepareBoundsOutput(gameObject.getCenter(), true);
 Geometry
 --------
 
-You can convert most game objects to a `Phaser.Geom` point, circle, or rectangle for some geometric calculations (e.g. intersections).
+You can convert most game objects to a Geom point, circle, or rectangle for some calculations, such as intersection checks.
 
 Crop
 ----
@@ -324,12 +324,14 @@ sprite.setInteractive({
 Alpha
 -----
 
-`alpha === 0` is very similar to `visible === false`.
+Game objects with `alpha === 0` are invisible.
+
+In WebGL mode the four corners of a texture can have different alpha values.
 
 Tint
 ----
 
-**Tint** is a dye-like color effect on a game object's texture.
+**Tint** is a dye-like color effect on a game object's texture. It's WebGL only.
 
 ```js
 sprite.setTint(0xff4136);
@@ -387,7 +389,7 @@ gameObject.setDepth(1);
 
 `depth` (z-index) is **a sort order, not a position in the display list**. All game objects have a default `depth` of 0. Larger depths sort to the front of smaller depths. The sorting happens right before the scene renders. Game objects keep their `depth` after sorting.
 
-You can use fractional or negative values for `depth`. You don't need to use gigantic values. Depth `1` will sort above depth `0` no matter how many display objects there are. 
+You can use fractional or negative values for `depth`. You don't need to use gigantic values. 
 
 Game objects in layers can also be depth sorted this way, but game objects in containers can't.
 
@@ -403,15 +405,24 @@ gameObject.setScrollFactor(0, 0);
 
 The default values are (1, 1). Scroll factor (0, 0) can be used for fixed backgrounds or UI elements. Factors between 0 and 1 can be used for parallax scrolling effects.
 
+Don't use scroll factors other than (1, 1) for physics game objects, as it doesn't make sense.
+
 State
 -----
 
-Use `state` for simple values.
+You can store simple values in the `state` field.
 
 ```js
+// State
 mummy.state = 'sleeping';
 bat.state = 'movingLeft';
+
+// Coins
 treasure.state = 10;
+treasure.state -= 1;
+
+// Health
+snake.state = 3;
 ```
 
 Data
@@ -424,9 +435,13 @@ mummy.setData('health', 3);
 mummy.getData('health'); // → 3
 ```
 
-You can store other game objects. The data store is cleared when the parent game object is destroyed.
+The data store emits events when values are added or changed.
+
+You can store other objects like game objects, timer events, or tweens. The data store is cleared when the parent game object is destroyed, so there's no problem with cleanup.
 
 ```js
+const cat = this.add.sprite(/*…*/);
+
 mummy.setData('familiar', cat);
 // …
 mummy.destroy();
@@ -435,7 +450,7 @@ mummy.destroy();
 Name
 ----
 
-Use `name` to identify your game objects. Phaser won't use this, but it can help in debugging.
+You can use the `name` field to identify your game objects, either for game logic or debugging.
 
 ```js
 this.add.sprite(0, 0, 'bat').setName('bat1');
@@ -510,7 +525,7 @@ Choose a class to extend and call `super()` with all required arguments.
 class MummySprite extends Phaser.GameObjects.Sprite {
   constructor(scene, x, y, texture = 'mummy', frame = 0) {
     super(scene, x, y, texture, frame);
-    // this.scene, this.x, this.y, this.texture, and this.frame are set.
+    // this.scene, this.x, this.y, this.texture, and this.frame are now set.
     // …
   }
 }
@@ -576,12 +591,12 @@ Problems
 
 The game developer's lament.
 
-- it's outside the game canvas
 - it's outside the camera viewport
+- it's behind another game object
 - it has the "default" (blank) texture
 - it's not on the display list
 - it has `visible === false`
 - it has `alpha === 0`
-- it has scale 0 or `displayWidth === 0` and `displayHeight === 0`
+- it has scale 0
 - it's masked
 - it was already destroyed
