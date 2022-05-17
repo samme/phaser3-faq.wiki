@@ -438,7 +438,11 @@ mummy.setData('health', 3);
 mummy.getData('health'); // → 3
 ```
 
-The data store emits events when values are added or changed.
+The data store emits events (from the game object itself) when values are added or changed:
+
+```js
+mummy.on('changedata-health', (gameObject, dataKey, dataValue) => {/*…*/});
+```
 
 You can store other objects like game objects, timer events, or tweens. The data store is cleared when the parent game object is destroyed, so there's no problem with cleanup.
 
