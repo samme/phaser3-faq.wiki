@@ -1,1 +1,1 @@
-Welcome to the phaser3-faq wiki!
+See [Pages](#wiki-pages-box).
