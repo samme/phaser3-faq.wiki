@@ -8,6 +8,17 @@ If you create multiple cameras then `main` is used as the default in some Phaser
 
 Cameras are recreated each time the scene starts, so don't keep any references to them.
 
+A camera has two distinct coordinate spaces, its **viewport** and **world view**.
+
+| Viewport  | World view                            |
+| --------- | ------------------------------------- |
+| `x`       | `worldView.x` or `worldView.left`     |
+| `y`       | `worldView.y` or worldView.top`       |
+| `width`   | `displayWidth` or `worldView.width`   |
+| `height`  | `displayHeight` or `worldView.height` |
+| `centerX` | `midPoint.x` or `worldView.centerX`   |
+| `centerY` | `midPoint.y` or `worldView.centerY`   |
+
 Viewport
 --------
 
