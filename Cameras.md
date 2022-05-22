@@ -51,6 +51,11 @@ Scrolling
 
 Scroll coordinates are unzoomed.
 
+Culling
+-------
+
+- [Cull and hide](https://codepen.io/samme/pen/dyObYYO)
+
 Bounds
 ------
 
