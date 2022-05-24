@@ -37,12 +37,16 @@ Use the unminified script (e.g. `phaser.js`) during development and switch to th
 I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g., 
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js" integrity="sha256-SUsGCepd5yz53CJAE0MkfQGpVapI+SZw8SGGgpZBg4E=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js" crossorigin></script>
 ```
 
 You can choose any script in the `dist` directory, and you can switch Phaser versions in the dropdown menu.
 
 ### Autocomplete, Intellisense, suggestions
+
+If you've installed Phaser with npm then VSCode should find Phaser's type definitions automatically.
+
+If you haven't installed Phaser with npm, you can try copying Phaser's type definition files directly into your project. Make sure the versions match. 
 
 ### Modules
 
