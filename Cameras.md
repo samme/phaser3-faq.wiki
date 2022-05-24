@@ -47,7 +47,7 @@ Scrolling
 
 `scrollX`, `scrollY` are the camera scroll coordinates, where (0, 0) is the initial scroll position. They represent the distance between the top-left of the camera's world view and its viewport. `setScroll(x, y)` sets `scrollX` and `scrollY` directly.
 
-`centerOn(x, y)` and `pan(x, y)` also scroll the camera, but their arguments target the **center** of the camera world view (`midPoint`), so they are a more natural choice for many cases.
+`centerOn(x, y)` and `pan(x, y)` also scroll the camera, but their arguments refer to the camera's `midPoint`, so they are often a more natural choice.
 
 Scroll coordinates are unzoomed.
 
