@@ -40,13 +40,13 @@ I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g.,
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js" crossorigin></script>
 ```
 
-You can choose any script in the `dist` directory, and you can switch Phaser versions in the dropdown menu.
+You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/phaser?path=dist) directory, and you can switch Phaser versions in the dropdown menu.
 
 ### Autocomplete, Intellisense, suggestions
 
-If you've installed Phaser with npm then VSCode should find Phaser's type definitions automatically.
+If you've installed Phaser with npm then VS Code should find Phaser's type definitions automatically.
 
-If you haven't installed Phaser with npm, you can try copying Phaser's type definition files directly into your project. Make sure the versions match. 
+If you haven't installed Phaser with npm, you can try copying Phaser's [type definition files](https://www.jsdelivr.com/package/npm/phaser?path=types) directly into your project. Make sure the versions match. 
 
 ### Modules
 
