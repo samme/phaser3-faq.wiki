@@ -56,6 +56,11 @@ Culling
 
 - [Cull and hide](https://codepen.io/samme/pen/dyObYYO)
 
+Input
+-----
+
+Interactive game objects respond to pointer input on any visible camera, unless you set the camera's `inputEnabled` to `false`.
+
 Bounds
 ------
 
@@ -66,9 +71,21 @@ If the camera world view is smaller than the bounds (e.g. you set them too small
 Follow
 ------
 
-Camera follow has the camera automatically scroll to keep a game object in view.
+After `startFollow(gameObject)` the camera scrolls automatically to keep a game object in view. The optional `lerpX` and `lerpY` arguments smooth the movement by interpolating the two positions.
 
 The camera deadzone (if set) is an area where the follow target can move (relative to the viewport) without scrolling the camera. The deadzone is always centered on the follow target, in world coordinates.
 
 Effects
 -------
+
+Cameras have timed fade, flash, pan, rotate, shake, and zoom effects. See the methods for details. Most methods won't interrupt an ongoing effect unless you pass `force = true`. You can reset a given effect with, e.g., `fadeEffect.reset()` or `flashEffect.reset()`. You can monitor an ongoing effect with, e.g., `fadeEffect.isRunning`, `fadeEffect.progress`, etc.
+
+You shouldn't start a camera effect during every update. For that you should be using methods like `centerOn()`, `setRotation()`, `setZoom()` instead.
+
+`fadeOut()` is usually paired with `fadeIn()`. 
+
+You can pass a callback or register an event handler (usually with `once()`) on the camera to act on the event completion. 
+
+You can reset all effects by calling the camera's `resetFX()` method.
+
+You can also tween some camera properties (`alpha`, `rotation`, `scrollX`, `scrollY`, `zoom`) yourself instead of using the effects.
