@@ -61,6 +61,11 @@ Input
 
 Interactive game objects respond to pointer input on any visible camera, unless you set the camera's `inputEnabled` to `false`.
 
+Rendering
+---------
+
+You can change each camera's `roundPixels` property. By default it's the same value you set in the game config, or `false`.
+
 Bounds
 ------
 
