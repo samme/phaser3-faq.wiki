@@ -5,10 +5,10 @@ On the web
 
 No setup required. Fork or remix:
 
-- [Glitch Phaser 3 game template](https://glitch.com/edit/#!/phaser-3-game-template)
-- [Codepen First Phaser 3 game](https://codepen.io/samme/pen/XYJaQE)
-- [Codepen Phaser 3 game template](https://codepen.io/samme/pen/YeEWom)
-- [Codesandbox Phaser 3 with Parcel](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
+- [Phaser 3 game template (Glitch)](https://glitch.com/edit/#!/phaser-3-game-template)
+- [First Phaser 3 game (Codepen)](https://codepen.io/samme/pen/XYJaQE)
+- [Phaser 3 game template (Codepen)](https://codepen.io/samme/pen/YeEWom)
+- [Phaser 3 with Parcel (Code Sandbox)](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
 
 You can upload your own assets on Glitch and Codepen.
 
@@ -17,7 +17,7 @@ On your computer
 
 You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-servers), unless your bundler has one.
 
-You don't have to use a bundler. The simplest setup is one HTML page, a Phaser script, and your game script.
+You don't have to use a bundler. The simplest setup is one HTML page, a Phaser script, and your game script. You can download the [First Phaser 3 game (zip)](https://codepen.io/samme/pen/XYJaQE) to start from.
 
 ### Choosing a Phaser script
 
