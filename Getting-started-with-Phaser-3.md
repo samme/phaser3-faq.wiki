@@ -8,9 +8,9 @@ No setup required. Fork or remix:
 - [Phaser 3 game template (Glitch)](https://glitch.com/edit/#!/phaser-3-game-template)
 - [First Phaser 3 game (Codepen)](https://codepen.io/samme/pen/XYJaQE)
 - [Phaser 3 game template (Codepen)](https://codepen.io/samme/pen/YeEWom)
-- [Phaser 3 with Parcel (Code Sandbox)](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
+- [Phaser 3 with Parcel (CodeSandbox)](https://codesandbox.io/s/phaser-3-with-parcel-11zdm)
 
-You can upload your own assets on Glitch and Codepen.
+You can upload your own assets on Glitch and CodeSandbox.
 
 On your computer
 ----------------
@@ -21,16 +21,16 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use the same Phaser version, and you can consider updating later. Some people prefer Phaser v3.24.1 (vs. v3.50 and later) for mobile performance.
+Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. Some people prefer Phaser v3.24.1 (vs. v3.50 and later) for mobile performance.
 
 You can use any of the alternative builds:
 
 - `phaser`
 - `phaser-arcade-physics` — without Matter Physics
-- `phaser-facebook-instant-games` — with FBIG plugin
+- `phaser-facebook-instant-games` — with [Facebook Instant Games](https://phaser.io/tutorials/getting-started-facebook-instant-games)
 - `phaser-ie9` — with IE9 support
 
-Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) when publishing. (I know some tutorials don't do this.)
+Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) before publishing your game. (I know some tutorials don't do this.)
 
 ### CDN
 
