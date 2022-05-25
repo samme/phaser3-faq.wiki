@@ -6,23 +6,7 @@ You assign texture frames to game objects or draw texture frames onto other text
 
 Textures are stored in the Texture Manager, `this.textures` in a scene or `game.textures`. Textured game objects hold their current texture and frame in their `texture` and `frame` properties.
 
-There are three built-in textures: `__DEFAULT`, `__MISSING`, and `__WHITE`.
-
-`__DEFAULT` (32 × 32 transparent) is the texture assigned by default:
-
-```js
-// OOPS
-this.add.image(0, 0);
-```
-
-`__MISSING` (32 × 32 green slashed box) is the texture assigned for an invalid key (texture not found):
-
-```js
-// OOPS
-this.add.image(0, 0, 'mumy');
-```
-
-`__WHITE` (2 × 2 white) is used internally, but you could use it too.
+There are three built-in textures: `__DEFAULT` (32 × 32 transparent), `__MISSING` (32 × 32 green slashed box), and `__WHITE` (2 × 2 white).
 
 #### List texture keys in the manager
 
