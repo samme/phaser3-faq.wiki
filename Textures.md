@@ -83,6 +83,8 @@ Usually you won't be creating textures directly. Phaser creates textures for you
 
 In Phaser terms a "spritesheet" has uniform cells in rows or columns and an "atlas" has frames in any size and position. Phaser can load atlases created by Texture Packer (any "Phaser 3" format) or Unity.
 
+- [How to create sprite sheets for Phaser 3 with TexturePacker](https://www.codeandweb.com/texturepacker/tutorials/how-to-create-sprite-sheets-for-phaser3)
+
 Textures from complete images
 -----------------------------
 
