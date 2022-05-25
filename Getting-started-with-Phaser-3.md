@@ -17,7 +17,7 @@ On your computer
 
 You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-servers), unless your bundler has one.
 
-You don't have to use a bundler. The simplest setup is one HTML page, a Phaser script, and your game script. You can download the [First Phaser 3 game (zip)](https://codepen.io/samme/pen/XYJaQE) to start from.
+You don't have to use a bundler. The simplest setup is one HTML page, a Phaser script, and your game script. You can download the [First Phaser 3 game (zip)](https://codepen.io/cpe/pen/export/XYJaQE) to start from.
 
 ### Choosing a Phaser script
 
