@@ -86,6 +86,9 @@ They're done with Webpack and Phaser's source files. See details in [phaser3-cus
 
 You can find project templates on GitHub.
 
+- [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
+- [parcel-plugin-static-files-copy](https://github.com/elwin013/parcel-plugin-static-files-copy)
+
 ### Typescript
 
 The type definitions are included if you install Phaser with npm. You can also download them from GitHub or [jsDelivr](https://www.jsdelivr.com/package/npm/phaser?path=types), in the `types` directory.
