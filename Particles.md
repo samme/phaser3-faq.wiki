@@ -20,23 +20,27 @@ Emitters are on when created unless you use `{ on: false }`.
 
 Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
 
+An emitter's `emitCallback` and `deathCallback` are called at the start and end of each particle's life.
+
 ### Flow
 
 Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. The flow can be on or off. Phaser's `frequency` is actually a time interval (period) so the true frequency is 1000 / `frequency`. The particle flow per second is
 
     1000 * quantity / frequency
 
-The default frequency is `0`, which means every update, but since that can vary you may want to give an explicit value instead.
+The default frequency is `0`, which means every update, but since that can vary depending on the game loop delta, you may want to give an explicit value instead. Values below 16 or so may also give inconsistent results.
 
 You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `on` property. `start()` starts a new flow cycle immediately.
 
 ### Explode
 
-`explode()` switches out of flow mode and releases particles immediately. It uses the passed `quantity`, `x`, and `y` values or the same values from the emitter.
+`explode(count, x, y)` switches out of flow mode and releases particles immediately. It uses the passed values or the current values from the emitter.
+
+When using `explode()` you really need only one particle emitter, and you can reconfigure any of its values each time if you want.
 
 ### Emit particles manually
 
-`emitParticle()` works like `explode()` but it doesn't switch the emitter out of flow mode.
+`emitParticle(count, x, y)` works like `explode()` but it doesn't switch the emitter out of flow mode. `emitParticleAt(x, y, count)` is the same but with a different argument order.
 
 ### Motion
 
