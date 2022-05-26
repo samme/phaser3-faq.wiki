@@ -62,17 +62,19 @@ Phaser 3 is a CommonJS module, not an [ES module](https://developer.mozilla.org/
 import Phaser from 'phaser';
 ```
 
-You can write your own code in ES modules (without a bundler); just use the `Phaser` global like usual.
+You can write your own code in ES modules; just use the `Phaser` global like usual.
 
-### npm
-
-You could use npm only to install (download) Phaser, but most people use it together with a bundler.
+### NPM
 
     npm install phaser
 
-You may want to stay within a minor version, e.g.
+You may want to stay within a minor version, e.g.,
 
     npm install phaser@~3.55
+
+For beta testing:
+
+    npm install phaser@beta
 
 ### Custom builds
 
@@ -86,7 +88,7 @@ You can find project templates on GitHub.
 
 ### Typescript
 
-The type definitions are included in an npm install. You can also download them from GitHub or jsDelivr, in the `types` directory.
+The type definitions are included if you install Phaser with npm. You can also download them from GitHub or [jsDelivr](https://www.jsdelivr.com/package/npm/phaser?path=types), in the `types` directory.
 
 You may need to use [type assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions) to resolve some ambiguities.
 
