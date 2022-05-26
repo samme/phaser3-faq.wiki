@@ -80,6 +80,8 @@ When `quantity` equals `steps`, the whole range is encompassed at once, making a
 
     { frequency: 1000, quantity: 100, angle: { start: 0, end: 360, steps: 100 } }
 
+This makes a burst of 100 particles in every direction every second.
+
 ### Death zones
 
 They kill the particles when they enter or leave the zone (as you specify). Position the zone accordingly!
