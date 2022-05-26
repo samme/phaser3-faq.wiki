@@ -105,6 +105,8 @@ Gravity wells can be added to the particle manager.
 
     manager.createGravityWell({ x: 0, y: 0, power: 2, epsilon: 100, gravity: 50 });
 
+- [particle processor](https://labs.phaser.io/edit.html?src=src/game%20objects\particle%20emitter\particle%20processor.js)
+
 Particles
 ---------
 
