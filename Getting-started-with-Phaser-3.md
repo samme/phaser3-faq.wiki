@@ -19,6 +19,35 @@ You will need [a web server](https://github.com/samme/phaser3-faq/wiki/Web-serve
 
 You don't have to use a bundler. The simplest setup is one HTML page, a Phaser script, and your game script. You can download the [First Phaser 3 game (zip)](https://codepen.io/cpe/pen/export/XYJaQE) to start from.
 
+```html
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Phaser 3 game</title>
+<style>
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+  }
+</style>
+
+<body>
+  <script src='https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js'></script>
+  <script>
+    new Phaser.Game({
+      scene: {
+        create: function () {
+          this.add.text(0, 0, 'Hello world');
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
+```
+
 ### Choosing a Phaser script
 
 Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. Some people prefer Phaser v3.24.1 (vs. v3.50 and later) for mobile performance.
