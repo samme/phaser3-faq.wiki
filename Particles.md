@@ -62,6 +62,8 @@ For the other ops you can give a random range or a stepped range (for the emit p
 
 These will make more sense if you look at the examples.
 
+The ops value (number, array, function, or object) is in its `propertyValue`, e.g., `emitter.x.propertyValue`.
+
 #### Stepped ranges
 
 ![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
@@ -74,13 +76,13 @@ For example,
 
     { frequency: 10, quantity: 1, angle: { start: 0, end: 360, steps: 100 } }
 
-will step the angle from 0 to 360 over 1000ms. Visually the angle is "moving" through one turn.
+will step the angle from 0 to 360° over 1 second (1000 ms == 10 ms * 100 steps / 1). Visually the angle is "moving" through one turn (3.6° per 10ms).
 
-When `quantity` equals `steps`, the whole range is encompassed at once, making a uniform spread: 
+When `quantity` equals `steps`, the whole range is encompassed at once, making a uniform spread. For example,
 
     { frequency: 1000, quantity: 100, angle: { start: 0, end: 360, steps: 100 } }
 
-This makes a burst of 100 particles in every direction every second.
+makes a burst of 100 particles every second.
 
 ### Death zones
 
