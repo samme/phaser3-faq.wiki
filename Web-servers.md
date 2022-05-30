@@ -1,5 +1,14 @@
 For most Phaser work you need to run a web server on your machine ("locally").
 
+After you start the server you'll open your web page at an URL like `http://127.0.0.1:8080` or `http://localhost:8080`. The port (`8080`) can vary.
+
+Other
+-----
+
+- [Live Server extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
+- [Live Server extension for Chrome](https://chrome.google.com/webstore/detail/live-server-web-extension/fiegdmejfepffgpnejdinekhfieaogmj?hl=en-US)
+- [Big list of http static server one-liners](https://gist.github.com/willurd/5720255)
+
 Mac OS or Unix
 --------------
 
@@ -34,10 +43,3 @@ Windows
 
 - [Laragon](https://laragon.org)
 - WAMP is probably more trouble than it's worth
-
-Other
------
-
-- [Big list of http static server one-liners](https://gist.github.com/willurd/5720255)
-- [Live Server extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
-- [Live Server extension for Chrome](https://chrome.google.com/webstore/detail/live-server-web-extension/fiegdmejfepffgpnejdinekhfieaogmj?hl=en-US)
