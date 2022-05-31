@@ -107,7 +107,9 @@ For beta testing:
 
 ### Custom builds
 
-They're done with Webpack and Phaser's source files. See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build).
+They're done with Webpack and Phaser's source files. See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build) and [phaser3-project-template-custom-build](https://github.com/photonstorm/phaser3-project-template-custom-build).
+
+You'll probably have to customize the entry point imports for each Phaser version. See [src/phaser.js](https://github.com/photonstorm/phaser/blob/master/src/phaser.js) for an example.
 
 ### Bundlers
 
@@ -120,7 +122,7 @@ You can find project templates on GitHub.
 
 ### Typescript
 
-The type definitions are included if you install Phaser with npm. You can also download them from GitHub or [jsDelivr](https://www.jsdelivr.com/package/npm/phaser?path=types), in the `types` directory.
+The type definitions are included if you install Phaser with npm. You can also download them from GitHub or [jsDelivr](https://www.jsdelivr.com/package/npm/phaser?path=types), in the `types` directory. Make sure the versions match.
 
 You may need to use [type assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions) to resolve some ambiguities.
 
