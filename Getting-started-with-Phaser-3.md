@@ -69,7 +69,7 @@ I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g.,
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js" crossorigin></script>
 ```
 
-You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/phaser?path=dist) directory, and you can switch Phaser versions in the dropdown menu.
+You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/phaser?path=dist) directory, and you can switch Phaser versions in the dropdown menu. [Plugins](https://www.jsdelivr.com/package/npm/phaser?path=plugins) and [types](https://www.jsdelivr.com/package/npm/phaser?path=types) are also in there.
 
 ### Autocomplete, Intellisense, suggestions
 
