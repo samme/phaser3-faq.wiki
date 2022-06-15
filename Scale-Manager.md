@@ -2,19 +2,27 @@
 
 It's on the game's `scale` or `this.scale` in a scene.
 
-Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig).
+Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some values can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
 
 Easy mode
 ---------
 
 Use scale mode [FIT](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.ScaleModes.FIT) and skip the rest.
 
+Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML knowledge.
+
 Parent
 ------
 
-The scale parent is where you want to insert the game canvas.
+The scale parent is where you want to insert the game canvas. The default parent is the document body, representing the browser window. This is the simplest setup, and generally all you need is
 
-There's no warning if you give a bad `parent` value, so you may need to verify once by looking in the DOM Inspector.
+```css
+body { margin: 0; height: 100%; overflow: hidden }
+```
+
+You can give an [https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement](HTML element) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. (There's no warning if you give a bad `id`, so you may want to look once in the DOM Inspector to verify that the canvas was inserted where it should.) 
+
+When `expandParent` is on (the default), Phaser will try to fix a zero-height parent and ancestors by giving them `height: 100%`.
 
 Scaling/resizing
 ----------------
