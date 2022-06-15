@@ -2,7 +2,7 @@
 
 It's on the game's `scale` or `this.scale` in a scene.
 
-Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some values can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
+Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some values (e.g., `width`, `height`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
 
 Easy mode
 ---------
@@ -14,7 +14,7 @@ Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML 
 Parent
 ------
 
-The scale parent is where you want to insert the game canvas. The default parent is the [document body](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body), representing the browser window. This is the simplest setup, and generally all you need is
+The parent is where you want to insert the game canvas. The default parent is the [document body](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body), representing the browser window. This is the simplest setup, and generally all you need is
 
 ```css
 body { margin: 0; height: 100%; overflow: hidden }
@@ -29,11 +29,25 @@ Scaling/resizing
 
 The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode.
 
-The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`. All scaling involves some pixel distortion, and scaling up will lose detail. Scaling means canvas pixels are mapped onto CSS pixels, e.g.,
+Scaling means canvas pixels are mapped onto CSS pixels, e.g.,
 
 ```html
+<!-- 100×100 canvas is scaled up to fit 200×200 parent -->
 <canvas width=100 height=100 style="width: 200px; height: 200px"></canvas>
-``` 
+```
+
+The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`.
+
+`zoom` is a scale multiplier that can be used alone (i.e., with scale mode `NONE`) or with the other modes.
+
+All scaling involves some pixel distortion, and scaling up will lose detail.
+
+Resizing means canvas pixels are added or removed, e.g.,
+
+```html
+<!-- Canvas is resized to fit 200×200 parent -->
+<canvas width=200 height=200></canvas>
+```
 
 If you set `antialiased: false` or `pixelArt: true` in the game config, Phaser will add [image-rendering: pixelated](https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering) or similar to the game canvas styles, but some browsers will always antialias a scaled WebGL canvas.
 
