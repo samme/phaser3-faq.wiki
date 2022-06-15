@@ -29,11 +29,13 @@ Scaling/resizing
 
 The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode.
 
-The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`. All scaling involves some distortion, and scaling up will lose detail. Scaling means canvas pixels are mapped onto CSS pixels, e.g.,
+The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`. All scaling involves some pixel distortion, and scaling up will lose detail. Scaling means canvas pixels are mapped onto CSS pixels, e.g.,
 
 ```html
 <canvas width=100 height=100 style="width: 200px; height: 200px"></canvas>
 ``` 
+
+If you set `antialiased: false` or `pixelArt: true` in the game config, Phaser will add [image-rendering: pixelated](https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering) or similar to the game canvas styles, but some browsers will always antialias a scaled WebGL canvas.
 
 ### NONE
 
