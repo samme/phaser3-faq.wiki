@@ -20,7 +20,7 @@ The scale parent is where you want to insert the game canvas. The default parent
 body { margin: 0; height: 100%; overflow: hidden }
 ```
 
-You can give an [https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement](HTML element) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. (There's no warning if you give a bad `id`, so you may want to look once in the DOM Inspector to verify that the canvas was inserted where it should.) 
+You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. (There's no warning if you give a bad `id`, so you may want to look once in the DOM Inspector to verify that the canvas was inserted where it should.) 
 
 When `expandParent` is on (the default), Phaser will try to fix a zero-height parent and ancestors by giving them `height: 100%`.
 
