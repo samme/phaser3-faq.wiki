@@ -14,7 +14,7 @@ Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML 
 Parent
 ------
 
-The scale parent is where you want to insert the game canvas. The default parent is the document body, representing the browser window. This is the simplest setup, and generally all you need is
+The scale parent is where you want to insert the game canvas. The default parent is the [document body](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body), representing the browser window. This is the simplest setup, and generally all you need is
 
 ```css
 body { margin: 0; height: 100%; overflow: hidden }
