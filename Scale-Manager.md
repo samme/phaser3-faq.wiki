@@ -2,7 +2,7 @@
 
 It's on the game's `scale` or `this.scale` in a scene.
 
-Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some values (e.g., `width`, `height`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
+Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
 
 Easy mode
 ---------
@@ -17,10 +17,17 @@ Parent
 The parent is where you want to insert the game canvas. The default parent is the [document body](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body), representing the browser window. This is the simplest setup, and generally all you need is
 
 ```css
-body { margin: 0; height: 100%; overflow: hidden }
+body { margin: 0; }
 ```
 
-You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. (There's no warning if you give a bad `id`, so you may want to look once in the DOM Inspector to verify that the canvas was inserted where it should.) 
+If you've turned off `expandParent`, you would use
+
+```css
+html { height: 100%; }
+body { margin: 0; height: 100%; }
+```
+
+You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. (There's no warning if you give a bad `id`.)
 
 When `expandParent` is on (the default), Phaser will try to fix a zero-height parent and ancestors by giving them `height: 100%`.
 
