@@ -526,7 +526,7 @@ Extending game objects
 
 Most beginners shouldn't extend game object classes yet.
 
-Choose a class to extend and call `super()` with all required arguments.
+Choose a class to extend and call `super()` with all required arguments. Don't extend `Phaser.GameObjects.GameObject` by itself, as it lacks any rendering.
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
