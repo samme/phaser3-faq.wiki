@@ -76,19 +76,25 @@ You can use `resize()` in this mode. You can even call `resize()` within a `RESI
 
 ### FIT
 
-Scale to fit, meaning the largest size where both canvas dimensions don't exceed the parent. If the aspect ratios don't match, there will be gaps ("bars") one one axis.
+Scale the canvas to fit the parent on both axes. If the aspect ratios don't match, there will be gaps ("bars") one one axis.
 
 You can use `setGameSize()` in this mode, but that's unusual.
 
-### ENVELOP, HEIGHT_CONTROLS_WIDTH, WIDTH_CONTROLS_HEIGHT
+### HEIGHT_CONTROLS_WIDTH, WIDTH_CONTROLS_HEIGHT
 
-Scale to fill, meaning the smallest size where both canvas dimensions meet the parent. If the aspect ratios don't match, the canvas will be clipped on one axis. You should ensure that only nonessential game content gets hidden.
+Scale the canvas to fit the parent on the controlling axis. If the aspect ratios don't match, there will be either gaps or overflow on the non-controlling axis.
+
+You can use `setGameSize()` in these modes, but that's unusual.
+
+### ENVELOP
+
+Scale the canvas to fill the parent on both axes. If the aspect ratios don't match, the canvas will be clipped on one axis. You should ensure that only nonessential game content gets hidden.
 
 You can use `setGameSize()` in this mode, but that's unusual.
 
 ### RESIZE
 
-The canvas is resized to match the parent exactly. Scene cameras with a default viewport are also resized automatically.
+The canvas is resized to match the parent exactly, without scaling. Scene cameras with a default viewport are also resized automatically.
 
 **Don't** use `resize()` or `setGameSize()` in this mode, that's not what it's for. You should be using scale mode `NONE` and `resize()` for your own custom scaling.
 
