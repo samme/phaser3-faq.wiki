@@ -1,13 +1,15 @@
-![A debug view of the scale manager's values](https://repository-images.githubusercontent.com/314664684/cf308080-d4ba-11eb-8edd-6786eb2fc0d2)
+![A debug view of the Scale Manager's values](https://repository-images.githubusercontent.com/314664684/cf308080-d4ba-11eb-8edd-6786eb2fc0d2)
 
-It's on the game's `scale` or `this.scale` in a scene.
+Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
 
-Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
+The Scale Manager is on each scene's `scale` property (`this.scale`) and the game's `scale` property as well.
+
+In a scene the current game dimensions (in game pixels) are `this.scale.width` and `this.scale.height`.
 
 Easy mode
 ---------
 
-Use scale mode [FIT](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.ScaleModes.FIT) and skip the rest.
+Use scale mode [FIT](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.ScaleModes.FIT) or [NONE](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.ScaleModes.NONE) and the default parent.
 
 Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML knowledge.
 
@@ -27,7 +29,15 @@ html { height: 100%; }
 body { margin: 0; height: 100%; }
 ```
 
-You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. (There's no warning if you give a bad `id`.)
+Sometimes
+
+```css
+html { overflow: hidden; }
+```
+
+is also needed.
+
+You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. Generally, the parent needs an effective height that isn't `auto` for scaling/resizing to work correctly.
 
 When `expandParent` is on (the default), Phaser will try to fix a zero-height parent and ancestors by giving them `height: 100%`.
 
@@ -36,7 +46,7 @@ Scaling/resizing
 
 The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode.
 
-Scaling means canvas pixels are mapped onto CSS pixels, e.g.,
+**Scaling** means canvas pixels are mapped onto CSS pixels, e.g.,
 
 ```html
 <!-- 100×100 canvas is scaled up to fit 200×200 parent -->
@@ -45,11 +55,11 @@ Scaling means canvas pixels are mapped onto CSS pixels, e.g.,
 
 The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`.
 
-`zoom` is a scale multiplier that can be used alone (i.e., with scale mode `NONE`) or with the other modes.
+`zoom` is a scale multiplier that can be used with any mode, including `NONE`.
 
 All scaling involves some pixel distortion, and scaling up will lose detail.
 
-Resizing means canvas pixels are added or removed, e.g.,
+**Resizing** means canvas pixels are added or removed, e.g.,
 
 ```html
 <!-- Canvas is resized to fit 200×200 parent -->
@@ -60,16 +70,28 @@ If you set `antialiased: false` or `pixelArt: true` in the game config, Phaser w
 
 ### NONE
 
-No scaling or resizing, but it's still running and emits events.
+No scaling or resizing, but the Scale Manager is still running and emits events.
+
+You can use `resize()` in this mode. You can even call `resize()` within a `RESIZE` event callback, **if** you compare the `prevWidth` and `prevHeight` arguments to the current game dimensions (otherwise you'll get stuck in a loop).
 
 ### FIT
 
 Scale to fit, meaning the largest size where both canvas dimensions don't exceed the parent. If the aspect ratios don't match, there will be gaps ("bars") one one axis.
 
+You can use `setGameSize()` in this mode, but that's unusual.
+
 ### ENVELOP, HEIGHT_CONTROLS_WIDTH, WIDTH_CONTROLS_HEIGHT
 
 Scale to fill, meaning the smallest size where both canvas dimensions meet the parent. If the aspect ratios don't match, the canvas will be clipped on one axis. You should ensure that only nonessential game content gets hidden.
 
+You can use `setGameSize()` in this mode, but that's unusual.
+
 ### RESIZE
 
-The canvas is resized to match the parent exactly.
+The canvas is resized to match the parent exactly. Scene cameras with a default viewport are also resized automatically.
+
+**Don't** use `setGameSize()` in this mode, that's not what it's for. You should be using scale mode `NONE` and `resize()` for your own custom scaling.
+
+Responsive games
+----------------
+
