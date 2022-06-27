@@ -4,10 +4,6 @@ The Scale Manager is a global system found on the game's `scale` property and on
 
 Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
 
-The Scale Manager is on  and  as well.
-
-In a scene the current game dimensions (in game pixels) are .
-
 Easy mode
 ---------
 
