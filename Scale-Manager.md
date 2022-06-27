@@ -53,6 +53,8 @@ The Scale Manager does whole-canvas scaling or resizing, depending on the scale 
 <canvas width=100 height=100 style="width: 200px; height: 200px"></canvas>
 ```
 
+The game dimensions (`width`, `height`, `gameSize`) stay the same; only the display size (`displaySize`) changes.
+
 The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`.
 
 `zoom` is a scale multiplier that can be used with any mode, including `NONE`.
