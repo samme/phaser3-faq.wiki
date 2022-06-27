@@ -1,10 +1,12 @@
-![A debug view of the Scale Manager's values](https://repository-images.githubusercontent.com/314664684/cf308080-d4ba-11eb-8edd-6786eb2fc0d2)
+![Mobile game example](https://labs.phaser.io/screenshots/scalemanager/mobile%20game%20example.png)
 
-Configure in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
+The Scale Manager is a global system found on the game's `scale` property and on each scene's `scale` property (`this.scale`). Its `width` and `height` (`this.scale.width` and `this.scale.height`, in a scene) are the current game dimensions.
 
-The Scale Manager is on each scene's `scale` property (`this.scale`) and the game's `scale` property as well.
+Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
 
-In a scene the current game dimensions (in game pixels) are `this.scale.width` and `this.scale.height`.
+The Scale Manager is on  and  as well.
+
+In a scene the current game dimensions (in game pixels) are .
 
 Easy mode
 ---------
@@ -92,8 +94,21 @@ You can use `setGameSize()` in this mode, but that's unusual.
 
 The canvas is resized to match the parent exactly. Scene cameras with a default viewport are also resized automatically.
 
-**Don't** use `setGameSize()` in this mode, that's not what it's for. You should be using scale mode `NONE` and `resize()` for your own custom scaling.
+**Don't** use `resize()` or `setGameSize()` in this mode, that's not what it's for. You should be using scale mode `NONE` and `resize()` for your own custom scaling.
 
 Responsive games
 ----------------
+
+Orientation
+-----------
+
+Full screen
+-----------
+
+Problems
+--------
+
+![A debug view of the Scale Manager's values](https://repository-images.githubusercontent.com/314664684/cf308080-d4ba-11eb-8edd-6786eb2fc0d2)
+
+- [phaser-plugin-debug-game-scale](https://github.com/samme/phaser-plugin-debug-game-scale)
 
