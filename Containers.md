@@ -30,9 +30,11 @@ When containers are given `exclusive = false`, a game object can be added to sev
 Input
 -----
 
-As containers are dimensionless, you should pass a hit area or assign a `width` and `height` first.
+As containers are dimensionless, you should pass a hit area or call `setSize()` first.
 
-The hit area's top-left (x, y) is always placed on the container's top-left, but if the container has no size then its top-left is identical to its position (x, y).
+Without `setSize()` (the default), the hit area's (x, y) is placed on the container's (x, y).
+
+With `setSize()`, the hit area's (x, y) is placed on the top-left of a (width, height) rectangle centered on the container's (x, y).
 
 Masks
 -----
