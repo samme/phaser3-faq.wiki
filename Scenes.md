@@ -62,7 +62,7 @@ function create() {
 
 **Creating/adding** a scene is different from **starting** a scene, although they can happen at the same time.
 
-You create/add a scene using a **scene definition** (my term), which is a config object, class/function, or instance. The Scene Manager uses the definition to create a scene. A scene definition can produce any number of scenes.
+You create/add a scene using a **scene definition** (my term), which is a config object, class/function, or instance. The Scene Manager uses the definition to create a scene. One scene definition can produce any number of scenes.
 
 Scenes in the Manager are unique objects/instances identified by key. Each scene is booted (initialized) by the Manager when it's added. It may then be started or not.
 
@@ -136,6 +136,8 @@ new Phaser.Game({
 });
 ```
 
+## Examples: multi-scene game
+
 ## The scene life cycle
 
 A scene that's been instantiated but not yet added to the manager has status `PENDING`. It will get added at the next manager update.
@@ -154,17 +156,17 @@ A scene that has been removed/destroyed has status `DESTROYED`. It can't be used
 
 There are a lot of ways, because it depends on what you want to do, and Phaser lets you run multiple scenes at once.
 
-The basic operation pairs are pause–resume, sleep–wake, and shutdown–start.
+The basic operation pairs are **pause–resume**, **sleep–wake**, and **shutdown–start**.
 
-Usually, with a typical game scene, you will enter the scene with start and exit with shutdown. The player starts over each time.
+Usually, with a typical game scene, you will enter the scene with **start** and exit with **shutdown**. Gameplay starts over each time.
 
-But to move to an intermission scene and back, you might exit the game scene with sleep and then reenter with wake. The game scene is hidden in the meantime, but then the player returns to the same state they left.
+But to move to an intermission scene and back, you might exit the game scene with **sleep** and then reenter with **wake**. The game scene is hidden in the meantime, but then the player returns to the same state they left.
 
-And to move to a modal scene and back, you might exit the game scene with pause and then reenter with resume. In this case the game scene is still visible but suspended.
+And to move to a modal scene and back, you might exit the game scene with **pause** and then reenter with **resume**. In this case the game scene is still visible but suspended.
 
-With scenes like menu or title screens that you expect the player to revisit, you have a choice of sleep–wake or shutdown–start. The sleep–wake pattern may be more manageable. It's easier to reason about scenes that start only once.
+With scenes like menu or title screens that you expect the player to revisit, you have a choice of **sleep–wake** or **shutdown–start**. The sleep–wake pattern may be more manageable. It's easier to reason about scenes that start only once.
 
-The "double" scene control methods are `start()` and `switch()`. They affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
+The "double" scene control methods are `start()` and `switch()`; they affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
 
 ### start()
 
