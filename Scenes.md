@@ -140,6 +140,15 @@ new Phaser.Game({
 });
 ```
 
+Beware that with `scene.add()`, it's possible provide conflicting scene keys:
+
+```js
+// OOPS
+game.scene.add('yin', new Scene('yang'), true);
+```
+
+In this case the Scene Manager changes the key to the first argument before adding it.
+
 ### Examples: multi-scene game
 
 In a multi-scene game, each scene needs a unique key.
