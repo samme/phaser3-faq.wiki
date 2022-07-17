@@ -71,8 +71,10 @@ Scenes in the Manager are unique objects/instances identified by key. Each scene
 It's simplest to use the game config. When only one scene is given, it is started automatically.
 
 ```js
+const scene = { create: function () {/*…*/} };
+
 new Phaser.Game({
-  scene: { create: function () {/*…*/} }
+  scene: scene
 });
 ```
 
@@ -99,10 +101,12 @@ new Phaser.Game({
 You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` (the third argument) means start the scene at the time that's added.
 
 ```js
+const scene = { create: function () {/*…*/} };
+
 new Phaser.Game({
   callbacks: {
     preBoot: (game) => {
-      game.scene.add('default', { create: function () {/*…*/} }, true);
+      game.scene.add('default', scene, true);
     }
   }
 });
@@ -136,7 +140,11 @@ new Phaser.Game({
 });
 ```
 
-## Examples: multi-scene game
+### Examples: multi-scene game
+
+In a multi-scene game, each scene needs a unique key.
+
+## Scene configuration
 
 ## The scene life cycle
 
