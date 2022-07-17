@@ -66,6 +66,8 @@ You create/add a scene using a **scene definition** (my term), which is a config
 
 Scenes in the Manager are unique objects/instances identified by key. Each scene is booted (initialized) by the Manager when it's added. It may then be started or not.
 
+Scene **instantiation** only configures the scene, and is unrelated to the [scene life cycle](#scene-life-cycle). `sys.settings` is available but all of the other systems (including `events`) are empty. The systems are created or linked only when the scene is booted.
+
 ### Examples: single-scene game
 
 It's simplest to use the game config. When only one scene is given, it is started automatically.
