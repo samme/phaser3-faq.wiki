@@ -1,4 +1,6 @@
-You can mask cameras and game objects. There are two kinds of masks.
+A mask is created from a game object **source** (which is usually invisible) and occludes one or more **targets** (game objects or cameras). 
+
+There are two kinds of masks.
 
 Bitmap mask
 -----------
@@ -35,6 +37,8 @@ You can invert the mask:
 mask.invertAlpha = true;
 ```
 
+Other than that you won't do much with the mask itself.
+
 Typically you don't want to show the mask source directly. You can either hide it or keep it off the display list:
 
 ```js
@@ -49,7 +53,7 @@ But for debugging you may want to keep the mask source partly visible:
 const image = this.add.image(/*…*/).setAlpha(0.5);
 ```
 
-With a geometry mask any filled shapes in the graphic reveal the mask targets. The fill color doesn't matter, so I usually use `0` (black). You can fill as many shapes as you need.
+With a geometry mask any filled shapes in the graphic reveal the mask targets. The fill color doesn't matter, so I usually use `0` (black). As with any graphics, you can fill as many shapes as you need.
 
 ```js
 graphics.fillStyle(0).fillCircle(0, 0, 100).fillCircle(25, 25, 50);
@@ -62,21 +66,17 @@ You move, rotate, or scale the mask source, not the mask object itself. For bitm
 Then assign the mask to a **target**, which is a camera or game object:
 
 ```js
+// add:
 this.cameras.main.setMask(mask);
-```
-
-```js
-layer.setMask(mask);
-```
-
-or remove the mask from a target:
-
-```js
+// remove:
 this.cameras.main.clearMask(mask);
 ```
 
 ```js
+// add:
+layer.setMask(mask);
+// remove:
 layer.clearMask();
-``` 
+```
 
 Several game objects (targets) can use the same mask, but one game object can use only one mask. The mask always acts in global space. It's not a local effect like a crop rectangle.
