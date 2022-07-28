@@ -177,6 +177,7 @@ class UIScene {/*…*/};
 new Phaser.Game({
   scene: [ new BootScene('boot'), new PlayScene('play'), new UIScene({ key: 'ui', active: true }) ]
 });
+```
 
 You can [configure scenes](#scene-configuration) in their constructors instead if you like.
 
