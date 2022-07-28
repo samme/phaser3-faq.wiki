@@ -205,7 +205,7 @@ new Phaser.Game({
 
 ## The scene life cycle
 
-A scene that's been instantiated but not yet added to the manager has status `PENDING`. It will get added at the next manager update.
+A scene that hasn't been added to the manager has status `PENDING`. It will get added at the next manager update.
 
 A scene that has been added but never started has status `INIT`.
 
@@ -252,7 +252,7 @@ this.scene.start('A');
 
 ### switch()
 
-`switch('target')` starts or wakes the target scene and sleeps the calling scene. It has no two-method equivalent but is similar to `sleep().run('target')`. (The difference is in how `run()` handles paused scenes.)
+`switch('target')` starts or wakes the target scene and sleeps the calling scene.
 
 ```js
 // In scene A: sleep A, start B
@@ -266,6 +266,20 @@ this.scene.switch('A');
 ```
 
 Here each scene is started only once, and never shut down.
+
+A `switch()` equivalent is
+
+```js
+this.scene.sleep();
+
+if (this.scene.isSleeping('target') {
+  this.scene.wake('target');
+} else {
+  this.scene.launch('target');
+}
+```
+
+If the target scene is paused, `switch()` will restart it.
 
 ## Problems restarting a scene
 
