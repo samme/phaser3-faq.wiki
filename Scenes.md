@@ -34,7 +34,7 @@ function update(time, delta) {}
 
 Either `init()` or `create()` can be used.
 
-Within the scene callbacks, `this` is the scene (and `this.scene` is the scene plugin!). If you don't much like `this` you can assign it:
+Within the scene callbacks, `this` is the scene (and `this.scene` or `this.sys.scenePlugin` is the scene plugin). If you don't much like `this` you can assign it:
 
 ```js
 let scene;
