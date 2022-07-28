@@ -155,6 +155,51 @@ In this case the Scene Manager changes the key to the first argument before addi
 
 In a multi-scene game, each scene needs a unique key.
 
+Again, it's easiest to add scenes in the game config. The first scene plus any additional scenes with `{ active: true }` are started automatically.
+
+```js
+// Scene config objects:
+const bootScene = { key: 'boot', /*…*/ };
+const playScene = { key: 'play', /*…*/ };
+const uiScene = { key: 'ui', active: true };
+
+new Phaser.Game({
+  scene: [ bootScene, playScene, uiScene ]
+}; 
+```
+
+```js
+// Scene classes:
+class BootScene {/*…*/};
+class PlayScene {/*…*/};
+class UIScene {/*…*/};
+
+new Phaser.Game({
+  scene: [ new BootScene('boot'), new PlayScene('play'), new UIScene({ key: 'ui', active: true }) ]
+});
+
+You can [configure scenes](#scene-configuration) in their constructors instead if you like.
+
+### Examples: multiple scenes from one definition
+
+```js
+const levelScene = {/*…*/};
+const level1Scene = Object.assign({}, levelScene, { key: 'level1' });
+const level2Scene = Object.assign({}, levelScene, { key: 'level2' });
+
+new Phaser.Game({
+  scene: [ level1Scene, level2Scene ]
+};
+```
+
+```js
+class LevelScene {/*…*/};
+
+new Phaser.Game({
+  scene: [ new LevelScene('level1'), new LevelScene('level2') ]
+};
+```
+
 ## Scene configuration
 
 ## The scene life cycle
