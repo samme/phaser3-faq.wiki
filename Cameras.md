@@ -76,9 +76,15 @@ If the camera world view is smaller than the bounds (e.g. you set them too small
 Follow
 ------
 
-After `startFollow(gameObject)` the camera scrolls automatically to keep a game object in view. The optional `lerpX` and `lerpY` arguments smooth the movement by interpolating the two positions.
+    camera.startFollow(target, roundPixels, lerpX, lerpY, offsetX, offsetY)
+
+`target` can be a game object or point-like object.
+
+The camera scrolls automatically to keep the target in the center of the viewport. The optional `lerpX` and `lerpY` arguments smooth the movement by interpolating the two positions.
 
 The camera deadzone (if set) is an area where the follow target can move (relative to the viewport) without scrolling the camera. The deadzone is always centered on the follow target, in world coordinates.
+
+- [Camera follow midpoint of two sprites](https://codepen.io/samme/pen/BaoXxdx)
 
 Effects
 -------
@@ -94,3 +100,9 @@ You can pass a callback or register an event handler (usually with `once()`) on 
 You can reset all effects by calling the camera's `resetFX()` method.
 
 You can also tween some camera properties (`alpha`, `rotation`, `scrollX`, `scrollY`, `zoom`) yourself instead of using the effects.
+
+Examples
+--------
+
+- [Phaser 3 Camera](https://codepen.io/collection/DbaGJM)
+- [Labs: Camera](https://labs.phaser.io/index.html?dir=camera/&q=)
