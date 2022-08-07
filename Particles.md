@@ -138,6 +138,9 @@ Gravity wells can be added to the particle manager.
 Particles
 ---------
 
-You receive a particle in the `deathCallback`, `emitCallback`, `onEmit`, `onUpdate`, and gravity well `update()` callbacks.
+You receive a particle in an emitter's `deathCallback` and `emitCallback` callbacks; an emitter op's `onEmit` and `onUpdate` callbacks, and a gravity well's `update` callbacks.
 
-`lifeT` is the particle's standardized life, from 0 (start) to 1 (end).
+- `lifeT` is the particle's standardized life, from 0 (start) to 1 (end).
+- `life` is its lifespan (i.e., maximum) in ms.
+- `lifeCurrent` is its current life in ms, decreasing from `life` to 0.
+- `life - lifeCurrent` is its current life in ms, increasing from 0.
