@@ -64,6 +64,32 @@ These will make more sense if you look at the examples.
 
 The ops value (number, array, function, or object) is in its `propertyValue`, e.g., `emitter.x.propertyValue`.
 
+#### Easings
+
+Ops with an update phase can be eased, e.g.,
+
+```js
+emitter.setAlpha({ start: 0, end: 1 });
+```
+
+The ease duration is the particle lifespan. You can use your own easing function for customization:
+
+##### Yoyo ease
+
+```js
+const Ease = Phaser.Math.Easing.Quadratic.In;
+
+emitter.setAlpha({
+  start: 0,
+  end: 1,
+  ease: (t) => 0.5 * Ease(t > 0.5 ? 2 - 2 * t : 2 * t)
+});
+```
+
+- [Tween particle values](https://codepen.io/samme/pen/ZZzgQK)
+
+##### 
+
 #### Stepped ranges
 
 ![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
