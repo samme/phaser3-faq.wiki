@@ -7,7 +7,11 @@ Particle manager
 
     const manager = this.add.particles('textureKey');
 
-A particle manager is the actual game object on the scene display list and update list. You can change its position, rotation, scale, alpha, visibility, and depth like other game objects, and you can add or remove emitters at any time.
+A particle manager is the actual game object on the scene display list and update list. You can change its position, rotation, scale, alpha, visibility, and depth like other game objects. The transform point is the manager's position, (0, 0) by default.
+
+- [Rotate a particle emitter manager](https://codepen.io/samme/pen/eYygPXj)
+
+You can add or remove emitters at any time.
 
 Particle emitter
 ----------------
