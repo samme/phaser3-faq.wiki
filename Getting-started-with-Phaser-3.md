@@ -127,3 +127,5 @@ The type definitions are included if you install Phaser with npm. You can also d
 You may need to use [type assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions) to resolve some ambiguities.
 
 If you find errors in Phaser's types, open an issue.
+
+- [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
