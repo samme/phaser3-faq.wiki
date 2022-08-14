@@ -1,8 +1,8 @@
-Groups are logical containers for game objects — lists, really. They're not displayable (that would be a Container).
+Groups are logical containers for game objects. They're not displayable (that would be a Container).
 
 Groups are used for
 
-- Keeping a list of game objects
+- Keeping a list of game objects (technically a set)
 - Batch creating game objects
 - Pooling (recycling) game objects
 - Calling a game object's `update()` method automatically
@@ -29,7 +29,7 @@ gem.destroy();
 Group size
 ----------
 
-Group size is `group.getLength()` or `group.children.size`.
+The group size is `group.getLength()` or `group.children.size`.
 
 Iterate a group
 ---------------
@@ -81,7 +81,7 @@ group.runChildUpdate = false;
 
 ## Groups in colliders
 
-You can add a physics collider for a group.
+You pass a group directly to a collider.
 
 ```js
 this.add.overlap(group);
@@ -122,6 +122,8 @@ Beware that `createMultiple()` applies default values (`setAlpha`, `setXY`, etc.
 
 In pooling you create game objects once and then recycle them as needed.
 
-Inactive game objects (also called dead or unused) are retrieved and reactivated when needed.
+Inactive game objects (also called **dead** or **unused**) are retrieved and reactivated when needed.
 
-Active game objects (also called alive or used) are deactivated when no longer needed.
+Active game objects (also called **alive** or **used**) are deactivated when no longer needed.
+
+## Physics groups
