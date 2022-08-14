@@ -59,7 +59,7 @@ group.children.each((member) => {
 Update group members
 --------------------
 
-Use `runChildUpdate` to call group members' `update()` method automatically. It will happen via the scene `PRE_UPDATE` event, before scene `update()`.
+Use `runChildUpdate` to call group members' `update()` methods automatically. It will happen via the scene `PRE_UPDATE` event, before scene `update()`. Only active members are updated.
 
 Updatable game objects should be in only one updating group, so they don't get updated twice per step.
 
@@ -126,4 +126,22 @@ Inactive game objects (also called **dead** or **unused**) are retrieved and rea
 
 Active game objects (also called **alive** or **used**) are deactivated when no longer needed.
 
+You will usually switch sprite visibility at the same time.
+
+```js
+console.log(
+  '%s | size: %d | max: %d | active: %d | inactive: %d | used: %d | free: %d | full: %s',
+  group.name,
+  group.getLength(),
+  group.maxSize,
+  group.countActive(true),
+  group.countActive(false),
+  group.getTotalUsed(),
+  group.getTotalFree(),
+  group.isFull()
+);
+```
+
 ## Physics groups
+
+- [Arcade Sprite Pool](https://phaser.discourse.group/t/arcade-sprite-pool/1209)
