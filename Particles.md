@@ -68,6 +68,29 @@ These will make more sense if you look at the examples.
 
 The ops value (number, array, function, or object) is in its `propertyValue`, e.g., `emitter.x.propertyValue`.
 
+Only a few properties are updatable:
+
+| Emit Phase    | Update Phase |
+| ------------- | ------------ |
+| accelerationX | —            |
+| accelerationY | —            |
+| alpha         | alpha        |
+| angle         | —            |
+| bounce        | —            |
+| delay         | —            |
+| lifespan      | —            |
+| maxVelocityX  | —            |
+| maxVelocityY  | —            |
+| moveToX       | —            |
+| moveToY       | —            |
+| quantity      | —            |
+| rotate        | rotate       |
+| scaleX        | scaleX       |
+| scaleY        | scaleY       |
+| speedX        | —            |
+| speedY        | —            |
+| tint          | tint         |
+
 #### Easings
 
 Ops with an update phase can be eased, e.g.,
