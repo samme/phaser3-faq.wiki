@@ -7,10 +7,19 @@ Groups are used for
 - Pooling (recycling) game objects
 - Calling a game object's `update()` method automatically
 
+Creating groups
+---------------
+
+    const group = this.add.group();
+
+If you give a config argument it's interpreted as both [GroupConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupConfig) and [GroupCreateConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupCreateConfig), meaning it will create some members if `key` (texture) is included (see [Batch creation](#batch-creation). `active` is ambiguous.
+
 Groups as lists
 ---------------
 
-You can add or remove game objects without having to do any splicing (as with an array).
+This is the simplest use for groups. It's like keeping an array but you don't have to worry about splicing members out. If you destroy a game object it gets removed from any groups it belongs to.
+
+Game objects can belong to more than one group.
 
 ```js
 gems.add(gem);
@@ -18,12 +27,6 @@ collectibles.add(gem);
 // …
 collectibles.remove(gem);
 inventory.add(gem);
-```
-
-If you destroy a game object it's removed from any groups automatically.
-
-```js
-gem.destroy();
 ```
 
 Group size
@@ -79,6 +82,8 @@ You can toggle updates on or off:
 group.runChildUpdate = false;
 ```
 
+An inactive group doesn't update its children.
+
 ## Groups in colliders
 
 You pass a group directly to a collider.
@@ -120,13 +125,11 @@ Beware that `createMultiple()` applies default values (`setAlpha`, `setXY`, etc.
 
 ![Space invaders as a group pool](https://labs.phaser.io/screenshots/game%20objects/group/sprite%20pool.png)
 
-In pooling you create game objects once and then recycle them as needed.
+In pooling you create game objects once and then recycle them as needed. **Inactive** game objects (also called **dead** or **unused**) are retrieved and reactivated when needed. **Active** game objects (also called **alive** or **used**) are deactivated when no longer needed. You will usually toggle a game object's visibility at the same time. In Arcade Physics groups, you should toggle `body.enabled` as well.
 
-Inactive game objects (also called **dead** or **unused**) are retrieved and reactivated when needed.
+You can use `getFirstAlive(false)` and `getFirstDead(false)` to **select** (not create) existing pool members that are active or inactive, respectively.
 
-Active game objects (also called **alive** or **used**) are deactivated when no longer needed.
-
-You will usually switch sprite visibility at the same time.
+For creation/reactivation you usually use `get()`, which is a shortcut for `getFirstDead(true)`.
 
 ```js
 console.log(
