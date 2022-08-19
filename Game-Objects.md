@@ -1,6 +1,6 @@
 Game objects are semipermanent objects you add to a game scene. Most are "[sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))" of some sort.
 
-The scene keeps a **display list** for rendering game objects and an **update list** for updating them.
+The scene keeps a **display list** for rendering game objects and an **update list** for updating them. A game object may go in one or both lists, depending on its type.
 
 | Display List             | Update List              |
 | ------------------------ | ------------------------ |
@@ -273,6 +273,8 @@ image.setCrop(0, 0, 64, 32);
 
 The values are in texture coordinates, where (0, 0) is the top-left of the texture.
 
+Cropping doesn't change the game object's actual bounds or its input hit area.
+
 Input
 -----
 
@@ -286,7 +288,7 @@ const sprite = this.add.sprite(0, 0, 'mummy').setInteractive();
 console.log(sprite.input.hitArea); // → Rectangle { x: 0, y: 0, width: 32, height: 48 }
 ```
 
-`hitArea` is in local coordinates, where (0, 0) is the top-left of the game object.
+`hitArea` is in local coordinates, where (0, 0) is the top-left of the game object, regardless of origin.
 
 You can construct the same hit area manually. You must pass a hit area **and** hit test function:
 
