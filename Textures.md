@@ -28,6 +28,8 @@ const texture = this.textures.exists('mummy') ? this.textures.get('mummy') : nul
 const frameNames = this.textures.get('mummy').getFrameNames(); // → ['0', '1', '2', …]
 ```
 
+- [Example: Get frame names from atlas texture](https://labs.phaser.io/edit.html?src=src/loader\texture%20atlas%20json\load%20texture%20atlas.js)
+
 #### Get a frame from a texture
 
 ```js
