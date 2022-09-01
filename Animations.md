@@ -14,10 +14,8 @@ Animations need to be created (defined) before they can be used. You can store t
 You will usually need to remember the texture frame names. If you forgot, use
 
 ```js
-function create () {
-  // Use the texture key you loaded it with
-  console.log(this.textures.get(textureKey).getFrameNames());
-}
+// Use the texture key you loaded it with
+console.log(this.textures.exists('key') && this.textures.get('key').getFrameNames());
 ```
 
 The helper methods `this.textures.generateFrameNumbers()` and `this.textures.generateFrameNames()` both **select** texture frame names according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They produce only valid frame names. Log the output of these methods if you run into trouble.
