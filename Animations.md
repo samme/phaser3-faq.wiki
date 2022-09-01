@@ -69,7 +69,7 @@ Be very careful with event handlers. For most cases you will want to use `once()
 Trouble
 -------
 
-If you get errors loading or parsing spritesheets/atlases, stop and fix those first before creating animations.
+If you get errors loading or parsing spritesheets/atlases, **stop** and fix those first before creating animations.
 
 **Test your animations** before you add game logic.
 
@@ -79,3 +79,18 @@ this.add.sprite(32, 64).play('walk');
 this.add.sprite(32, 96).play('run');
 // etc.
 ```
+
+#### Errors
+
+> TypeError: undefined is not an object (evaluating 'state.currentFrame.duration')
+
+(in [getFirstTick()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.Animation-getFirstTick)). You're playing an empty animation (no frames).
+
+> TypeError: undefined is not an object (evaluating 'this.anims.play')
+
+You're playing on a destroyed Sprite or a non-Sprite game object (lacking `anims`).
+
+> TypeError: sprite.play is not a function
+
+You're playing on a non-Sprite game object.
+
