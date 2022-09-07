@@ -1,6 +1,4 @@
-![Mobile game example](https://labs.phaser.io/screenshots/scalemanager/mobile%20game%20example.png)
-
-The Scale Manager is a global system found on the game's `scale` property and on each scene's `scale` property (`this.scale`). Its `width` and `height` (`this.scale.width` and `this.scale.height`, in a scene) are the current game dimensions.
+The Scale Manager is a global system found on the game's `scale` property and on each scene's `scale` property (`this.scale`). Its `width` and `height` (`this.scale.width` and `this.scale.height`, in a scene) are the current game dimensions, in game pixels.
 
 Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
 
@@ -11,8 +9,8 @@ Use scale mode [FIT](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.Sc
 
 Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML knowledge.
 
-Parent
-------
+Setup
+-----
 
 The parent is where you want to insert the game canvas. The default parent is the [document body](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body), representing the browser window. This is the simplest setup, and generally all you need is
 
@@ -42,29 +40,13 @@ When `expandParent` is on (the default), Phaser will try to fix a zero-height pa
 Scaling/resizing
 ----------------
 
-The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode.
+The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode you gave.
 
-**Scaling** means canvas pixels are mapped onto CSS pixels, e.g.,
+**Scaling** means canvas pixels are mapped onto CSS pixels. The game dimensions (`width`, `height`, `gameSize`) stay the same; only the display dimensions (`displaySize`) change. The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`.
 
-```html
-<!-- 100×100 canvas is scaled up to fit 200×200 parent -->
-<canvas width=100 height=100 style="width: 200px; height: 200px"></canvas>
-```
+**Resizing** means pixels are added or removed from the canvas context itself. The game and display dimensions are identical. This happens with scale mode `RESIZE`.
 
-The game dimensions (`width`, `height`, `gameSize`) stay the same; only the display size (`displaySize`) changes.
-
-The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`.
-
-`zoom` is a scale multiplier that can be used with any mode, including `NONE`.
-
-All scaling involves some pixel distortion, and scaling up will lose detail.
-
-**Resizing** means canvas pixels are added or removed, e.g.,
-
-```html
-<!-- Canvas is resized to fit 200×200 parent -->
-<canvas width=200 height=200></canvas>
-```
+`zoom` is a scale multiplier used with mode `NONE`.
 
 If you set `antialiased: false` or `pixelArt: true` in the game config, Phaser will add [image-rendering: pixelated](https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering) or similar to the game canvas styles, but some browsers will always antialias a scaled WebGL canvas.
 
