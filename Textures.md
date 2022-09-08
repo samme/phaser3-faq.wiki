@@ -68,9 +68,7 @@ const mummy = this.add.sprite(0, 0, 'mummy', 1);
 console.log(mummy.texture.key); // → 'mummy'
 console.log(mummy.frame.name); // → 1
 
-const mummyFrame1 = mummy.texture.get(1);
-
-const { realWidth, realHeight } = mummy.texture.getFrame('mummy', 1);
+const mummyFrame1 = mummy.texture.get(1); 
 ```
 
 Textures from loaded images
@@ -85,24 +83,14 @@ Usually you won't be creating textures directly. Phaser creates textures for you
 
 In Phaser terms a "spritesheet" has uniform cells in rows or columns and an "atlas" has frames in any size and position. Phaser can load atlases created by Texture Packer (any "Phaser 3" format) or Unity.
 
+Phaser can use [any image format](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types) that the browser can display. SVGs are rasterized (by the browser) when a texture is created.
+
 - [How to create sprite sheets for Phaser 3 with TexturePacker](https://www.codeandweb.com/texturepacker/tutorials/how-to-create-sprite-sheets-for-phaser3)
 
 Textures from complete images
 -----------------------------
 
-If you already have a complete [image](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement "HTMLImageElement") or [canvas](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement) somehow, you can add it to the Texture Manager directly, e.g.,
-
-```js
-this.textures.addImage('nile', sourceImage);
-```
-
-```js
-this.textures.addSpriteSheet('mummy', sourceImage, frameConfig);
-```
-
-```js
-this.textures.addAtlas('atlas', sourceImage, atlasData);
-```
+If you already have a complete [image](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement "HTMLImageElement") or [canvas](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement) somehow, you can add it to the Texture Manager directly using methods such as `addImage()`, `addSpriteSheet()`, `addAtlas()`. These methods are very similar to the corresponding load methods, but they take a `sourceImage` argument (the image or canvas) instead of an URL.
 
 You can make a second texture from the same source this way, maybe if you wanted to use a different frame set:
 
@@ -139,7 +127,7 @@ You can create a blank canvas texture with `createCanvas()`:
 
     const texture = this.textures.createCanvas('key', width, height);
 
-Or you can generate and draw a simple canvas with `generate()`, good for small pixel-art:
+Or you can create and draw a simple canvas with `generate()`, good for small pixel-art:
 
     const texture = this.textures.generate('key', { data: ['.12321.'], palette: Phaser.Create.Palettes.ARNE16 });
 
@@ -166,6 +154,8 @@ texture.refresh();
 ```
 
 Don't call `refresh()` after `draw()` or `drawFrame()`; it's already included.
+
+If you need to use `getPixel()` or `getPixels()` after drawing, call `update()` instead of `refresh()`.
 
 Render Texture
 --------------
@@ -196,11 +186,10 @@ Use the drawing methods of the Render Texture itself, **not** its `texture`:
 
 ```js
 rt.draw(gameObject);
+rt.drawFrame(textureKey, frameName, x, y, alpha, tint);
 
 // WRONG
 rt.texture.draw(gameObject);
-
-rt.drawFrame(textureKey, frameName, x, y, alpha, tint);
 
 rt.erase(gameObject);
 rt.erase(textureFrame);
