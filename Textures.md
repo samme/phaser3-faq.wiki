@@ -1,4 +1,4 @@
-**Textures** have a key, a first frame name, a map of frames, one or more source images, and zero or more data source images (normal maps). There are two texture classes, Texture and CanvasTexture.
+**Textures** have a key, a first frame name, a map of frames, one or more source images (or videos), and zero or more data source images (normal maps). There are two texture classes, Texture and CanvasTexture.
 
 **Frames** are rectangular areas on a texture. Frames have a name, position, several dimensions (`realWidth` and `realHeight` are most important), and an optional custom pivot point. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
 
@@ -144,8 +144,9 @@ You can use the Canvas 2D API directly. Refresh the texture when finished:
 ```js
 const ctx = texture.getContext();
 
-// Dimensions of the base frame:
-const { width, height } = texture.get();
+// CanvasTexture has its own `width` and `height`.
+// You could also read these from the base frame, as with the Texture class.
+const { width, height } = texture;
 
 ctx.fillStyle = 'ghostwhite';
 ctx.fillRect(0, 0, width, height);
