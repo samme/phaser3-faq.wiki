@@ -1,4 +1,12 @@
 Tile Sprites are image game objects with a repeating texture.
 
-Unlike Image and Sprite game objects, which have the intrinsic size of their current texture frame, a Tile Sprite can be given any intrinsic size; its texture frame is repeated to fill the area. The texture frame can be scrolled, scaled, or rotated independently of the game object.
+The texture frame can be positioned and scaled independently of the game object using `tilePositionX`, `tilePositionY`, `tileScaleX`, `tileScaleY`, etc.
+
+You can resize the sprite itself with `setSize()` and scale with `setScale()` or `setDisplaySize()`, etc. The usual rule applies:
+
+    display size == size * scale
+
+In WebGL mode it's best to use a texture with power-of-two dimensions to avoid antialiasing.
+
+Each Tile Sprite creates its own texture, so don't use too many or make them very large.
 
