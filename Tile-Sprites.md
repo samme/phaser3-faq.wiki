@@ -25,7 +25,9 @@ This gives the illusion of movement against the camera.
 let tileSprite;
 
 function create () {
-  tileSprite = this.add.tileSprite(0, 0, 'bg').setOrigin(0, 0).setScrollFactor(0, 0);
+  const { width, height } = this.cameras.main;
+
+  tileSprite = this.add.tileSprite(0, 0, width, height, 'bg').setOrigin(0, 0).setScrollFactor(0, 0);
 }
 
 function update () {
