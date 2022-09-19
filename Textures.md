@@ -101,13 +101,11 @@ this.textures.addImage('nileCopy', this.textures.get('nile').getSourceImage());
 Adding frames
 -------------
 
-You can add frames to any texture, but usually you do this to create extra frames for a Canvas Texture or Render Texture (see below).
-
     texture.add(frameName, sourceIndex, x, y, width, height);
 
 You can use numeric or string frame names. `sourceIndex` is `0` for single-source textures.
 
-With frame objects it seems you have to add them manually:
+Frames can be cloned but you then have to add the new frame object manually:
 
 ```js
 const aspFrame = this.textures.cloneFrame('asp', 0);
@@ -117,6 +115,25 @@ batTexture.frames[aspFrame.name] = aspFrame;
 
 batTexture.frameTotal += 1;
 ```
+
+You can add frames to any texture. Here you can "convert" a single-frame image into a spritesheet:
+
+```js
+this.load.image('example', 'http://example');
+this.load.once('filecomplete-image-example', () => {
+  const texture = this.textures.get('image');
+  
+  texture.firstFrame = 0;
+  
+  texture.add(0 /* … */);
+  texture.add(1 /* … */);
+  texture.add(2 /* … */);
+  
+  texture.getFrameNames(); // -> [0, 1, 2]
+});
+```
+
+In practice you usually add frames to create a multi-frame Canvas Texture or Render Texture (see below).
 
 Canvas Texture
 --------------
