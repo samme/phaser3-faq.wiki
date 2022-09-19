@@ -22,20 +22,22 @@ For these you usually
 This gives the illusion of movement against the camera.
 
 ```js
-let tileSprite;
+let bg;
 
 function create () {
   const { width, height } = this.cameras.main;
 
-  tileSprite = this.add.tileSprite(0, 0, width, height, 'bg').setOrigin(0, 0).setScrollFactor(0, 0);
+  bg = this.add.tileSprite(0, 0, width, height, 'bg').setOrigin(0, 0).setScrollFactor(0, 0);
 }
 
 function update () {
   const { scrollX, scrollY } = this.cameras.main;
 
-  tileSprite.setTilePosition(scrollX, scrollY);
+  bg.setTilePosition(scrollX, scrollY);
 }
 ```
+
+- [Example: Scrolling TileSprite background](https://codepen.io/samme/pen/qBYmgxy?editors=0010)
 
 Animations
 ----------
@@ -53,4 +55,4 @@ If you just need to repeat a texture frame, a Blitter can be much more efficient
 
 A Blitter works like a simple container, so you can reposition it to "scroll" the Bobs. You'll have to wrap the Blitter coordinates to keep it within the camera view.
 
-[Example: Tiling blitter background](https://codepen.io/samme/pen/poarrgX)
+- [Example: Tiling blitter background](https://codepen.io/samme/pen/poarrgX)
