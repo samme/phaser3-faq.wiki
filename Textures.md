@@ -1,8 +1,8 @@
-**Textures** have a key, a first frame name, a map of frames, one or more source images (or videos), and zero or more data source images (normal maps). There are two texture classes, Texture and CanvasTexture.
+**Textures** have a key, a first frame name, a map of frames, one or more source images, and zero or more data source images (normal maps). There are two texture classes, Texture and CanvasTexture.
+
+The maximum texture dimensions depend on the device; you can check `renderer.getMaxTextureSize()`. 2048px for mobile and 4096px for desktop should be safe.
 
 **Frames** are rectangular areas on a texture. Frames have a name, position, several dimensions (`realWidth` and `realHeight` are most important), and an optional custom pivot point. The docs call frame names "names" (for atlas textures) and "indexes" (for spritesheet textures) but they are all the same thing. All textures have a special frame, named `__BASE`, that represents the entire texture.
-
-You assign texture frames to game objects or draw texture frames onto other textures.
 
 Textures are stored in the Texture Manager, `this.textures` in a scene or `game.textures`. Textured game objects hold their current texture and frame in their `texture` and `frame` properties.
 
@@ -25,7 +25,7 @@ const texture = this.textures.exists('mummy') ? this.textures.get('mummy') : nul
 #### List the frame names for a texture
 
 ```js
-const frameNames = this.textures.get('mummy').getFrameNames(); // → ['0', '1', '2', …]
+const frameNames = this.textures.get('mummy').getFrameNames(); // → [0, 1, 2, …]
 ```
 
 - [Example: Get frame names from atlas texture](https://labs.phaser.io/edit.html?src=src/loader\texture%20atlas%20json\load%20texture%20atlas.js)
@@ -36,16 +36,12 @@ const frameNames = this.textures.get('mummy').getFrameNames(); // → ['0', '1',
 const mummyFrame1 = this.textures.getFrame('mummy', 1);
 // OR
 const mummyFrame1 = this.textures.get('mummy').get(1);
-
-const { realWidth, realHeight } = this.textures.getFrame('mummy', 1);
 ```
 
 A texture itself has no dimensions, technically; for those you want to read from the base frame:
 
 ```js
 const { realWidth, realHeight } = this.textures.getFrame('mummy', '__BASE');
-// OR
-const { realWidth, realHeight } = this.textures.getFrame('mummy');
 ```
 
 #### Set a texture's filter mode
@@ -83,7 +79,7 @@ Usually you won't be creating textures directly. Phaser creates textures for you
 
 In Phaser terms a "spritesheet" has uniform cells in rows or columns and an "atlas" has frames in any size and position. Phaser can load atlases created by Texture Packer (any "Phaser 3" format) or Unity.
 
-Phaser can use [any image format](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types) that the browser can display. SVGs are rasterized (by the browser) when a texture is created.
+Phaser can use [any image format](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types) that the browser can display. SVGs are rasterized (by the browser) when a texture is created. Phaser v3.60 supports compressed textures.
 
 - [How to create sprite sheets for Phaser 3 with TexturePacker](https://www.codeandweb.com/texturepacker/tutorials/how-to-create-sprite-sheets-for-phaser3)
 
@@ -119,7 +115,7 @@ batTexture.frameTotal += 1;
 You can add frames to any texture. Here you can "convert" a single-frame image into a spritesheet:
 
 ```js
-this.load.image('example', 'http://example');
+this.load.image('example', 'example.png');
 this.load.once('filecomplete-image-example', () => {
   const texture = this.textures.get('image');
   
@@ -143,10 +139,6 @@ A Canvas Texture is the only way to do per-pixel modifications.
 You can create a blank canvas texture with `createCanvas()`:
 
     const texture = this.textures.createCanvas('key', width, height);
-
-Or you can create and draw a simple canvas with `generate()`, good for small pixel-art:
-
-    const texture = this.textures.generate('key', { data: ['.12321.'], palette: Phaser.Create.Palettes.ARNE16 });
 
 Use `drawFrame()` to draw another texture frame onto the Canvas Texture:
 
