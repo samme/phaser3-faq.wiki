@@ -7,14 +7,14 @@ Bitmap mask
 
 ![A bunny masked by a ring](https://labs.phaser.io/screenshots/display/masks/bitmap%20mask%20alpha.png)
 
-A bitmap mask is created from any textured game object (e.g., Image, Blitter, Particle Manager). The mask shows through pixels with alpha 1 on the source texture or (if inverted) through pixels with alpha 0. Alpha values between 1 and 0 show partly. The pixel color doesn't matter.
+A bitmap mask is created from any textured game object (e.g., Image, Blitter, Particle Manager). The target alpha is multiplied by the source alpha at each pixel (i.e., alpha 1 is visible and alpha 0 is invisible). The source pixel color doesn't matter. If the mask is inverted, the target alpha is multiplied by the complement of the source alpha (i.e., alpha 0 is visible and alpha 1 is invisible).
 
 Geometry mask
 -------------
 
 ![A sci-fi scene masked by a Pacman shape](https://labs.phaser.io/screenshots/display/masks/geometry%20mask/image%20mask%20arc.png)
 
-A geometry mask is created from a Graphics game object. The mask shows through filled regions on the graphic or (if inverted) through unfilled regions. The fill color doesn't matter.
+A geometry mask is created from a Graphics game object. The target is visible in filled regions of the source. The fill color doesn't matter. If the mask is inverted, the target is visible in unfilled regions of the source.
 
 Creating masks
 --------------
@@ -37,7 +37,7 @@ You can invert the mask:
 mask.invertAlpha = true;
 ```
 
-Other than that you won't do much with the mask itself.
+That's all you'll do with the mask itself.
 
 Typically you don't want to show the mask source directly. You can either hide it or keep it off the display list:
 
@@ -59,15 +59,15 @@ With a geometry mask any filled shapes in the graphic reveal the mask targets. T
 graphics.fillStyle(0).fillCircle(0, 0, 100).fillCircle(25, 25, 50);
 ```
 
-The mask source mustn't be in inside a Container.
+A mask source mustn't be in a Container.
 
 You move, rotate, or scale the mask source, not the mask object itself. For bitmap masks, you can also change the source alpha.
 
-Then assign the mask to a **target**, which is a camera or game object:
+Then assign the mask to a **target**, which is a camera or game object. For cameras the mask will work in the camera's viewport space unless you pass `fixedPosition = false`.
 
 ```js
 // add:
-this.cameras.main.setMask(mask);
+this.cameras.main.setMask(mask, false);
 // remove:
 this.cameras.main.clearMask(mask);
 ```
@@ -78,5 +78,7 @@ layer.setMask(mask);
 // remove:
 layer.clearMask();
 ```
+
+There's no way to disable a mask directly; you have to clear it from every target.
 
 Several game objects (targets) can use the same mask, but one game object can use only one mask. The mask always acts in global space. It's not a local effect like a crop rectangle.
