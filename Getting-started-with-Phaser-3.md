@@ -50,14 +50,14 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. Some people prefer Phaser v3.24.1 (vs. v3.50 and later) for mobile performance.
+Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later.
 
 You can use any of the alternative builds:
 
-- `phaser`
-- `phaser-arcade-physics` — without Matter Physics
-- `phaser-facebook-instant-games` — with [Facebook Instant Games](https://phaser.io/tutorials/getting-started-facebook-instant-games)
-- `phaser-ie9` — with IE9 support
+- `phaser.js`
+- `phaser-arcade-physics.js` — without Matter Physics
+- `phaser-facebook-instant-games.js` — with [Facebook Instant Games](https://phaser.io/tutorials/getting-started-facebook-instant-games)
+- `phaser-ie9.js` — with IE9 support
 
 Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) before publishing your game. (I know some tutorials don't do this.)
 
@@ -75,7 +75,7 @@ You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/pha
 
 If you've installed Phaser with npm then VS Code should find Phaser's type definitions automatically.
 
-If you haven't installed Phaser with npm, you can try copying Phaser's [type definition files](https://www.jsdelivr.com/package/npm/phaser?path=types) directly into your project. Make sure the versions match. 
+If you haven't installed Phaser with npm, you can try copying Phaser's [type definition files](https://www.jsdelivr.com/package/npm/phaser?path=types) directly into your project. Make sure the versions match.
 
 ### Modules
 
@@ -88,7 +88,7 @@ Phaser 3 is a CommonJS module, not an [ES module](https://developer.mozilla.org/
 
 ```js
 // NO, unless with a bundler
-import Phaser from 'phaser';
+import Phaser from './phaser.js';
 ```
 
 You can write your own code in ES modules; just use the `Phaser` global like usual.
