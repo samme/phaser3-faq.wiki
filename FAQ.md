@@ -37,11 +37,6 @@ Phaser 3 doesn't have
 - P2 physics
 - Impact physics
 
-See
-
-- [Dev Logs](https://phaser.io/phaser3/devlog) for progress reports
-- [feature requests](https://github.com/photonstorm/phaser/issues?q=is%3Aissue+is%3Aopen+label%3A%22💖+Feature+Request%22)
-
 ### Will Phaser 2 code work in Phaser 3?
 
 No.
@@ -54,21 +49,15 @@ Probably not, especially if you're new to Phaser 3.
 
 No.
 
-### What is Phaser v3.50?
-
-Phaser v3.50 (**not** 3.5) is a major revision of Phaser 3, with a lot of new features and a few breaking changes. Most projects should work with few or no changes, but it depends on which parts of the library you're using. See changes in the [news release](http://phaser.io/news/2020/12/phaser-350-released "Phaser 3.50.0 Released") and [CHANGELOG-v3.50.md](https://github.com/photonstorm/phaser/blob/master/CHANGELOG-v3.50).
-
-[Phaser Examples](http://phaser.io/examples) are all updated for v3.50 but you may find some older Phaser 3 tutorials are not.
-
 ### What is Phaser 4?
 
-Phaser 4 is the next-generation version, in early development.
+Phaser 4 is the next-generation version, in development.
 
 - [Welcome to Phaser 4](https://phaser.discourse.group/t/welcome-to-phaser-4/9535)
 
 ### When will Phaser 4 be done?
 
-Early 2022. Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
+Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
 
 ### Can I use Phaser 4 in production?
 
@@ -108,13 +97,13 @@ There's no particular requirement, except one HTML file that loads the Phaser li
 
 ### How can I code in modules?
 
-Use a bundler such as [parcel](https://parceljs.org), [rollup](https://rollupjs.org/guide/en/) or [webpack](https://webpack.js.org).
+In the browser, you can use [ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) for your own code but not Phaser. You use the global `Phaser` like usual.
 
-Phaser 3 is not [an ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) so you can't `import` it directly in the browser.
+If you're using a bundler, you can import Phaser as a module.
 
 ### Can I use ES6 syntax?
 
-Yes. If you're publishing a game for general use, you should probably transpile it.
+Yes. If you're publishing a game for general use, you may want to transpile it.
 
 ### How do I use Phaser with TypeScript?
 
@@ -400,7 +389,7 @@ It's a visual artifact of normal WebGL rendering. Use a tool to [extrude the til
 
 ### Why do I get the warning _The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page_?
 
-This is normal when using Phaser with Web Audio in Chrome. By itself it doesn't signify a problem. Phaser will automatically resume the audio context when the user clicks/taps. Sound may be muted before that, though.
+This is normal when using Phaser with Web Audio in Chrome. By itself it doesn't signify a problem. Phaser will automatically resume the audio context [when the user clicks/taps](https://developer.mozilla.org/en-US/docs/Web/Security/User_activation). Sound may be muted before that, though.
 
 If your game doesn't use sound, disable it and you won't see the warning:
 
