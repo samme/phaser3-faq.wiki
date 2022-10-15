@@ -2,9 +2,9 @@ Strategy
 --------
 
 - Load assets before using them
-- Load shared assets in a "preloader" scene and any non-shared assets in the scene they will be used in 
-- Use a scene payload to load small assets before `preload()`, if needed
-- For special cases, run the scene loader manually and use event callbacks
+- Load shared assets in a "boot" or "preload" scene and any non-shared assets in the scene they will be used in 
+- Use a scene payload to load small assets before the scene `preload()` callback, if needed
+- For special cases, run the scene loader manually and access the newly loaded assets in event callbacks
 
 Assets
 ------
@@ -20,7 +20,7 @@ Where to load assets
 
 In a single-scene game, you'll load assets in that scene, naturally.
 
-In a multi-scene game, it's convenient to load shared assets in a "boot" or "preloader" scene and then start the other scenes afterwards. Any non-shared assets can be loaded in the scene that uses them, and remove if necessary when that scene shuts down.
+In a multi-scene game, it's convenient to load shared assets in a "boot" or "preloader" scene and then start the other scenes afterwards. Any non-shared assets can be loaded in the scene that uses them, and removed if necessary when that scene shuts down.
 
 The loader
 ----------
@@ -34,7 +34,11 @@ All the "load" methods queue a file by key (name) and URL.
 
 ```js
 this.load.image('treasure', 'treasure.png');
-// OR
+```
+
+Each method also has an [object config format](https://newdocs.phaser.io/docs/3.55.2/Phaser.Loader.FileTypes):
+
+```js
 this.load.image({ key: 'treasure', url: 'treasure.png' });
 ```
 
@@ -57,11 +61,16 @@ The loader will not add assets with duplicate keys (per asset type) at all:
 
 ```js
 this.load.image('sky', 'sky1.png');
-// MISTAKE:
+// OOPS:
 this.load.image('sky', 'sky2.png');
 // 'sky1.png' will be loaded and stored as 'sky'.
 // 'sky2.png' will not be added or loaded.
 ```
+
+Some `key` exceptions:
+
+- For some asset types (`script()`, sometimes `pack()`), you won't use the key again to retrieve anything.
+- For `plugin()`, `sceneFile()`, and `scenePlugin()`, `key` must be the global class name of the plugin or scene.
 
 Each "load" method can take an array, so there is no need to loop:
 
@@ -90,7 +99,7 @@ this.load.image(files.images);
 this.load.spritesheet(files.spritesheet};
 ```
 
-A [File Pack](https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.PackFile.html) could do as well:
+A [File Pack](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Loader.LoaderPlugin-pack) could do as well:
 
 ```js
 this.load.pack('pack1', {
@@ -102,6 +111,8 @@ this.load.pack('pack1', {
   }
 });
 ```
+
+A File Pack needs at least one named section. If you're loading all the pack assets at once, it doesn't really matter what the names are.  The docs describe a method for downloading pack sections separately, but if you want to do this it seems more practical to use `load.json()` followed by `load.pack()`.
 
 You can add assets to the load queue while the loader is running:
 
@@ -128,6 +139,8 @@ Scene payload
 -------------
 
 A scene payload lets you load assets right when the scene starts. The scene waits for the payload to download completely before it continues.
+
+The pack object structure is the same as the `files` portion of a [pack file](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Loader.LoaderPlugin-pack) section.
 
 ```js
 const sceneConfig = {
@@ -163,7 +176,7 @@ this.load
   .start();
 ```
 
-It's fine if two processes both "start" the loader:
+It's fine if two processes both "start" the loader. If it's already running, the start call is ignored.
 
 ```js
 button1.once('pointerdown', () => {
