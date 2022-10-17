@@ -40,7 +40,14 @@ You can stop emitter flow with `stop()` and restart with `start()`, or toggle th
 
 `explode(count, x, y)` switches out of flow mode and releases particles immediately. It uses the passed values or the current values from the emitter.
 
-When using `explode()` you really need only one particle emitter, and you can reconfigure any of its values each time if you want.
+When using `explode()` you really need only one particle emitter, and you can reconfigure any of its values each time if you want. For example, in [Fireworks 4](https://codepen.io/samme/pen/MWQgzga), an emitter is positioned and tinted for each burst:
+
+```js
+emitter
+  .setPosition(1024 * FloatBetween(0.25, 0.75), 768 * FloatBetween(0, 0.5))
+  .setTint(GetRandom(tints))
+  .explode();
+```
 
 ### Emit particles manually
 
