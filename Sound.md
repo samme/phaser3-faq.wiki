@@ -30,7 +30,7 @@ If you want to play simultaneous sounds from the same source in HTML5 Audio mode
 
     this.load.audio('laser', 'laser.mpg', { instances: 4 });
 
-In Web Audio mode, the audio cache (`game.cache.audio`) stores [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer). In HTML5 Audio mode, it stores arrays of [audio element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement).
+In Web Audio mode, the audio cache (`game.cache.audio`) stores [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer). In HTML5 Audio mode, it stores arrays of [audio element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement) (one per instance).
 
 Sound manager
 -------------
@@ -73,3 +73,22 @@ Audio sprites and markers
 If you did `load.audioSprite()` then the sound has markers already. But you can also add markers to any sound.
 
 - [Sound markers inspector demo](https://codepen.io/samme/full/XWeNazB)
+
+Multiple sound managers
+-----------------------
+
+It can be convenient to create a second manager.
+
+```js
+new Phaser.Game({
+  callbacks: {
+    preBoot: function (game) {
+      game.music = Phaser.Sound.SoundManagerCreator.create(game);
+    }
+  }
+});
+```
+
+```js
+this.game.music.play('waltz');
+```
