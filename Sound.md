@@ -18,9 +18,17 @@ Sound sources
 
 See details in [Media container formats](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers) and [Web audio codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Audio_codecs). If you're publishing a game you should probably support more than one audio format.
 
-You need to download audio assets completely before using them, whether using HTML5 Audio or Web Audio.
+When loading audio, Phaser matches the media type (inferred from the URL or given by you) with the device's support for that type. If there's no match, **nothing** is downloaded and if you try to create a sound with that key it will fail with an error.
 
-When loading audio, Phaser matches the media type (inferred from the URL or given by you) with the device's support for that type. If there's no match, **nothing** is downloaded any use of that sound will fail with an error. That means the game will likely freeze.
+You can give an explicit media type like
+
+    this.load.audio('scream', { url: 'scream.mpg', type: 'm4a' });
+
+The `type` keywords are in [https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Device.Audio](Phaser.Device.Audio).
+
+If you want to play simultaneous sounds from the same source in HTML5 Audio mode, give `instances`:
+
+    this.load.audio('laser', 'laser.mpg', { instances: 4 });
 
 In Web Audio mode, the audio cache (`game.cache.audio`) stores [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer). In HTML5 Audio mode, it stores arrays of [audio element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement).
 
@@ -46,6 +54,7 @@ If you need to pause, stop, or monitor a sound, use `add()`:
 const kapowSound1 = this.sound.add('kapow');
 
 kapowSound1.play();
+// …
 ```
 
 For simultaneous plays from the same source, add multiple sounds (remember these are like tracks):
@@ -56,3 +65,11 @@ For simultaneous plays from the same source, add multiple sounds (remember these
 
     kapowSound1.destroy();
 
+- [Sound inspector demo](https://codepen.io/samme/full/MWEbvEr)
+
+Audio sprites and markers
+-------------------------
+
+If you did `load.audioSprite()` then the sound has markers already. But you can also add markers to any sound.
+
+- [Sound markers inspector demo](https://codepen.io/samme/full/XWeNazB)
