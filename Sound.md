@@ -98,6 +98,9 @@ Time values (e.g., `delay`, `seek`) are in **seconds**, not milliseconds.
 Audio sprites and markers
 -------------------------
 
-If you did `load.audioSprite()` then the sound has markers already. But you can also add markers to any sound.
+For audio sprites you use `load.audioSprite()` and then `sound.playAudioSprite()` or `sound.addAudioSprite()`.
+
+You can also add markers to any sound created with `sound.add()`.
 
 - [Sound markers inspector demo](https://codepen.io/samme/full/XWeNazB)
+- [audiosprite](https://github.com/tonistiigi/audiosprite) makes audio sprite files for loading in Phaser
