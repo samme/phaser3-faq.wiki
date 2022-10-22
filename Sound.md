@@ -60,13 +60,13 @@ Sounds
 
 These are like audio tracks.
 
-If you need to play a sound through once, use `play()`:
+If you need to play a sound through once, use `sound.play()`:
 
     this.sound.play('kapow');
 
 That's it. Repeat as necessary.
 
-If you need to pause, stop, or monitor a sound, use `add()`:
+If you need to pause, stop, or monitor a specific sound, create a sound object:
 
 ```js
 const kapowSound1 = this.sound.add('kapow');
@@ -75,13 +75,19 @@ kapowSound1.play();
 // …
 ```
 
-For simultaneous plays from the same source, add multiple sounds (remember these are like tracks):
+If you call a sound's `play()` method again, it will restart. If you want to play multiple sounds at once from the same source, add multiple sounds (remember these are like tracks):
 
-    const kapowSound2 = this.sound.add('kapow');
+```js
+const kapowSound2 = this.sound.add('kapow');
+const kapowSound3 = this.sound.add('kapow');
+```
 
 **You should discard those** when finished with them:
 
-    kapowSound1.destroy();
+```js
+kapowSound1.destroy();
+// etc.
+```
 
 - [Sound inspector demo](https://codepen.io/samme/full/MWEbvEr)
 
