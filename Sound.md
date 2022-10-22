@@ -18,13 +18,13 @@ Sound sources
 
 See details in [Media container formats](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers) and [Web audio codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Audio_codecs). If you're publishing a game you should probably support more than one audio format.
 
-When loading audio, Phaser matches the media type (inferred from the URL or given by you) with the device's support for that type. If there's no match, **nothing** is downloaded and if you try to create a sound with that key it will fail with an error.
+When loading audio, Phaser matches the media type (inferred from the URL or given by you) with the device's support for that type. If there's no match, **nothing** is downloaded and if you try to create or play a sound with that key it will fail with an error.
 
 You can give an explicit media type like
 
     this.load.audio('scream', { url: 'scream.mpg', type: 'm4a' });
 
-The `type` keywords are in [https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Device.Audio](Phaser.Device.Audio).
+The `type` keywords are in [Phaser.Device.Audio](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Device.Audio).
 
 If you want to play simultaneous sounds from the same source in HTML5 Audio mode, give `instances`:
 
@@ -36,6 +36,24 @@ Sound manager
 -------------
 
 There is one global sound manager, available on `game.sound` or `this.sound` on a scene. You can think of it as an audio player.
+
+### Multiple sound managers
+
+It can be convenient to [create a second sound manager](https://codepen.io/samme/pen/MWGNEdp).
+
+```js
+new Phaser.Game({
+  callbacks: {
+    preBoot: function (game) {
+      game.music = Phaser.Sound.SoundManagerCreator.create(game);
+    }
+  }
+});
+```
+
+```js
+this.game.music.play('waltz');
+```
 
 Sounds
 ------
@@ -73,22 +91,3 @@ Audio sprites and markers
 If you did `load.audioSprite()` then the sound has markers already. But you can also add markers to any sound.
 
 - [Sound markers inspector demo](https://codepen.io/samme/full/XWeNazB)
-
-Multiple sound managers
------------------------
-
-It can be convenient to create a second manager.
-
-```js
-new Phaser.Game({
-  callbacks: {
-    preBoot: function (game) {
-      game.music = Phaser.Sound.SoundManagerCreator.create(game);
-    }
-  }
-});
-```
-
-```js
-this.game.music.play('waltz');
-```
