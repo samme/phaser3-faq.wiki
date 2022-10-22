@@ -53,6 +53,8 @@ new Phaser.Game({
 
 ```js
 this.game.music.play('waltz');
+
+const waltz = this.game.music.add('waltz');
 ```
 
 Sounds
@@ -88,6 +90,8 @@ const kapowSound3 = this.sound.add('kapow');
 kapowSound1.destroy();
 // etc.
 ```
+
+Time values (e.g., `delay`, `seek`) are in **seconds**, not milliseconds.
 
 - [Sound inspector demo](https://codepen.io/samme/full/MWEbvEr)
 
