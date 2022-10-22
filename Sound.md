@@ -32,6 +32,8 @@ If you want to play simultaneous sounds from the same source in HTML5 Audio mode
 
 In Web Audio mode, the audio cache (`game.cache.audio`) stores [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer). In HTML5 Audio mode, it stores arrays of [audio element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement) (one per instance).
 
+- [audiosprite](https://github.com/tonistiigi/audiosprite) makes audio sprite files for loading in Phaser
+
 Sound manager
 -------------
 
@@ -51,11 +53,7 @@ new Phaser.Game({
 });
 ```
 
-```js
-this.game.music.play('waltz');
-
-const waltz = this.game.music.add('waltz');
-```
+Then in a scene you use `this.game.music` instead of `this.sound`.
 
 Sounds
 ------
@@ -103,4 +101,3 @@ For audio sprites you use `load.audioSprite()` and then `sound.playAudioSprite()
 You can also add markers to any sound created with `sound.add()`.
 
 - [Sound markers inspector demo](https://codepen.io/samme/full/XWeNazB)
-- [audiosprite](https://github.com/tonistiigi/audiosprite) makes audio sprite files for loading in Phaser
