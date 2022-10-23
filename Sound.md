@@ -3,7 +3,7 @@ Frequently misunderstood. 😢
 Sound modes
 -----------
 
-Phaser 3 uses [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), [the audio element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) (“HTML5 Audio”), or no audio, depending on the device support (which you can find in `game.device.audio`). Most devices support Web Audio. 
+Phaser 3 uses [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), [the audio element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) (“HTML5 Audio”), or no audio, depending on the device support (which you can find in `game.device.audio`). Most devices support Web Audio. Detuning and panning effects are in Web Audio only. Web Audio may have lower latency.
 
 You can disable Web Audio with
 
@@ -55,6 +55,13 @@ new Phaser.Game({
 
 Then in a scene you use `this.game.music` instead of `this.sound`.
 
+Autoplay
+--------
+
+Most browsers won't play sound until the user clicks/taps on the game. You can check the sound manager's `locked` property for this.
+
+Chrome gives a console warning when Phaser creates a Web Audio context when booting the game (because the context is suspended). Some browsers give a console error when playing a locked sound fails, and some don't.
+
 Sounds
 ------
 
@@ -82,7 +89,7 @@ const kapowSound2 = this.sound.add('kapow');
 const kapowSound3 = this.sound.add('kapow');
 ```
 
-**You should discard those** when finished with them:
+**You should discard sounds when finished** with them:
 
 ```js
 kapowSound1.destroy();
@@ -90,6 +97,8 @@ kapowSound1.destroy();
 ```
 
 Time values (e.g., `delay`, `seek`) are in **seconds**, not milliseconds.
+
+You can work on sounds in the manager even without a direct reference: `get()`, `getKey()`, `stopByKey()`, `removeByKey()`.
 
 - [Sound inspector demo](https://codepen.io/samme/full/MWEbvEr)
 
