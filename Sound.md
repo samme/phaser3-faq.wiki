@@ -1,5 +1,14 @@
 Frequently misunderstood. 😢 
 
+Autoplay
+--------
+
+Most browsers won't play sound until the user clicks/taps on the game. You can check the sound manager's `locked` property for this.
+
+Chrome gives a console warning when Phaser creates a Web Audio context when booting the game. If you don't need sound in your game, disable audio and you won't see the warning.
+
+Some browsers give a console error when playing a locked sound fails, and some don't.
+
 Sound modes
 -----------
 
@@ -54,15 +63,6 @@ new Phaser.Game({
 ```
 
 Then in a scene you use `this.game.music` instead of `this.sound`.
-
-Autoplay
---------
-
-Most browsers won't play sound until the user clicks/taps on the game. You can check the sound manager's `locked` property for this.
-
-Chrome gives a console warning when Phaser creates a Web Audio context when booting the game. If you don't need sound in your game, disable audio and you won't see the warning.
-
-Some browsers give a console error when playing a locked sound fails, and some don't.
 
 Sounds
 ------
