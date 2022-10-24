@@ -1,20 +1,10 @@
-As in [DataManager](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.DataManager).
+As in [DataManager](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.DataManager), a data store.
 
-### Game
+- The game `registry` with events from `events` (`this.registry` and `this.game.events` in a scene)
+- Each scene's `data` with events from `data`
+- Each game object's `data` with events from the game object
 
-The game `registry` is a global data store. It's available on each scene as `this.registry`. Events come from the game's `events` (`this.game.events` in a scene).
-
-### Scene
-
-Each scene has a data store (`this.data`), which is also a [scene plugin](https://newdocs.phaser.io/docs/3.55.1/Phaser.Data.DataManagerPlugin "DataManagerPlugin"). Events come from the scene's `events` (`this.events`).
-
-### Game objects
-
-A game object creates a data store (`this.data`) the first time you call `getData()` or `setData()`. Events come from the game object.
-
-### DIY
-
-You can also create a dedicated store for your own purposes:
+You can also create one for your own purposes:
 
 ```js
 const playerInventory = { data: null, events: new Phaser.Events.EventEmitter() };
