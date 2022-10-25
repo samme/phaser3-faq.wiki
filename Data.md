@@ -1,8 +1,8 @@
-As in [DataManager](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.DataManager), a data store.
+The [DataManager](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.DataManager) component is in 
 
-- The game `registry` with events from `events` (`this.registry` and `this.game.events` in a scene)
-- Each scene's `data` with events from `data`
-- Each game object's `data` with events from the game object
+- The game [registry](https://newdocs.phaser.io/docs/3.55.2/Phaser.Game#registry)
+- Each scene's [data](https://newdocs.phaser.io/docs/3.55.2/Phaser.Scene#data)
+- Each game object's [data](https://newdocs.phaser.io/docs/3.55.2/Phaser.GameObjects.GameObject#data), after `getData()` or `setData()` is called
 
 You can also create one for your own purposes:
 
