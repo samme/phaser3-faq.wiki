@@ -27,8 +27,10 @@ data.reset().merge(JSON.parse(json));
 Events
 ------
 
-SET_DATA means an entry was **created**.
+- The game `registry` sends events through the game's `events`
+- The scene `data` sends events through the scene's `events`
+- A game object's `data` sends events through the game object itself
 
-CHANGE_DATA means an existing entry was **written to**, not necessarily changed — but you can detect a change by comparing `value` and `previousValue` in the callback.
+[SET_DATA](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.Events.SET_DATA) means an entry was **created**.
 
-For some applications SET_DATA isn't particularly important. You can initialize all the values at the start and then use CHANGE_DATA events only.
+[CHANGE_DATA](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.Events.CHANGE_DATA) means an existing entry was **written to**, not necessarily changed — but you can detect a change by comparing `value` and `previousValue` in the callback.
