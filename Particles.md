@@ -11,7 +11,7 @@ A particle manager is the actual game object on the scene display list and updat
 
 - [Rotate a particle emitter manager](https://codepen.io/samme/pen/eYygPXj)
 
-You can add or remove emitters at any time.
+You can add or remove emitters to the manager at any time.
 
 Particle emitter
 ----------------
@@ -32,13 +32,13 @@ Emitters in flow mode (the default mode) release particles periodically, based o
 
     1000 * quantity / frequency
 
-The default frequency is `0`, which means every update, but since that can vary depending on the game loop delta, you may want to give an explicit value instead. Values below 16 or so may also give inconsistent results.
+The default frequency is `0`, which means every update, but since that can vary depending on the game loop delta, you may want to give an explicit value instead.
 
 You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `on` property. `start()` starts a new flow cycle immediately.
 
 ### Explode
 
-`explode(count, x, y)` switches out of flow mode and releases particles immediately. It uses the passed values or the current values from the emitter.
+`explode(count, x, y)` switches out of flow mode and releases particles immediately. It uses the passed arguments (if given) or the emitter's current `quantity`, `x`, and `y`.
 
 When using `explode()` you really need only one particle emitter, and you can reconfigure any of its values each time if you want. For example, in [Fireworks 4](https://codepen.io/samme/pen/MWQgzga), an emitter is positioned and tinted for each burst:
 
@@ -51,7 +51,9 @@ emitter
 
 ### Emit particles manually
 
-`emitParticle(count, x, y)` works like `explode()` but it doesn't switch the emitter out of flow mode. `emitParticleAt(x, y, count)` is the same but with a different argument order.
+`emitParticle(count, x, y)` works like `explode()` but it doesn't switch the emitter out of flow mode.
+
+`emitParticleAt(x, y, count)` is the same but with a different argument order.
 
 ### Motion
 
@@ -75,7 +77,7 @@ These will make more sense if you look at the examples.
 
 The ops value (number, array, function, or object) is in its `propertyValue`, e.g., `emitter.x.propertyValue`.
 
-Only a few properties are updatable:
+Only a few ops have an update phase:
 
 | Emit Phase    | Update Phase |
 | ------------- | ------------ |
@@ -97,6 +99,8 @@ Only a few properties are updatable:
 | speedX        | —            |
 | speedY        | —            |
 | tint          | tint         |
+
+To update a particle's velocity after emit, you need to use a particle processor (gravity well).
 
 #### Easings
 
