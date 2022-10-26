@@ -1,8 +1,6 @@
-![Sprites in a container](http://phaser.io/images/examples/3/game%20objects/container/add%20array%20of%20sprites%20to%20container.png)
-
-Containers are display containers for other game objects. 
-
 ![Local and world coordinates for a sprite and container](http://phaser.io/images/examples/3/game%20objects/container/parent%20matrix.png)
+
+Containers are display containers for other game objects.
 
 When you add a child game object to a container, the child's `x` and `y` values don't change, but they become local coordinates, relative to the container's position. At render time the child is transformed into the container's space and drawn there. The local coordinates (0, 0) map onto the container's own `x` and `y`.
 
@@ -20,12 +18,25 @@ You can calculate a container's bounds, the smallest rectangle containing all of
 const { left, right, top, bottom, width, height } = container.getBounds();
 ```
 
+Updates
+-------
+
+Containers aren't on the scene update list and don't update their children. Before Phaser v3.60.0, if you've instantiated an updatable game object and added it to a container, you also need to add it to the update list:
+
+```js
+const sprite = new Phaser.GameObjects.Sprite(/*…*/);
+
+sprite.addToUpdateList();
+
+container.add(sprite);
+```
+
 Non-exclusive containers
 ------------------------
 
 ![A rainbow band twirled through several non-exclusive containers](http://phaser.io/images/examples/3/game%20objects/container/twirl%206.png)
 
-When containers are given `exclusive = false`, a game object can be added to several of them at once. Visually it gets duplicated.
+When containers are given `exclusive = false`, a game object can be added to several of them at once, and each container will render it.
 
 Input
 -----
