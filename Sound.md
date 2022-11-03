@@ -5,7 +5,11 @@ Autoplay
 
 Most browsers won't play sound until the user clicks/taps on the game. You can check the sound manager's `locked` property for this.
 
-Chrome gives a console warning when Phaser creates a Web Audio context when booting the game. If you don't need sound in your game, disable audio and you won't see the warning.
+Chrome gives a console warning if the game boots using Web Audio:
+
+> The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page
+
+That's normal. Phaser will try to resume the audio context after the first user gesture (click/tap). If you don't need sound in your game, disable audio and you won't see this warning.
 
 Some browsers give a console error when playing a locked sound fails, and some don't.
 
@@ -71,7 +75,9 @@ These are like audio tracks.
 
 If you need to play a sound through once, use `sound.play()`:
 
-    this.sound.play('kapow');
+```js
+this.sound.play('kapow');
+```
 
 That's it. Repeat as necessary.
 
@@ -82,6 +88,9 @@ const kapowSound1 = this.sound.add('kapow');
 
 kapowSound1.play();
 // …
+kapowSound1.pause();
+// …
+kapowSound1.resume();
 ```
 
 If you call a sound's `play()` method again, it will restart. If you want to play multiple sounds at once from the same source, add multiple sounds (remember these are like tracks):
@@ -91,14 +100,14 @@ const kapowSound2 = this.sound.add('kapow');
 const kapowSound3 = this.sound.add('kapow');
 ```
 
-**You should discard sounds when finished** with them:
+**You should discard sounds when finished with them:**
 
 ```js
 kapowSound1.destroy();
 // etc.
 ```
 
-Time values (e.g., `delay`, `seek`) are in **seconds**, not milliseconds.
+Time values (e.g., `delay`, `duration`, `seek`) are in **seconds**, not milliseconds.
 
 You can work on sounds in the manager even without a direct reference: `get()`, `getKey()`, `stopByKey()`, `removeByKey()`.
 
