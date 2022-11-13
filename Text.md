@@ -1,9 +1,9 @@
 Bitmap text
 -----------
 
-Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data.
+Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data. It's fast and looks good, but you have a limited character set. If you use white characters in the texture then you can tint the text in WebGL mode.
 
-There are a few ways to create the font.
+There are a few ways to create the bitmap font:
 
 ### From an image and font data
 
@@ -32,4 +32,4 @@ Text
 
     this.add.text(x, y, text, style)
 
-Text game objects use [Canvas 2d text](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_text) on an internal canvas. They're quite flexible but more resource-expensive (especially in WebGL mode).
+Text game objects use [Canvas 2d text](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_text) on an internal canvas. 
