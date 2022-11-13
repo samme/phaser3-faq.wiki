@@ -1,7 +1,9 @@
 Bitmap text
 -----------
 
-Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data. There are a few ways to create the font.
+Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data.
+
+There are a few ways to create the font.
 
 ### From an image and font data
 
@@ -18,8 +20,6 @@ Load the image and XML data separately, then call `ParseFromAtlas()` to create t
 - [bitmap text from atlas](https://labs.phaser.io/edit.html?src=src/game%20objects/bitmaptext/static/bitmaptext-atlas.js)
 
 ### Retro font
-
-![The “knighthawks” retro font image](https://labs.phaser.io/assets/fonts/retro/knight3.png)
 
 Load the image and then call `RetroFont.Parse()` with the font data.
 
