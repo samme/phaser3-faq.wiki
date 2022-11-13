@@ -1,9 +1,7 @@
-There are different kinds.
-
 Bitmap text
 -----------
 
-Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data.  
+Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data. There are a few ways to create the font.
 
 ### From an image and font data
 
@@ -25,17 +23,9 @@ Load the image and XML data separately, then call `ParseFromAtlas()` to create t
 
 Load the image and then call `RetroFont.Parse()` with the font data.
 
-### Static
+### Game objects
 
-    this.add.bitmapText(x, y, font, text, size, align)
-
-Static bitmap text lacks the "dynamic" rendering features (see below).
-
-### Dynamic
-
-    this.add.dynamicBitmapText(x, y, font, text, size)
-
-Dynamic bitmap text has per-character display effects (via callbacks) and scrolling effects (via `scrollX` and `scrollY`).
+Dynamic bitmap text has per-character display effects (via callbacks) and scrolling effects (via `scrollX` and `scrollY`). Static bitmap text doesn't.
 
 Text
 ----
