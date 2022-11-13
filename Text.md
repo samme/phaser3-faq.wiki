@@ -3,13 +3,11 @@ There are different kinds.
 Bitmap text
 -----------
 
-Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data (character set and coordinates).
+Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data.  
 
 ### From an image and font data
 
-![The “hyperdrive” bitmap font image](http://labs.phaser.io/assets/fonts/bitmap/hyperdrive.png)
-
-This is the usual way. The data file is XML (either fnt or xml extension).
+Bitmap font generators make an image and XML data file. Use `load.bitmapFont()`:
 
 ```js
 this.load.bitmapFont('desyrel', 'assets/fonts/bitmap/desyrel.png', 'assets/fonts/bitmap/desyrel.xml');
