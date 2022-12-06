@@ -45,7 +45,9 @@ If you never scroll, zoom, or rotate a camera then its world view is identical t
 Scrolling
 ---------
 
-`scrollX`, `scrollY` are the camera scroll coordinates, where (0, 0) is the initial scroll position. They represent the distance between the top-left of the camera's world view and its viewport. `setScroll(x, y)` sets `scrollX` and `scrollY` directly.
+`scrollX`, `scrollY` are the camera scroll coordinates, where (0, 0) is the initial scroll position. They represent the distance between the top-left of the camera's world view and its viewport. So increasing `scrollX` and `scrollY` moves the camera view down and to the right or the game world objects up and to the left, depending on your perspective.
+
+`setScroll(x, y)` sets `scrollX` and `scrollY` directly.
 
 `centerOn(x, y)` and `pan(x, y)` also scroll the camera, but their arguments refer to the camera's `midPoint`, so they are often a more natural choice.
 
@@ -65,6 +67,8 @@ Rendering
 ---------
 
 You can change each camera's `roundPixels` property. By default it's the same value you set in the game config, or `false`.
+
+`startFollow()` also sets the camera's `roundPixels` property, even if the `roundPixels` argument is omitted.
 
 Bounds
 ------
