@@ -241,8 +241,8 @@ const { tx, ty } = gameObject.getWorldTransformMatrix();
 The bounds in world coordinates are
 
 ```js
-const rect = gameObject.getBounds(undefined, true);
-// → Rectangle { x, y, width, height, left, top, right, bottom … }
+const bounds = gameObject.getBounds(undefined, true);
+// → Rectangle { x, y, width, height, left, top, right, bottom, centerX, centerY, … }
 ```
 
 The corners in world coordinates are
