@@ -26,6 +26,7 @@ The scene keeps a **display list** for rendering game objects and an **update li
 | Tile Sprite              |                          |
 | Tilemap Layer            |                          |
 | Video                    | Video                    |
+| Zone                     |                          |
 
 (As of Phaser v3.60.)
 
