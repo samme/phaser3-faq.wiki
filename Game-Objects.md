@@ -398,6 +398,8 @@ You can use fractional or negative values for `depth`. You don't need to use gig
 
 Game objects in layers can also be depth sorted this way, but game objects in containers can't.
 
+> Containers themselves can be depth sorted just like anything else, so it only really becomes an issue when a Container is used to house multiple different entities, i.e. one Container holding say all enemies for a level and suddenly you want one to pop above the rest. In this case, it needs removing from its Container, adding to another one (higher up the render list) until the effect is over, then putting back again.
+
 Scroll factor
 -------------
 
