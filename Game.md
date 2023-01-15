@@ -30,7 +30,7 @@ new Phaser.Game({
   // …
   callbacks: {
     preBoot: function (game) {
-      // Config has been parsed
+      // Config (including defaults) has been created
       console.log(game.config);
     },
     postBoot: function (game) {
