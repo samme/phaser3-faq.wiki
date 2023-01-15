@@ -24,13 +24,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 <html lang="en">
 <meta charset="utf-8">
 <title>Phaser 3 game</title>
-<style>
-  html,
-  body {
-    height: 100%;
-    margin: 0;
-  }
-</style>
+<style>html, body { height: 100%; margin: 0; }</style>
 
 <body>
   <script src='https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js'></script>
@@ -52,7 +46,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later.
 
-You can use any of the alternative builds:
+You can use any **one** of the alternative builds:
 
 - `phaser.js`
 - `phaser-arcade-physics.js` — without Matter Physics
