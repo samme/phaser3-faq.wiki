@@ -44,7 +44,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later.
+Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. The biggest changes are in Phaser v3.50 and v3.60.
 
 You can use any **one** of the alternative builds:
 
