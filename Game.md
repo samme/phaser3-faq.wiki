@@ -10,6 +10,8 @@ new Phaser.Game({
 });
 ```
 
+It's not necessary (for Phaser's sake) to wait for [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event) or [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) before creating the game.
+
 Configuration
 -------------
 
