@@ -1,35 +1,3 @@
-Bitmap text
------------
-
-Bitmap text is drawn from a bitmap texture (or a frame thereof) and font data. It's fast and looks good, but you have a limited character set. If you use white characters in the texture then you can tint the text in WebGL mode.
-
-There are a few ways to create the bitmap font:
-
-### From an image and font data
-
-Bitmap font generators make an image and XML data file. Use `load.bitmapFont()`:
-
-```js
-this.load.bitmapFont('desyrel', 'assets/fonts/bitmap/desyrel.png', 'assets/fonts/bitmap/desyrel.xml');
-```
-
-### From an atlas and font data
-
-Load the image and XML data separately, then call `ParseFromAtlas()` to create the font.
-
-- [bitmap text from atlas](https://labs.phaser.io/edit.html?src=src/game%20objects/bitmaptext/static/bitmaptext-atlas.js)
-
-### Retro font
-
-Load the image and then call `RetroFont.Parse()` with the font data.
-
-### Game objects
-
-Dynamic bitmap text has per-character display effects (via callbacks) and scrolling effects (via `scrollX` and `scrollY`). Static bitmap text doesn't.
-
-Text
-----
-
     this.add.text(x, y, text, style)
 
 Text game objects use [Canvas 2d text](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_text) on an internal canvas. 
