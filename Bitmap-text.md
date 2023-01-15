@@ -10,7 +10,7 @@ There are a few ways to load or create the bitmap font in Phaser:
 Bitmap font generators make an image and XML data file. Use `load.bitmapFont()`:
 
 ```js
-this.load.bitmapFont('desyrel', 'assets/fonts/bitmap/desyrel.png', 'assets/fonts/bitmap/desyrel.xml');
+this.load.bitmapFont('key', 'font.png', 'font.xml');
 ```
 
 ### From an atlas and font data
@@ -22,6 +22,8 @@ Load the image and XML data separately, then call `ParseFromAtlas()` to create t
 ### From a "retro font" image
 
 Load the image and then call `RetroFont.Parse()` with the font data.
+
+- [retro text 1](https://labs.phaser.io/view.html?src=src\game%20objects\bitmaptext\retro%20font\retro%20text%201.js)
 
 Bitmap text
 -----------
