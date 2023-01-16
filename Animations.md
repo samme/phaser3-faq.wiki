@@ -2,8 +2,6 @@
 
 In Phaser, an animation is a timed texture–frame sequence played on a Sprite game object.
 
-Animations have to be created first, then played. They can be stored globally or locally (on one game object), but they work the same way.
-
 Animations can use any texture frame, even from different textures. Each animation frame references one unique texture frame. There is no implicit reference to a texture or a Sprite.
 
 Creating animations
@@ -11,21 +9,21 @@ Creating animations
 
 Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a Sprite.
 
-You will usually need to remember the texture frame names. If you forgot, use
+You will usually need to know the texture frame names. If you forgot, use
 
 ```js
-// Use the texture key you loaded it with
-console.log(this.textures.exists('key') && this.textures.get('key').getFrameNames());
+console.assert(this.texture.exists('key'));
+console.log(this.textures.get('key').getFrameNames());
 ```
 
-The helper methods `this.textures.generateFrameNumbers()` and `this.textures.generateFrameNames()` both **select** texture frame names according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They produce only valid frame names. Log the output of these methods if you run into trouble.
+The helper methods [generateFrameNumbers()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNumbers) and [generateFrameNames()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNames) both **select** frame names from a texture according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They never select frame names that don't exist in the texture. Log the output of these methods if you run into trouble.
 
 You don't have to use the generator methods. You can write the animation configs by hand. 
 
 Playing animations
 ------------------
 
-This animation will never advance, because it starts anew each update:
+This animation is always playing but never advancing, because it starts anew each update:
 
 ```js
 function update () {
@@ -62,12 +60,12 @@ Events
 
 Use animation chaining instead of event handlers when possible. Chaining is easier to understand and debug.
 
-Be very careful with event handlers. For most cases you will want to use `once()`. Bear in mind that most events fire for any animation, but you can examine the animation key in the callback arguments.
+Be very careful with event handlers. For most cases you will want to add handlers using `once()`, not `on()`. Bear in mind that most events fire for any animation, but you can examine the animation key in the callback arguments.
 
 Trouble
 -------
 
-If you get errors loading or parsing spritesheets/atlases, **stop** and fix those first before creating animations.
+If you get errors loading images or parsing spritesheets/atlases, **stop** and fix those first before creating animations.
 
 **Test your animations** before you add game logic.
 
@@ -78,7 +76,7 @@ this.add.sprite(32, 96).play('run');
 // etc.
 ```
 
-#### Errors
+### Errors
 
 > TypeError: undefined is not an object (evaluating 'state.currentFrame.duration')
 
