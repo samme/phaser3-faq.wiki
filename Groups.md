@@ -1,4 +1,4 @@
-Groups are logical containers for game objects. They're not displayable (that would be a Container).
+Groups are logical containers for game objects. They're not displayable (that would be a [Container](https://github.com/samme/phaser3-faq/wiki/Containers)).
 
 Groups are used for
 
@@ -14,10 +14,14 @@ Creating groups
 
 If you give a config argument it's interpreted as both [GroupConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupConfig) and [GroupCreateConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupCreateConfig), meaning it will create some members if `key` (texture) is included (see [Batch creation](#batch-creation)). `active` is ambiguous.
 
-Groups as lists
----------------
+Groups as sets
+--------------
 
-This is the simplest use for groups. It's like keeping an array but you don't have to worry about splicing members out. If you destroy a game object it gets removed from any groups it belongs to.
+This has some advantages over managing your own array of game objects:
+
+- Duplicates are never added
+- You can add and remove without any splicing
+- Destroyed game objects are removed automatically
 
 Game objects can belong to more than one group.
 
@@ -78,7 +82,7 @@ this.physics.add.overlap(group);
 
 ## Batch creation
 
-The `classType` must have constructor arguments `(x, y, texture, frame)`, like Image or Sprite.
+If you use `classType` it must have the constructor arguments `(scene, x, y, texture, frame)`, like Image or Sprite.
 
 ```js
 const group = this.add.group({
@@ -93,7 +97,7 @@ group.create(0, 32);
 ```
 
 ```js
-// You must pass at least `key` (texture)
+// You must pass at least `key` (texture) to `createMultiple()`. `defaultKey` isn't used.
 group.createMultiple({
   key: 'block',
   quantity: 12,
