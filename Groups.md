@@ -12,7 +12,7 @@ Creating groups
 
     const group = this.add.group();
 
-If you give a config argument it's interpreted as both [GroupConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupConfig) and [GroupCreateConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupCreateConfig), meaning it will create some members if `key` (texture) is included (see [Batch creation](#batch-creation). `active` is ambiguous.
+If you give a config argument it's interpreted as both [GroupConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupConfig) and [GroupCreateConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupCreateConfig), meaning it will create some members if `key` (texture) is included (see [Batch creation](#batch-creation)). `active` is ambiguous.
 
 Groups as lists
 ---------------
@@ -20,14 +20,6 @@ Groups as lists
 This is the simplest use for groups. It's like keeping an array but you don't have to worry about splicing members out. If you destroy a game object it gets removed from any groups it belongs to.
 
 Game objects can belong to more than one group.
-
-```js
-gems.add(gem);
-collectibles.add(gem);
-// …
-collectibles.remove(gem);
-inventory.add(gem);
-```
 
 Group size
 ----------
@@ -40,23 +32,15 @@ Iterate a group
 `getChildren()` and `children.entries` are identical.
 
 ```js
-for (const member of group.getChildren()) {
-  /*…*/
-}
+for (const member of group.getChildren()) {}
 
-group.getChildren().forEach((member) => {
-  /*…*/
-});
+group.getChildren().forEach((member) => {});
 
 // With `iterate()` you must not add or remove group members during the loop
-group.children.iterate((member) => {
-  /*…*/
-});
+group.children.iterate((member) => {});
 
 // With `each()` you may add or remove group members during the loop
-group.children.each((member) => {
-  /*…*/
-});
+group.children.each((member) => {});
 ```
 
 Update group members
@@ -86,10 +70,10 @@ An inactive group doesn't update its children.
 
 ## Groups in colliders
 
-You pass a group directly to a collider.
+You can pass a group directly to a physics collider.
 
 ```js
-this.add.overlap(group);
+this.physics.add.overlap(group);
 ```
 
 ## Batch creation
@@ -119,13 +103,13 @@ group.createMultiple({
 });
 ```
 
-Beware that `createMultiple()` applies default values (`setAlpha`, `setXY`, etc.) **after** member constructors and `createCallback` are called.
+Beware that before Phaser v3.60 `createMultiple()` applies default values (`setAlpha`, `setXY`, etc.) **after** member constructors and `createCallback` are called.
 
 ## Groups as pools
 
 ![Space invaders as a group pool](https://labs.phaser.io/screenshots/game%20objects/group/sprite%20pool.png)
 
-In pooling you create game objects once and then recycle them as needed. **Inactive** game objects (also called **dead** or **unused**) are retrieved and reactivated when needed. **Active** game objects (also called **alive** or **used**) are deactivated when no longer needed. You will usually toggle a game object's visibility at the same time. In Arcade Physics groups, you should toggle `body.enabled` as well.
+In pooling you create game objects once and then recycle them as needed. **Inactive** game objects (also called **dead** or **unused**) are retrieved and reactivated when needed. **Active** game objects (also called **alive** or **used**) are deactivated when no longer needed. You will usually toggle a game object's visibility at the same time. In Arcade Physics groups, you should toggle `body.enable` as well.
 
 You can use `getFirstAlive(false)` and `getFirstDead(false)` to **select** (not create) existing pool members that are active or inactive, respectively.
 
