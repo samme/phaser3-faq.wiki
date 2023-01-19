@@ -7,18 +7,44 @@ Animations can use any texture frame, even from different textures. Each animati
 Creating animations
 -------------------
 
-Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a Sprite.
+Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a Sprite. They're identified by key (name).
 
-You will usually need to know the texture frame names. If you forgot, use
+For the special case of an animation that uses all the frames in one texture, there's a shortcut:
+
+```js
+this.anims.create({
+  key: 'mummyWalk',
+  frames: 'mummy' // Every frame from texture 'mummy'
+});
+```
+
+For other cases you will usually need to know the texture frame names. If you forgot, use
 
 ```js
 console.assert(this.texture.exists('key'));
 console.log(this.textures.get('key').getFrameNames());
 ```
 
-The helper methods [generateFrameNumbers()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNumbers) and [generateFrameNames()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNames) both **select** frame names from a texture according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They never select frame names that don't exist in the texture. Log the output of these methods if you run into trouble.
+```js
+this.anims.create({
+  key: 'mummyWalk',
+  frames: [ { key: 'mummy', frame: 0 },
+            { key: 'mummy', frame: 1 },
+            { key: 'mummy', frame: 2 }  ]
+});
+```
 
-You don't have to use the generator methods. You can write the animation configs by hand. 
+The helper methods [generateFrameNumbers()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNumbers) and [generateFrameNames()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNames) both **select** frame names from a texture according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They never select frame names that don't exist in the texture.
+
+For example,
+
+```js
+this.anims.generateFrameNumbers('mummy', { start: 0, end: 2 })
+```
+
+would produce an array of the 3 frame configs that we wrote above.
+
+Log the output of these methods if you run into trouble.
 
 Playing animations
 ------------------
