@@ -359,7 +359,7 @@ These affect the calling scene only.
 method   | calling scene    | notes
 ---------|------------------|------
 pause    | pause            |
-remove   | destroy          | Queued during [scene processing][1]
+remove   | destroy          | Queued during scene processing
 restart  | shutdown?, start | Shutdown first only if RUNNING or PAUSED.
 resume   | resume           |
 sleep    | sleep            |
@@ -383,7 +383,7 @@ method  | calling scene | target scene                     | notes
 --------|---------------|----------------------------------|------
 launch  |               | shutdown?, start                 | Target scene is shutdown first only if RUNNING or PAUSED. If the calling scene is also the target, nothing happens
 pause   |               | pause                            |
-remove  |               | destroy                          | Queued during [scene processing][1]
+remove  |               | destroy                          | Queued during scene processing
 resume  |               | resume                           |
 run     |               | shutdown?, start / wake / resume | Target scene is shutdown first only if RUNNING
 sleep   |               | sleep                            |
@@ -399,8 +399,6 @@ All other operations are queued always.
 `restart()` **never** takes a key argument. Use `launch('target')` instead.
 
 ### Scene systems
-
-Scene operations change a scene's state and trigger certain events.
 
 Within a scene, you can listen to these events from `this.events`.
 
