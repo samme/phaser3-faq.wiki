@@ -60,13 +60,13 @@ function create() {
 
 ## Scene creation
 
-**Creating/adding** a scene is different from **starting** a scene, although they can happen at the same time.
+**Creating** or **adding** a scene is different from **starting** a scene, although they can happen at the same time.
 
-You create/add a scene using a **scene definition** (my term), which is a config object, class/function, or instance. The Scene Manager uses the definition to create a scene. One scene definition can produce any number of scenes.
+You add a scene using a **scene definition**, which is a config object, class, or instance. The Scene Manager uses the definition to create a scene. One scene definition can produce any number of scenes.
 
 Scenes in the Manager are unique objects/instances identified by key. Each scene is booted (initialized) by the Manager when it's added. It may then be started or not.
 
-Scene **instantiation** only configures the scene, and is unrelated to the [scene life cycle](#the-scene-life-cycle). `sys.settings` is available but all of the other systems (including `events`) are empty. The systems are created or linked only when the scene is booted.
+Scene **instantiation** only configures the scene, and is unrelated to the [scene life cycle](#the-scene-life-cycle). After instantiation `sys.settings` is available but all of the other systems (including `events`) are empty. The systems are created or linked only when the scene is booted.
 
 ### Examples: single-scene game
 
@@ -149,7 +149,7 @@ Beware that with `scene.add()`, it's possible provide conflicting scene keys:
 game.scene.add('yin', new Scene('yang'), true);
 ```
 
-In this case the Scene Manager changes the key to the first argument before adding it.
+In this case the Scene Manager changes the scene key to the first argument before adding the scene.
 
 ### Examples: multi-scene game
 
@@ -164,6 +164,7 @@ const playScene = { key: 'play', /*…*/ };
 const uiScene = { key: 'ui', active: true };
 
 new Phaser.Game({
+  // 'boot' and 'ui' will be started
   scene: [ bootScene, playScene, uiScene ]
 }; 
 ```
@@ -175,23 +176,26 @@ class PlayScene {/*…*/};
 class UIScene {/*…*/};
 
 new Phaser.Game({
+  // 'boot' and 'ui' will be started
   scene: [ new BootScene('boot'), new PlayScene('play'), new UIScene({ key: 'ui', active: true }) ]
 });
 ```
 
 You can [configure scenes](#scene-configuration) in their constructors instead if you like.
 
-### Examples: multiple scenes from one definition
+### Example: multiple scenes from a base config
 
 ```js
-const levelScene = {/*…*/};
-const level1Scene = Object.assign({}, levelScene, { key: 'level1' });
-const level2Scene = Object.assign({}, levelScene, { key: 'level2' });
+const levelScene = { preload, create, update };
+const level1Scene = { ...levelScene, key: 'level1' };
+const level2Scene = { ...levelScene, key: 'level2' };
 
 new Phaser.Game({
   scene: [ level1Scene, level2Scene ]
 };
 ```
+
+### Example: multiple scenes from one class
 
 ```js
 class LevelScene {/*…*/};
