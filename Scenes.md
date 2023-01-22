@@ -205,11 +205,11 @@ new Phaser.Game({
 
 ## The scene life cycle
 
-A scene that hasn't been added to the manager has status `PENDING`. It will get added at the next manager update.
+A scene that hasn't been added to the manager has status `PENDING`.
 
-A scene that has been added but never started has status `INIT`.
+A scene that has been added to the manager but never started has status `INIT`.
 
-When a scene starts it goes through statuses `START`, `LOADING` (if assets were queued during `preload()`), and `CREATING` to `RUNNING`. Its methods `init()`, `preload()`, and `create()` are called also, if they exist. `update()` is called continuously while the scene is active.
+When a scene starts it goes through statuses `START`, `LOADING` (if assets were queued during `preload()`), `CREATING`, and `RUNNING`. Its methods `init()`, `preload()`, and `create()` are called also, if they exist. `update()` is called at each game step while the scene is in the `RUNNING` state.
 
 A `RUNNING` scene can change to `PAUSED` and back by pause/resume or to `SLEEPING` and back by sleep/wake.
 
@@ -223,11 +223,11 @@ There are a lot of ways, because it depends on what you want to do, and Phaser l
 
 The basic operation pairs are **pause–resume**, **sleep–wake**, and **shutdown–start**.
 
-Usually, with a typical game scene, you will enter the scene with **start** and exit with **shutdown**. Gameplay starts over each time.
+Usually, with a typical gameplay scene, you will enter the scene with **start** and exit with **shutdown**. Gameplay starts over each time.
 
-But to move to an intermission scene and back, you might exit the game scene with **sleep** and then reenter with **wake**. The game scene is hidden in the meantime, but then the player returns to the same state they left.
+But to move to an intermission scene and back, you might exit the gameplay scene with **sleep** and then reenter with **wake**. It's hidden in the meantime, but then the player returns to the same state they left.
 
-And to move to a modal scene and back, you might exit the game scene with **pause** and then reenter with **resume**. In this case the game scene is still visible but suspended.
+And to move to a modal scene and back, you might exit the gameplay scene with **pause** and then reenter with **resume**. In this case it's still visible but suspended.
 
 With scenes like menu or title screens that you expect the player to revisit, you have a choice of **sleep–wake** or **shutdown–start**. The sleep–wake pattern may be more manageable. It's easier to reason about scenes that start only once.
 
