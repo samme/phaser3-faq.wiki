@@ -30,6 +30,14 @@ const frameNames = this.textures.get('mummy').getFrameNames(); // → [0, 1, 2, 
 
 - [Example: Get frame names from atlas texture](https://labs.phaser.io/edit.html?src=src/loader\texture%20atlas%20json\load%20texture%20atlas.js)
 
+#### List all texture keys and frame names
+
+```js
+for (const textureKey of this.textures.getTextureKeys()) {
+  console.info(textureKey, this.textures.get(textureKey).getFrameNames(true));
+}
+```
+
 #### Get a frame from a texture
 
 ```js
