@@ -14,7 +14,8 @@ The scene keeps a **display list** for rendering game objects and an **update li
 | Image                    |                          |
 | Layer                    |                          |
 | Mesh                     | Mesh                     |
-| Particle Emitter Manager | Particle Emitter Manager |
+| Nine Slice               |                          |
+| Particle Emitter         | Particle Emitter         |
 | Path Follower            | Path Follower            |
 | Point Light              |                          |
 | Render Texture           |                          |
