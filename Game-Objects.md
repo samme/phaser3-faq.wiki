@@ -161,7 +161,7 @@ console.log(sprite.texture.key); // → 'snake'
 Position, origin, and size
 --------------------------
 
-`x` and `y` are the game object's local position (if within a Container) or local and world position (if not within a Container).
+`x` and `y` are the game object's local position (if within a Container) or local and world position (if not within a Container). `z` and `w` aren't used by Phaser, so you could use them yourself. `z` is not `depth`.
 
 `originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Rotation and scaling happen from the origin; flipping happens across the center. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Blitter, Container, and Graphics have a nonconfigurable origin of (0, 0), as they're dimensionless.
 
