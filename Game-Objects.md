@@ -419,7 +419,7 @@ Don't use scroll factors other than (1, 1) for physics game objects, as it doesn
 State
 -----
 
-You can store simple values in the `state` field.
+You can store simple values (number or string) in the `state` field.
 
 ```js
 // State
@@ -463,13 +463,18 @@ mummy.destroy();
 Name
 ----
 
-You can use the `name` field to identify your game objects, either for game logic or debugging.
+You can use the `name` field to identify your game objects, either for game logic or debugging. Phaser doesn't use this field.
 
 ```js
 this.add.sprite(0, 0, 'bat').setName('bat1');
 
 mummy.setName('Reginald');
 ```
+
+Type
+----
+
+E.g., "TileSprite". Phaser uses this so you should leave it alone.
 
 Events
 ------
