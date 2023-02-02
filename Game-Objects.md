@@ -207,16 +207,6 @@ And you can set them:
 Phaser.Display.Bounds.SetLeft(gameObject, 0);
 ```
 
-You can also get the corners separately:
-
-```js
-const { x, y } = gameObject.getTopLeft();
-```
-
-```js
-const { x, y } = gameObject.getBottomLeft();
-```
-
 You can calculate the local, unrotated, scaled bounds yourself:
 
 ```js
@@ -224,7 +214,9 @@ const left = gameObject.x - gameObject.originX * gameObject.displayWidth;
 const top = gameObject.y - gameObject.originY * gameObject.displayHeight;
 ```
 
-The `getLocalPoint()` method converts coordinates into a game object's **own** coordinate space.
+The local, rotated, scaled coordinates of the four corners and four edge midpoints are given by `getTopLeft()`, `getLeftCenter()`, etc.  
+
+The `getLocalPoint()` method converts world coordinates into a game object's **own** coordinate space (including transforms). For an image, these are also texture coordinates. For a shape, these may be similar to the geometry coordinates. For a container, these are the child object's local coordinates. 
 
 World position and bounds
 -------------------------
