@@ -193,22 +193,19 @@ const rect = Phaser.Display.Bounds.GetBounds(gameObject);
 // → Rectangle { x, y, width, height, left, top, right, bottom … }
 ```
 
-You can get or set the edge coordinates as well:
+This is a rectangle with dimensions identical to the game object's `width` and `height`, positioned by its origin.
+
+You can get the edge coordinates separately:
 
 ```js
 const left = Phaser.Display.Bounds.GetLeft(gameObject);
-
-Phaser.Display.Bounds.SetLeft(gameObject, 0);
 ```
 
-The local, scaled, unrotated bounds are given by
+And you can set them:
 
 ```js
-const rect = gameObject.getBounds();
-// → Rectangle { x, y, width, height, left, top, right, bottom … }
+Phaser.Display.Bounds.SetLeft(gameObject, 0);
 ```
-
-This is the smallest rectangle containing all four corners, including rotation and scaling.
 
 You can also get the corners separately:
 
@@ -227,12 +224,12 @@ const left = gameObject.x - gameObject.originX * gameObject.displayWidth;
 const top = gameObject.y - gameObject.originY * gameObject.displayHeight;
 ```
 
-The `getLocalPoint()` method converts world coordinates into a game object's local coordinates.
+The `getLocalPoint()` method converts coordinates into a game object's **own** coordinate space.
 
 World position and bounds
 -------------------------
 
-These are for game objects in Containers.
+These are for game objects in Containers. (For game objects not in Containers, world coordinates are also local coordinates.)
 
 The game object's position in world coordinates is
 
@@ -243,11 +240,13 @@ const { tx, ty } = gameObject.getWorldTransformMatrix();
 The bounds in world coordinates are
 
 ```js
-const bounds = gameObject.getBounds(undefined, true);
+const bounds = gameObject.getBounds();
 // → Rectangle { x, y, width, height, left, top, right, bottom, centerX, centerY, … }
 ```
 
-The corners in world coordinates are
+This is the smallest axis-aligned rectangle containing the rotated, scaled corners of the game object.
+
+The transformed corners in world coordinates are
 
 ```js
 const { x, y } = gameObject.getTopLeft(undefined, true); // etc.
