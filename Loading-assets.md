@@ -2,7 +2,7 @@ Strategy
 --------
 
 - Load assets before using them
-- Load shared assets in a "boot" or "preload" scene and any non-shared assets in the scene they will be used in 
+- [Load shared assets in a "boot" or "preload" scene](https://codepen.io/samme/pen/dyjQggG) and any non-shared assets in the scene they will be used in 
 - Use a scene payload to load small assets before the scene `preload()` callback, if needed
 - For special cases, run the scene loader manually and access the newly loaded assets in event callbacks
 
