@@ -27,15 +27,8 @@ The loader
 
 Each scene has a loader plugin, `this.load`, for loading assets.
 
-Synopsis
---------
-
-- Each "load" method takes a key and URL, at least.
-- Keys must be unique per file type. Assets with key conflicts are ignored (not loaded).
-- For methods taking a JSON URL, an object representing the same data can be passed instead.
-
-Tutorial
---------
+Adding files to the loader
+--------------------------
 
 All the "load" methods queue a file by key (name) and URL.
 
