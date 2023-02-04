@@ -39,6 +39,12 @@ The helper methods [generateFrameNumbers()](https://newdocs.phaser.io/docs/3.55.
 For example,
 
 ```js
+this.anims.generateFrameNumbers('mummy', { frames: [ 0, 1, 2 ] })
+```
+
+or
+
+```js
 this.anims.generateFrameNumbers('mummy', { start: 0, end: 2 })
 ```
 
