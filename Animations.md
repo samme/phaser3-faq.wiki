@@ -28,11 +28,13 @@ console.log(this.textures.get('key').getFrameNames());
 ```js
 this.anims.create({
   key: 'mummyWalk',
-  frames: [ { key: 'mummy', frame: 0 },
+  frames: [ { key: 'mummy', frame: 0 }, // Frame 0 of texture 'mummy', etc.
             { key: 'mummy', frame: 1 },
             { key: 'mummy', frame: 2 }  ]
 });
 ```
+
+Remember the first `key` is the new animation while each `key` in `frames` is a texture key.
 
 The helper methods [generateFrameNumbers()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNumbers) and [generateFrameNames()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNames) both **select** frame names from a texture according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They never select frame names that don't exist in the texture.
 
@@ -49,6 +51,8 @@ this.anims.generateFrameNumbers('mummy', { start: 0, end: 2 })
 ```
 
 would produce an array of the 3 frame configs that we wrote above.
+
+The `generateFrameNames()` config has all the options of `generateFrameNumbers()`, plus `prefix`, `suffix`, and `zeroPad`.
 
 Log the output of these methods if you run into trouble.
 
