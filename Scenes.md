@@ -40,11 +40,13 @@ Within the scene callbacks, `this` is the scene (and `this.scene` or `this.sys.s
 let scene;
 
 function init() {
+  // With this pattern, you must use only one scene instance per class or config 
+  if (scene) throw new Error("`scene` variable already holds a scene");
+
   scene = this;
 
-  this.events.once('shutdown', () => {
-    scene = null;
-  });
+  this.events.once('destroy', () => { scene = null; });
+  this.events.once('shutdown', () => { scene = null; });
 }
 ```
 
