@@ -211,6 +211,8 @@ new Phaser.Game({
 
 ## Plugins
 
+See [Phaser.Plugins.DefaultPlugins.DefaultScene](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Plugins.DefaultPlugins.DefaultScene).
+
 ## The scene life cycle
 
 A scene that hasn't been added to the manager has status `PENDING`.
