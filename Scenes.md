@@ -1,6 +1,6 @@
 Scenes are the "worlds" of your Phaser game and where you will do most of your work.
 
-## Scene callbacks
+## Callbacks
 
 The scene callback methods are `init()`, `preload()`, `create()`, and `update()`. The archetypal callback pattern is
 
@@ -58,7 +58,7 @@ function create() {
 }
 ```
 
-## Scene creation
+## Creating scenes
 
 **Creating** or **adding** a scene is different from **starting** a scene, although they can happen at the same time.
 
@@ -205,7 +205,9 @@ new Phaser.Game({
 };
 ```
 
-## Scene configuration
+## Configuration
+
+## Plugins
 
 ## The scene life cycle
 
@@ -402,7 +404,7 @@ All other operations are queued always.
 
 `restart()` **never** takes a key argument. Use `launch('target')` instead.
 
-### Scene systems
+### Systems
 
 Within a scene, you can listen to these events from `this.events`.
 
@@ -421,7 +423,7 @@ wake     | RUNNING   | isActive()   | yes    | yes     | `wake`
 shutdown | SHUTDOWN  |              | no     | no      | `shutdown`
 destroy  | DESTROYED |              | no     | no      | `destroy`
 
-### Scene flow
+### Life cycle
 
 Table shows: **SCENE STATUS**, `scene events`, *scene methods*
 
