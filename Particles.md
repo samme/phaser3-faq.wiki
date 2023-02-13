@@ -18,7 +18,14 @@ Particle emitter
 
     const emitter1 = manager.createEmitter(config);
 
-You can reconfigure an emitter at any time with `fromJSON(config)`, or set individual properties by method, e.g. `setPosition(x, y)`.
+You can reconfigure an emitter at any time with `fromJSON(config)`, or set individual properties by method, e.g. `setPosition(x, y)`. Methods that set [ops](#emitter-ops) can pass any suitable value, just like in the config:
+
+```js
+emitter1.setPosition(
+  { min: 0, max: 100 },
+  { min: 0, max: 50 }
+);
+```
 
 Emitters are on when created unless you use `{ on: false }`.
 
