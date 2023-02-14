@@ -62,13 +62,13 @@ The default rendering settings are `antialias: true`, `antialiasGL: true`, and `
 Events
 ------
 
-Game or "core" events are emitted from the game's `events`.
+[Game events](https://newdocs.phaser.io/docs/3.55.2/Phaser.Core.Events) are emitted from the game's `events`.
 
 `FOCUS` and `BLUR` happen when the game window or frame gains or loses focus by the user's mouse clicks or key presses.
 
 `HIDDEN` and `VISIBLE` happen when the game tab or window is hidden, switched away from, minimized, or restored, per the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Operating systems can differ here. `PAUSE` and `RESUME` events usually occur at the same time.
 
-You can emit and listen to your own events here also as long you avoid Phaser's event names.
+You can emit and listen to your own events on this emitter as long you avoid Phaser's event names.
 
 Systems
 -------
