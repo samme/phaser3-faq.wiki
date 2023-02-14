@@ -12,7 +12,7 @@ new Phaser.Game({
 
 It's not necessary (for Phaser's sake) to wait for [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event) or [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) before creating the game.
 
-The game is available on all scenes as `this.game`.
+The game is available on all scenes as `this.game` and is passed as an argument to relevant callbacks and event listeners.
 
 Configuration
 -------------
@@ -69,5 +69,27 @@ Game or "core" events are emitted from the game's `events`.
 `HIDDEN` and `VISIBLE` happen when the game tab or window is hidden, switched away from, minimized, or restored, per the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Operating systems can differ here. `PAUSE` and `RESUME` events usually occur at the same time.
 
 You can emit and listen to your own events here also as long you avoid Phaser's event names.
+
+Systems
+-------
+
+Game systems are available on a scene. You should usually use the scene's own Input and Scene plugins instead.
+
+| Game       | Scene           | Description           |
+| ---------- | --------------- | --------------------- |
+| `anims`    | `anims`         | Animation Manager     |
+| `cache`    | `cache`         | Cache Manager         |
+| `device`   | `game.device`   | Device record         |
+| `events`   | `game.events`   | Global events emitter |
+| `input`    | `input.manager` | Input Manager         |
+| `loop`     |                 |                       |
+| `plugins`  | `plugins`       | Plugins Manager       |
+| `registry` | `registry`      | Global registry       |
+| `renderer` | `renderer`      | Renderer              |
+| `scale`    | `scale`         | Scale Manager         |
+| `scene`    | `scene.manager` | Scene Manager         |
+| `sound`    | `sound`         | Sound Manager         |
+| `textures` | `textures`      | Texture Manager       |
+
 
 
