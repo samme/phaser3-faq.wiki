@@ -73,23 +73,19 @@ You can emit and listen to your own events here also as long you avoid Phaser's 
 Systems
 -------
 
-Game systems are available on a scene. You should usually use the scene's own Input and Scene plugins instead.
-
-| Game       | Scene           | Description           |
-| ---------- | --------------- | --------------------- |
-| `anims`    | `anims`         | Animation Manager     |
-| `cache`    | `cache`         | Cache Manager         |
-| `device`   | `game.device`   | Device record         |
-| `events`   | `game.events`   | Global events emitter |
-| `input`    | `input.manager` | Input Manager         |
-| `loop`     |                 |                       |
-| `plugins`  | `plugins`       | Plugins Manager       |
-| `registry` | `registry`      | Global registry       |
-| `renderer` | `renderer`      | Renderer              |
-| `scale`    | `scale`         | Scale Manager         |
-| `scene`    | `scene.manager` | Scene Manager         |
-| `sound`    | `sound`         | Sound Manager         |
-| `textures` | `textures`      | Texture Manager       |
-
-
+| Game       | Scene           | Description           | Notes                                         |
+| ---------- | --------------- | --------------------- | --------------------------------------------- |
+| `anims`    | `anims`         | Animation Manager     |                                               |
+| `cache`    | `cache`         | Cache Manager         |                                               |
+| `device`   | `game.device`   | Device record         |                                               |
+| `events`   | `game.events`   | Global events emitter | The scene's `events` is its own emitter.      |
+| `input`    | `input.manager` | Input Manager         | Use the scene's Input Plugin `input` instead. |
+| `loop`     | `game.loop`     | The game loop         |                                               |
+| `plugins`  | `plugins`       | Plugins Manager       |                                               |
+| `registry` | `registry`      | Global registry       |                                               |
+| `renderer` | `renderer`      | Renderer              |                                               |
+| `scale`    | `scale`         | Scale Manager         |                                               |
+| `scene`    | `scene.manager` | Scene Manager         | Use the scene's Scene Plugin `scene` instead. |
+| `sound`    | `sound`         | Sound Manager         |                                               |
+| `textures` | `textures`      | Texture Manager       |                                               |
 
