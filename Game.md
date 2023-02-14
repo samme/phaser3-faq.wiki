@@ -12,6 +12,8 @@ new Phaser.Game({
 
 It's not necessary (for Phaser's sake) to wait for [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event) or [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) before creating the game.
 
+The game is available on all scenes as `this.game`.
+
 Configuration
 -------------
 
@@ -65,3 +67,7 @@ Game or "core" events are emitted from the game's `events`.
 `FOCUS` and `BLUR` happen when the game window or frame gains or loses focus by the user's mouse clicks or key presses.
 
 `HIDDEN` and `VISIBLE` happen when the game tab or window is hidden, switched away from, minimized, or restored, per the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Operating systems can differ here. `PAUSE` and `RESUME` events usually occur at the same time.
+
+You can emit and listen to your own events here also as long you avoid Phaser's event names.
+
+
