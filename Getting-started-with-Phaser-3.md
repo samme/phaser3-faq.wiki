@@ -113,6 +113,7 @@ You can find project templates on GitHub.
 
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
 - [parcel-plugin-static-files-copy](https://github.com/elwin013/parcel-plugin-static-files-copy)
+- [vite Build Options: build.assetsInlineLimit](https://vitejs.dev/config/build-options.html#build-assetsinlinelimit)
 
 ### Typescript
 
