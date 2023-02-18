@@ -101,7 +101,7 @@ For beta testing:
 
 ### Custom builds
 
-They're done with Webpack and Phaser's source files. See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build) and [phaser3-project-template-custom-build](https://github.com/photonstorm/phaser3-project-template-custom-build).
+They're done with Webpack and Phaser's source files. See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build) and [phaser3-project-template-custom-build](https://github.com/photonstorm/phaser3-project-template-custom-build). Also possible with [rollup](https://github.com/samme/phaser-rollup/tree/custom/phaser-v3.55.2).
 
 You'll probably have to customize the entry point imports for each Phaser version. See [src/phaser.js](https://github.com/photonstorm/phaser/blob/master/src/phaser.js) for an example.
 
