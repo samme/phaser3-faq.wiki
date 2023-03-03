@@ -40,6 +40,7 @@ You can give an explicit media type like
 The `type` keywords are in [Phaser.Device.Audio](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Device.Audio).
 
 - [Device audio support](https://codepen.io/samme/full/NWrKjzE)
+- [Test audio codecs on your device](https://chinmay.audio/decodethis/)
 
 If you want to play simultaneous sounds from the same source in HTML5 Audio mode, give `instances`:
 
