@@ -9,10 +9,42 @@ Use scale mode [FIT](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.Sc
 
 Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML knowledge.
 
-Setup
------
+Parent
+------
 
-The parent is where you want to insert the game canvas. The default parent is the [document body](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body), representing the browser window. This is the simplest setup, and generally all you need is
+The parent is the HTML element where the game canvas is inserted. The default parent is the [document body](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body), representing the browser window.
+
+You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. Generally, the parent needs an effective height that isn't `auto` for scaling or resizing to work correctly.
+
+```html
+<div id=parent></parent>
+
+<script>new Phaser.Game({ parent: 'parent' });</script>
+```
+
+Viewport
+--------
+
+If you're using scale mode NONE, you will probably set the viewport width to the actual width of the game, e.g.,
+
+```html
+<meta name="viewport" content="width=1024">
+```
+
+If you're using one of the scaling modes, you will probably set the viewport width to the device width.
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+- [Viewport meta tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag)
+- [Viewport concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Viewport_concepts)
+- [Web Viewports Explainer](https://github.com/bokand/bokand.github.io/blob/master/web_viewports_explainer.md)
+
+CSS
+---
+
+With the default parent, generally all you need is
 
 ```css
 body { margin: 0; }
@@ -32,8 +64,6 @@ html { overflow: hidden; }
 ```
 
 is also needed.
-
-You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. Generally, the parent needs an effective height that isn't `auto` for scaling/resizing to work correctly.
 
 When `expandParent` is on (the default), Phaser will try to fix a zero-height parent and ancestors by giving them `height: 100%`.
 
