@@ -250,6 +250,12 @@ And the center in world coordinates is
 const { x, y } = gameObject.prepareBoundsOutput(gameObject.getCenter(), true);
 ```
 
+or (Phaser v3.60)
+
+```js
+const { x, y } = gameObject.getCenter(undefined, true);
+```
+
 Geometry
 --------
 
