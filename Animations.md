@@ -56,6 +56,25 @@ The `generateFrameNames()` config has all the options of `generateFrameNumbers()
 
 Log the output of these methods if you run into trouble.
 
+### Per-frame durations
+
+```js
+this.anims.create({
+  key: "spikes",
+  repeat: -1,
+  defaultTextureKey: "spikes",
+  duration: 1, // base frame duration
+  frames: [
+    { frame: 0, duration: 3000 },
+    { frame: 1, duration: 250 },
+    { frame: 2, duration: 250 },
+    { frame: 3, duration: 3000 },
+    { frame: 2, duration: 250 },
+    { frame: 1, duration: 250 }
+  ]
+});
+```
+
 Playing animations
 ------------------
 
