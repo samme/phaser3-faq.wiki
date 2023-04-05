@@ -24,9 +24,8 @@ this.anims.create({
 You will usually need to know the texture frame names. If you forgot, use
 
 ```js
-// 'key' is the texture key
-console.assert(this.texture.exists('key'));
-console.log(this.textures.get('key').getFrameNames());
+console.assert(this.texture.exists('mummy'));
+console.log(this.textures.get('mummy').getFrameNames());
 ```
 
 ```js
@@ -50,12 +49,14 @@ this.anims.create({
 
 ### Per-frame durations
 
+Per-frame durations are **added** to the `duration` value in the animation config.
+
 ```js
 this.anims.create({
   key: "spikes",
   repeat: -1,
   defaultTextureKey: "spikes",
-  duration: 1, // 1 ms, added to the `frames` durations below.
+  duration: 1, // 1 ms, close enough to 0
   frames: [
     { frame: 0, duration: 3000 },
     { frame: 1, duration: 250 },
