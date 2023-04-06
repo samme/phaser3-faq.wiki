@@ -38,6 +38,12 @@ Go to your project directory and run:
 
 `http-server` will serve from a `public` folder in the current directory (if it exists) or the current directory.
 
+More `http-server` options:
+
+- `-d-1` no directory listings
+- `-i-1` no auto index (i.e., `/` -> `/index.html`)
+- `-s` no terminal output
+
 Windows
 -------
 
