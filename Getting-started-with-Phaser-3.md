@@ -1,5 +1,3 @@
-![Phaser "logo shine" example](https://labs.phaser.io/screenshots/display/masks/logo%20shine.png)
-
 On the web
 ----------
 
