@@ -25,7 +25,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 <style>html, body { height: 100%; margin: 0; }</style>
 
 <body>
-  <script src='https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js'></script>
+  <script src='https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.js'></script>
   <script>
     new Phaser.Game({
       scene: {
@@ -58,7 +58,7 @@ Use the unminified script (e.g. `phaser.js`) during development and switch to th
 I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g., 
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.js" crossorigin></script>
 ```
 
 You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/phaser?path=dist) directory, and you can switch Phaser versions in the dropdown menu. [Plugins](https://www.jsdelivr.com/package/npm/phaser?path=plugins) and [types](https://www.jsdelivr.com/package/npm/phaser?path=types) are also in there.
