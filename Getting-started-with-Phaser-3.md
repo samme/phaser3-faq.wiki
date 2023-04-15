@@ -42,7 +42,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. The biggest changes are in Phaser v3.50 and v3.60.
+Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
 
 You can use any **one** of the alternative builds:
 
