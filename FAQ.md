@@ -11,7 +11,8 @@ And see next questions.
 
 ### I'm new to web development
 
-- [Getting started with Phaser 3](https://phaser.io/tutorials/getting-started-phaser3)
+- [Getting started with Phaser 3 (official tutorial)](https://phaser.io/tutorials/getting-started-phaser3)
+- [Getting started with Phaser 3 (in this guide)](https://github.com/samme/phaser3-faq/wiki/Getting-started-with-Phaser-3)
 
 ### I'm new to JavaScript
 
