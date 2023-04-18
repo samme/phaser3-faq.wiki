@@ -10,7 +10,7 @@ new Phaser.Game({
 });
 ```
 
-It's not necessary (for Phaser's sake) to wait for [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event) or [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) before creating the game.
+It's not necessary (for Phaser's sake) to wait for [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event) or [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) before creating the game. But if you have external stylesheets or images that affect page layout and you're using the Scale Manager, you may need to use the window load event.
 
 The game is available on all scenes as `this.game` and is passed as an argument to relevant callbacks and event listeners.
 
