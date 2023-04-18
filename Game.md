@@ -70,6 +70,24 @@ Events
 
 You can emit and listen to your own events on this emitter as long you avoid Phaser's event names.
 
+Registry
+--------
+
+There's no way to pass data directly through the game config, but you can do it in a callback:
+
+```js
+new Phaser.Game({
+  // …
+  callbacks: {
+    preBoot: function (game) {
+      game.registry.merge({
+        highScore: 0
+      });
+    }
+  }
+});
+```
+
 Systems
 -------
 
