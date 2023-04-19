@@ -1,4 +1,4 @@
-For most Phaser work you need to run a web server on your machine ("locally").
+For most Phaser work you need to run a web server on your device ("locally").
 
 After you start the server you'll open your web page at an URL like `http://127.0.0.1:8080` or `http://localhost:8080`. The port (`8080`) can vary.
 
