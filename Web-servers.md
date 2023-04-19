@@ -2,8 +2,10 @@ For most Phaser work you need to run a web server on your device ("locally").
 
 After you start the server you'll open your web page at an URL like `http://127.0.0.1:8080` or `http://localhost:8080`. The port (`8080`) can vary.
 
-Other
------
+Opening a web page from `file://` (such as by double-clicking it) won't work, since no web server is involved.
+
+Multiplatform
+-------------
 
 - [Live Server extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
 - [Live Server extension for Chrome](https://chrome.google.com/webstore/detail/live-server-web-extension/fiegdmejfepffgpnejdinekhfieaogmj?hl=en-US)
