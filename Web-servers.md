@@ -11,19 +11,7 @@ Multiplatform
 - [Live Server extension for Chrome](https://chrome.google.com/webstore/detail/live-server-web-extension/fiegdmejfepffgpnejdinekhfieaogmj?hl=en-US)
 - [Big list of http static server one-liners](https://gist.github.com/willurd/5720255)
 
-Mac OS or Unix
---------------
-
-    # Unix
-    python  -m http.server 8000
-
-    # MacOS
-    python3 -m http.server
-
-    ruby -run -ehttpd . -p8000
-
-Node
-----
+### Node
 
 [http-server](https://www.npmjs.com/package/http-server) is a good choice.
 
@@ -45,6 +33,18 @@ More `http-server` options:
 - `-d-1` no directory listings
 - `-i-1` no auto index (i.e., `/` -> `/index.html`)
 - `-s` no terminal output
+
+Mac OS
+------
+
+    python3 -m http.server
+
+    ruby -run -ehttpd . -p8000
+
+Unix
+----
+
+    python  -m http.server 8000
 
 Windows
 -------
