@@ -11,7 +11,7 @@ Multiplatform
 - [Live Server extension for Chrome](https://chrome.google.com/webstore/detail/live-server-web-extension/fiegdmejfepffgpnejdinekhfieaogmj?hl=en-US)
 - [Big list of http static server one-liners](https://gist.github.com/willurd/5720255)
 
-### Node
+### http-server
 
 [http-server](https://www.npmjs.com/package/http-server) is a good choice.
 
@@ -33,6 +33,10 @@ More `http-server` options:
 - `-d-1` no directory listings
 - `-i-1` no auto index (i.e., `/` -> `/index.html`)
 - `-s` no terminal output
+
+### express
+
+[express](https://www.npmjs.com/package/express) is quite unnecessary unless you're writing server code (e.g., multiplayer).
 
 Mac OS
 ------
