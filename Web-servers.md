@@ -9,7 +9,6 @@ Multiplatform
 
 - [Live Server extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
 - [Live Server extension for Chrome](https://chrome.google.com/webstore/detail/live-server-web-extension/fiegdmejfepffgpnejdinekhfieaogmj?hl=en-US)
-- [Big list of http static server one-liners](https://gist.github.com/willurd/5720255)
 
 ### http-server
 
