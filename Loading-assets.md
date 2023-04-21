@@ -1,3 +1,5 @@
+- [Loader changes in Phaser v.3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/Loader.md)
+
 Strategy
 --------
 
@@ -5,11 +7,12 @@ Strategy
 - [Load shared assets in a "boot" or "preload" scene](https://codepen.io/samme/pen/dyjQggG) and any non-shared assets in the scene they will be used in 
 - Use a scene payload to load small assets before the scene `preload()` callback, if needed
 - For special cases, run the scene loader manually and access the newly loaded assets in event callbacks
+- You can remove assets if they are no longer needed to save some memory
 
 Assets
 ------
 
-There are many [types](https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.html), and you can read about all of them.
+There are many [types](https://newdocs.phaser.io/docs/3.60.0/Phaser.Loader.FileTypes), and you can read about all of them.
 
 Assets need to be loaded before you can use them, but once loaded, they are available everywhere. It doesn't matter which loader or scene loaded them. Once loaded they are in the Texture Manager (`this.textures`) or the asset caches (`this.cache`).
 
@@ -30,23 +33,36 @@ Each scene has a loader plugin, `this.load`, for loading assets.
 Adding files to the loader
 --------------------------
 
-All the "load" methods queue a file by key (name) and URL.
+Each asset-loading method queues a resource by key and URL. You use the key to identify the asset later.
 
 ```js
 this.load.image('treasure', 'treasure.png');
 ```
 
-Each method also has an [object config format](https://newdocs.phaser.io/docs/3.55.2/Phaser.Loader.FileTypes):
+And each also has an [object config format](https://newdocs.phaser.io/docs/3.55.2/Phaser.Loader.FileTypes):
 
 ```js
 this.load.image({ key: 'treasure', url: 'treasure.png' });
 ```
 
+And each also has an array format:
+
+```js
+// Array of keys
+this.load.image([ 'treasure', 'conch' ]);
+
+// Array of config objects
+this.load.spritesheet([
+  { key: 'mermaid', url: 'mermaid.png', frameConfig: { frameWidth: 16, frameHeight: 16 } },
+  { key: 'merman', url: 'merman', frameConfig: { frameWidth: 16, frameHeight: 16 } }
+]);
+```
+
 As a shortcut, passing `key` only sets the `url` as well, using a default extension (by asset type):
 
 ```js
-// `url` will be 'treasure.png'
 this.load.image('treasure');
+// Queues { key: 'treasure', url: 'treasure.png' }
 ```
 
 If you don't care for the key/URL distinction, you can pass:
@@ -61,29 +77,20 @@ The loader will not add assets with duplicate keys (per asset type) at all:
 
 ```js
 this.load.image('sky', 'sky1.png');
+// 'sky1.png' will be queued and stored as texture 'sky', once loaded
+
 // OOPS:
 this.load.image('sky', 'sky2.png');
-// 'sky1.png' will be loaded and stored as 'sky'.
-// 'sky2.png' will not be added or loaded.
+// 'sky2.png' will not be queued at all
+
 ```
 
 Some `key` exceptions:
 
-- For some asset types (`script()`, sometimes `pack()`), you won't use the key again to retrieve anything.
+- For some asset types (`script()`, sometimes `pack()`), you won't use the key again to retrieve anything, so it's not very important which key you choose.
 - For `plugin()`, `sceneFile()`, and `scenePlugin()`, `key` must be the global class name of the plugin or scene.
 
-Each "load" method can take an array, so there is no need to loop:
-
-```js
-this.load.image([ 'conch', 'treasure', 'trident' ]);
-
-this.load.spritesheet([
-  { key: 'mermaid', url: 'mermaid.png', frameConfig: { frameWidth: 16, frameHeight: 16 } },
-  { key: 'merman', url: 'merman', frameConfig: { frameWidth: 16, frameHeight: 16 } }
-]);
-```
-
-Thus you could write your own manifest pretty easily:
+You can write your own asset manifest pretty easily:
 
 ```js
 const files = {
@@ -99,7 +106,7 @@ this.load.image(files.images);
 this.load.spritesheet(files.spritesheet};
 ```
 
-A [File Pack](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Loader.LoaderPlugin-pack) could do as well:
+A [File Pack](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-pack) could do as well:
 
 ```js
 this.load.pack('pack1', {
@@ -112,7 +119,7 @@ this.load.pack('pack1', {
 });
 ```
 
-A File Pack needs at least one named section. If you're loading all the pack assets at once, it doesn't really matter what the names are.  The docs describe a method for downloading pack sections separately, but if you want to do this it seems more practical to use `load.json()` followed by `load.pack()`.
+A File Pack needs at least one named section. If you're loading all the pack assets at once, it doesn't really matter what the names are.  The docs describe a method for downloading pack sections separately, but if you want to do this it seems more practical to download the entire pack with `load.json()` then select sections from the JSON data and pass those into `load.pack()`.
 
 You can add assets to the load queue while the loader is running:
 
@@ -131,16 +138,14 @@ preload()
 
 Most of the time you will load assets in a scene `preload()` method.
 
-When `preload()` returns, the loader starts automatically only if it has any files queued, then `create()` is called only after loading finishes.
-
-If no files are queued when `preload()` returns, the loader doesn't start or complete and `create()` is called immediately.
+When `preload()` returns, the loader starts automatically, then `create()` is called only after loading finishes. In the meantime the scene is in a `LOADING` state and still updates and renders any of its game objects, but doesn't call scene `update()`. You can show load progress this way.
 
 Scene payload
 -------------
 
-A scene payload lets you load assets right when the scene starts. The scene waits for the payload to download completely before it continues.
+A scene payload is alternative to `preload()` that lets you load assets right when the scene starts. It's often used when you need to load a few small assets to use **during** `preload()`, and you don't want the trouble of starting an extra scene (and its loader) before that. A scene loading a payload is not in a `LOADING` state and can't update or render anything, so it's best to keep payloads small.
 
-The pack object structure is the same as the `files` portion of a [pack file](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Loader.LoaderPlugin-pack) section.
+The pack object structure is the same as the `files` portion of a [pack file](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-pack) section.
 
 ```js
 const sceneConfig = {
@@ -159,8 +164,6 @@ const sceneConfig = {
   }
 };
 ```
-
-It's best for small assets you want to use right away, before `create()`.
 
 Background loading
 ------------------
