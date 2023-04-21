@@ -42,7 +42,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the most recent stable Phaser 3 version for a new project. If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
+Generally, use the latest Phaser 3 release for a new project.  If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
 
 You can use any **one** of the alternative builds:
 
@@ -51,7 +51,7 @@ You can use any **one** of the alternative builds:
 - `phaser-facebook-instant-games.js` — with [Facebook Instant Games](https://phaser.io/tutorials/getting-started-facebook-instant-games)
 - `phaser-ie9.js` — with IE9 support
 
-Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) before publishing your game. (I know some tutorials don't do this.)
+Use the unminified script (e.g. `phaser.js`) during development and switch to the minified one (e.g. `phaser.min.js`) before publishing your game. (I know some tutorials don't do this.) This will make it easier to read errors and step through the code during development.
 
 ### CDN
 
@@ -65,9 +65,9 @@ You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/pha
 
 ### Autocomplete, Intellisense, suggestions
 
-If you've installed Phaser with npm then VS Code should find Phaser's type definitions automatically.
+If you've installed Phaser with npm then VS Code should find Phaser's type declarations automatically.
 
-If you haven't installed Phaser with npm, you can try copying Phaser's [type definition files](https://www.jsdelivr.com/package/npm/phaser?path=types) directly into your project. Make sure the versions match.
+If you haven't installed Phaser with npm, you can try copying Phaser's [type declarations](https://www.jsdelivr.com/package/npm/phaser?path=types) directly into your project. Make sure the versions match.
 
 ### Modules
 
@@ -84,6 +84,14 @@ import Phaser from './phaser.js';
 ```
 
 You can write your own code in ES modules; just use the `Phaser` global like usual.
+
+```js
+/* global Phaser */
+
+import { gameConfig } from './gameConfig';
+
+new Phaser.Game(gameConfig);
+```
 
 ### NPM
 
@@ -115,7 +123,7 @@ You can find project templates on GitHub.
 
 ### Typescript
 
-The type definitions are included if you install Phaser with npm. You can also download them from GitHub or [jsDelivr](https://www.jsdelivr.com/package/npm/phaser?path=types), in the `types` directory. Make sure the versions match.
+Phaser's type declarations are included if you install with npm. You can also download them from GitHub or [jsDelivr](https://www.jsdelivr.com/package/npm/phaser?path=types), in the `types` directory. Make sure the versions match.
 
 You may need to use [type assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions) to resolve some ambiguities.
 
