@@ -74,6 +74,8 @@ Some `key` exceptions:
 
 Relative URLs are resolved to the [base URL of the document](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base), unless you configure the loader's `path` or `baseURL` values.
 
+Each asset-loading method creates a temporary [File](https://newdocs.phaser.io/docs/3.60.0/Phaser.Loader.File) object for the loader which you can access through the load event handlers if you need. These last only for the duration of the load cycle.
+
 You can write your own asset manifest pretty easily:
 
 ```js
