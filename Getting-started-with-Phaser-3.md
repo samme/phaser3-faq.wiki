@@ -115,6 +115,10 @@ You'll probably have to customize the entry point imports for each Phaser versio
 
 [Webpack](https://webpack.js.org) is notoriously complicated, but better than it used to be. [Parcel](https://parceljs.org) and [Rollup](https://rollupjs.org) are easier. [ESBuild](https://esbuild.github.io) and [Vite](https://vitejs.dev) are newer and faster.
 
+Some bundler matters:
+
+- Parcel, Vite, and Webpack also bundle static assets, so you have to import them in your Phaser code.
+
 You can find project templates on GitHub.
 
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
