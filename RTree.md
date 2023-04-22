@@ -1,28 +1,43 @@
 Phaser 3 includes [RTree](https://newdocs.phaser.io/docs/3.55.2/Phaser.Structs.RTree), a spatial index class based on [RBush](https://github.com/mourner/rbush). Phaser uses it for Arcade Physics bodies, but you can also use it yourself.
 
-Nodes are indexed by `{ left, right, top, bottom }` and the tree is searched with `{ minX, maxX, minY, maxY }`.
+Nodes are indexed by `{ left, right, top, bottom }` and searched with `{ minX, maxX, minY, maxY }`.
 
-You can replace a tree's `toBBox()` method to give your own bounding box mapping:
+For objects without `{ left, right, top, bottom }`, you can give your own bounding box mapping.
 
 ```js
-// This tree is for 2d vectors.
+// This tree is for game objects.
+const gTree = new Phaser.Structs.RTree();
+
+gTree.toBBox = (g) => g.getBounds();
+gTree.load(gameObjects);
+
+```js
+// This tree is for 2d vectors (points).
 const vTree = new Phaser.Structs.RTree();
 
 vTree.toBBox = ({ x, y }) => ({ minX: x, maxX: x, minY: y, maxY: y });
 vTree.load(vectors);
 ```
 
-After `load()` you should probably validate your tree once:
+After `load()` you should validate your tree once:
 
-```
-console.assert(!Number.isNaN(vTree.data.minX));
-// etc.
+```js
+console.assert(Number.isFinite(vTree.data.minX));
+console.assert(Number.isFinite(vTree.data.maxX));
+console.assert(Number.isFinite(vTree.data.minY));
+console.assert(Number.isFinite(vTree.data.maxY));
 ```
 
 To update the tree you need to `clear()` and then `load()` again with new data.
 
-Tree searches are always by `{ minX, maxX, minY, maxY }`, no matter what you've given for `toBBox()`. But if you're doing the same conversion as for indexing then you can just call that method again:
+For nonrectangular objects, you can do a 2-phase search:
 
 ```js
-const results = vTree.search(vTree.toBBox({ x: 1, y: 1 }));
-```
+// This tree is for circles.
+const cTree = new Phaser.Structs.RTree();
+
+cTree.load(circles);
+
+const results = cTree
+  .search({ minX: 0, maxX: 1, minX: 1, max: 1 })
+  .filter(/*…*/);
