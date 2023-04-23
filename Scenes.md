@@ -297,7 +297,7 @@ if (this.scene.isSleeping('target') {
 }
 ```
 
-If the target scene is paused, `switch()` will restart it.
+If the target scene is paused, `switch()` will restart it, not resume it.
 
 ## Problems restarting a scene
 
@@ -331,6 +331,34 @@ function init() {
 function update() {
   if (gameOver) {
     // GAME OVER :(
+  }
+}
+```
+
+In a scene class, you might introduce the same problem in the scene constructor:
+
+```js
+class Scene extends Phaser.Scene {
+  constructor () {
+    super();
+
+    this.gameOver = false;
+  }
+}
+```
+
+Rewrite it similarly:
+
+```js
+class Scene extends Phaser.Scene {
+  constructor() {
+    super();
+
+    this.gameOver;
+  }
+
+  init() {
+    this.gameOver = false;
   }
 }
 ```
