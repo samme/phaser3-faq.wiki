@@ -61,23 +61,22 @@ function create() {
 
 ## Creating scenes
 
-**Creating** or **adding** a scene is different from **starting** a scene, although they can happen at the same time.
+Scenes can be created from a class or a config object. They're added to the game through the [Scene Manager](https://newdocs.phaser.io/docs/3.60.0/Phaser.Scenes.SceneManager). This can be done through the game config, the `add()` methods, or (rarely) [load.scene()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-scene).
 
-You add a scene using a **scene definition**, which is a config object, class, or instance. The Scene Manager uses the definition to create a scene. One scene definition can produce any number of scenes.
-
-Scenes in the Manager are unique objects/instances identified by key. Each scene is booted (initialized) by the Manager when it's added. It may then be started or not.
-
-Scene **instantiation** only configures the scene, and is unrelated to the [scene life cycle](#the-scene-life-cycle). After instantiation `sys.settings` is available but all of the other systems (including `events`) are empty. The systems are created or linked only when the scene is booted.
+- If a config object is given, a new `Phaser.Scene` is instantiated and some of the config values are copied onto it.
+- If a class is given, it's instantiated.
+- The scene is booted.
+- The scene is started, if you indicated so.
 
 ### Examples: single-scene game
 
 It's simplest to use the game config. When only one scene is given, it is started automatically.
 
 ```js
-const scene = { create: function () {/*…*/} };
+const sceneConfig = { create: function () {/*…*/} };
 
 new Phaser.Game({
-  scene: scene
+  scene: sceneConfig
 });
 ```
 
@@ -104,12 +103,12 @@ new Phaser.Game({
 You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` (the third argument) means start the scene at the time that's added.
 
 ```js
-const scene = { create: function () {/*…*/} };
+const sceneConfig = { create: function () {/*…*/} };
 
 new Phaser.Game({
   callbacks: {
     preBoot: (game) => {
-      game.scene.add('default', scene, true);
+      game.scene.add('default', sceneConfig, true);
     }
   }
 });
@@ -150,7 +149,7 @@ Beware that with `scene.add()`, it's possible provide conflicting scene keys:
 game.scene.add('yin', new Scene('yang'), true);
 ```
 
-In this case the Scene Manager changes the scene key to the first argument before adding the scene.
+In this case the scene is instantiated as 'yang' and then the Scene Manager changes it to 'yin'.
 
 ### Examples: multi-scene game
 
@@ -160,13 +159,13 @@ Again, it's easiest to add scenes in the game config. The first scene plus any a
 
 ```js
 // Scene config objects:
-const bootScene = { key: 'boot', /*…*/ };
-const playScene = { key: 'play', /*…*/ };
-const uiScene = { key: 'ui', active: true };
+const bootSceneConfig = { key: 'boot', /*…*/ };
+const playSceneConfig = { key: 'play', /*…*/ };
+const uiSceneConfig = { key: 'ui', active: true };
 
 new Phaser.Game({
   // 'boot' and 'ui' will be started
-  scene: [ bootScene, playScene, uiScene ]
+  scene: [ bootSceneConfig, playSceneConfig, uiSceneConfig ]
 }; 
 ```
 
@@ -187,12 +186,12 @@ You can [configure scenes](#scene-configuration) in their constructors instead i
 ### Example: multiple scenes from a base config
 
 ```js
-const levelScene = { preload, create, update };
-const level1Scene = { ...levelScene, key: 'level1' };
-const level2Scene = { ...levelScene, key: 'level2' };
+const levelSceneConfig = { preload, create, update };
+const level1SceneConfig = { ...levelSceneConfig, key: 'level1' };
+const level2SceneConfig = { ...levelSceneConfig, key: 'level2' };
 
 new Phaser.Game({
-  scene: [ level1Scene, level2Scene ]
+  scene: [ level1SceneConfig, level2SceneConfig ]
 };
 ```
 
