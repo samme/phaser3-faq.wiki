@@ -207,9 +207,19 @@ new Phaser.Game({
 
 ## Configuration
 
+You can create a scene directly, but there's nothing much for it to do by itself.
+
+```js
+const scene = new Phaser.Scene('example');
+
+console.log(scene.sys.settings.key); // -> 'example'
+```
+
+All of the essential systems are added by the Scene Manager when booting the scene.
+
 ## Plugins
 
-See [Phaser.Plugins.DefaultPlugins.DefaultScene](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Plugins.DefaultPlugins.DefaultScene).
+See [Phaser.Plugins.DefaultPlugins.DefaultScene](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Plugins.DefaultPlugins.DefaultScene).
 
 ## The scene life cycle
 
