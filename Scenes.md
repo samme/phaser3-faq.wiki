@@ -22,7 +22,7 @@ function update(time, delta) {}
 
 You can create game objects in any method, but if you've queued assets in `preload()` then you won't be able to use those assets before `create()`.
 
-If don't use `preload()` then the pattern is simply:
+If you don't use `preload()` then the pattern is simply:
 
 ```js
 // Create game objects
@@ -34,19 +34,18 @@ function update(time, delta) {}
 
 Either `init()` or `create()` can be used.
 
-Within the scene callbacks, `this` is the scene (and `this.scene` or `this.sys.scenePlugin` is the scene plugin). If you don't much like `this` you can assign it:
+Within the scene callbacks, [this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this) is the scene. If you don't much like using `this`, you can assign it to a variable:
 
 ```js
 let scene;
 
 function init() {
-  // With this pattern, you must use only one scene instance per class or config 
   if (scene) throw new Error("`scene` variable already holds a scene");
 
   scene = this;
 
-  this.events.once('destroy', () => { scene = null; });
-  this.events.once('shutdown', () => { scene = null; });
+  scene.events.once('destroy', () => { scene = null; });
+  scene.events.once('shutdown', () => { scene = null; });
 }
 ```
 
