@@ -1,6 +1,6 @@
 The Scale Manager is a global system found on the game's `scale` property and on each scene's `scale` property (`this.scale`). Its `width` and `height` (`this.scale.width` and `this.scale.height`, in a scene) are the current game dimensions, in game pixels.
 
-Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.Core.GameConfig).
+Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Types.Core.GameConfig).
 
 Easy mode
 ---------
@@ -67,18 +67,14 @@ is also needed.
 
 When `expandParent` is on (the default), Phaser will try to fix a zero-height parent and ancestors by giving them `height: 100%`.
 
-Scaling/resizing
-----------------
+Scale modes
+-----------
 
-The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode you gave.
+The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode you choose.
 
-**Scaling** means canvas pixels are mapped onto CSS pixels. The game dimensions (`width`, `height`, `gameSize`) stay the same; only the display dimensions (`displaySize`) change. The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`.
+**Scaling** means canvas pixels are mapped onto CSS pixels. The game dimensions (`width`, `height`, `gameSize`) stay the same; only the display dimensions (`displaySize`) change. The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`. With scale mode `NONE`, you can also scale the canvas with `zoom`.
 
 **Resizing** means pixels are added or removed from the canvas context itself. The game and display dimensions are identical. This happens with scale mode `RESIZE`.
-
-`zoom` is a scale multiplier used with mode `NONE`.
-
-If you set `antialiased: false` or `pixelArt: true` in the game config, Phaser will add [image-rendering: pixelated](https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering) or similar to the game canvas styles, but some browsers will always antialias a scaled WebGL canvas.
 
 ### NONE
 
@@ -108,7 +104,7 @@ You can use `setGameSize()` in this mode, but that's unusual.
 
 The canvas is resized to match the parent exactly, without scaling. Scene cameras with a default viewport are also resized automatically.
 
-**Don't** use `resize()` or `setGameSize()` in this mode, that's not what it's for. You should be using scale mode `NONE` and `resize()` for your own custom scaling.
+**Don't** use `resize()` or `setGameSize()` in this mode — the Scale Manager is already doing that!. If you want to resize the game canvas by your own criteria, use scale mode NONE and call `resize()` from a resize event callback.
 
 Responsive games
 ----------------
