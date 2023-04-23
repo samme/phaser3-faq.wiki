@@ -18,7 +18,7 @@ function create(data) {}
 function update(time, delta) {}
 ```
 
-`init()` is not often used.
+`init()` is less often used.
 
 You can create game objects in any method, but if you've queued assets in `preload()` then you won't be able to use those assets before `create()`.
 
