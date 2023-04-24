@@ -3,8 +3,6 @@ Bitmap text is drawn from a bitmap texture frame and font data. It's fast and lo
 Bitmap fonts
 ------------
 
-There are a few ways to load or create the bitmap font in Phaser:
-
 ### From an image and font data
 
 Bitmap font generators make an image and XML data file. Use `load.bitmapFont()`:
@@ -28,6 +26,4 @@ Load the image and then call `RetroFont.Parse()` with the font data.
 Bitmap text
 -----------
 
-Bitmap Text is the standard game object class.
-
-Dynamic Bitmap Text has per-character display effects (via callbacks) and scrolling effects (via `scrollX` and `scrollY`).
+There are two game object classes, BitmapText and DynamicBitmapText. DynamicBitmapText has [callbacks](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.GameObjects.BitmapText.DisplayCallbackConfig) for adjusting each character's rendering. Both are "dynamic" in the sense that you can change the text contents at any time.
