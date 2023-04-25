@@ -89,6 +89,15 @@ Game objects instantiated directly are not added to the scene display list or up
 const sprite = new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy');
 ```
 
+The update list will also update any object with `active: true` and a `preUpdate` method:
+
+```js
+this.sys.updateList.add({
+  active: true,
+  preUpdate: () => { console.count(); }
+});
+```
+
 Remove a game object
 --------------------
 
