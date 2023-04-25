@@ -29,7 +29,10 @@ The scene keeps a **display list** for rendering game objects and an **update li
 | Video                    | Video                    |
 | Zone                     |                          |
 
-(As of Phaser v3.60.)
+And some quasi-game objects:
+
+- [Bobs](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Bob) are managed by a [Blitter](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Blitter)
+- [Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Light) (but not [Point Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.PointLight) are managed by the [Lights Manager](https://newdocs.phaser.io/docs/3.54.0/Phaser.GameObjects.LightsManager)
 
 Strategy
 --------
