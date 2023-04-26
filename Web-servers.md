@@ -31,6 +31,7 @@ More `http-server` options:
 
 - `-d-1` no directory listings
 - `-i-1` no auto index (i.e., `/` -> `/index.html`)
+- `--no-dotfiles`
 - `-s` no terminal output
 
 ### express
