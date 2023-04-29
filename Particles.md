@@ -1,33 +1,19 @@
-![Flare particles burst](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/fireworks.png)
-
 Particles are fun and not so difficult, but there are a lot of details. Read the docs and examples closely.
 
-Particle manager
-----------------
-
-    const manager = this.add.particles('textureKey');
-
-A particle manager is the actual game object on the scene display list and update list. You can change its position, rotation, scale, alpha, visibility, and depth like other game objects. The transform point is the manager's position, (0, 0) by default.
-
-- [Rotate a particle emitter manager](https://codepen.io/samme/pen/eYygPXj)
-
-You can add or remove emitters to the manager at any time.
+- [Particle changes in Phaser v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/ParticleEmitter.md)
 
 Particle emitter
 ----------------
 
-    const emitter1 = manager.createEmitter(config);
+    const emitter = this.add.particles(0, 0, 'textureKey', config);
 
-You can reconfigure an emitter at any time with `fromJSON(config)`, or set individual properties by method, e.g. `setPosition(x, y)`. Methods that set [ops](#emitter-ops) can pass any suitable value, just like in the config:
+You can reconfigure an emitter at any time with `fromJSON(config)`, or set individual properties by method. Methods that set [ops](#emitter-ops) can pass any suitable value, just like in the config:
 
 ```js
-emitter1.setPosition(
-  { min: 0, max: 100 },
-  { min: 0, max: 50 }
-);
+emitter.setAlpha({ min: 0, max: 1 });
 ```
 
-Emitters are on when created unless you use `{ on: false }`.
+Emitters are on when created unless you use `{ emitting: false }`.
 
 Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
 
@@ -53,15 +39,6 @@ You can stop emitter flow with `stop()` and restart with `start()`, or toggle th
 ### Explode
 
 `explode(count, x, y)` switches out of flow mode and releases particles immediately. It uses the passed arguments (if given) or the emitter's current `quantity`, `x`, and `y`.
-
-When using `explode()` you really need only one particle emitter, and you can reconfigure any of its values each time if you want. For example, in [Fireworks 4](https://codepen.io/samme/pen/MWQgzga), an emitter is positioned and tinted for each burst:
-
-```js
-emitter
-  .setPosition(1024 * FloatBetween(0.25, 0.75), 768 * FloatBetween(0, 0.5))
-  .setTint(GetRandom(tints))
-  .explode();
-```
 
 ### Emit particles manually
 
@@ -114,7 +91,7 @@ Only a few ops have an update phase:
 | speedY        | —            |
 | tint          | tint         |
 
-To update a particle's velocity after emit, you need to use a particle processor (gravity well).
+To update a particle's velocity after emit, you need to use a particle processor.
 
 #### Easings
 
@@ -146,7 +123,7 @@ emitter.setAlpha({
 
 ![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
 
-A stepped range advances at one step per particle emit, so the step cycle interval (start to end) is
+A stepped range advances at one step per particle emit, so the step cycle interval (start to end) in milliseconds is
 
     frequency * steps / quantity
 
@@ -164,7 +141,7 @@ makes a burst of 100 particles every second.
 
 ### Death zones
 
-They kill the particles when they enter or leave the zone (as you specify). Position the zone accordingly!
+They kill the particles when they enter or leave the zone, as you specify. Position the zone accordingly!
 
 ### Emit zones
 
@@ -192,9 +169,9 @@ Particles
 
 You receive a particle in an emitter's `deathCallback` and `emitCallback` callbacks; an emitter op's `onEmit` and `onUpdate` callbacks; and a gravity well's `update` callbacks.
 
-- `life` is its lifespan in ms.
+- `life` is its lifespan (duration) in ms, from the `lifespan` value of the emitter.
 - `lifeCurrent` is its remaining life in ms, **decreasing** from `life` to 0.
-- `life - lifeCurrent` is its elapsed life in ms, increasing from 0.
+- `life - lifeCurrent` is its elapsed life in ms, increasing from 0 to `life`.
 - `lifeT` is `(life - lifeCurrent) / life`, **increasing** from 0 to 1.
 
 
