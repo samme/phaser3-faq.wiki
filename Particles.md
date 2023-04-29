@@ -35,11 +35,18 @@ An emitter's `emitCallback` and `deathCallback` are called at the start and end 
 
 ### Flow
 
-Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. The flow can be on or off. Phaser's `frequency` is actually a time interval (period) so the true frequency is 1000 / `frequency`. The particle flow per second is
+Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. The flow can be on or off. Phaser's `frequency` is actually a time interval (period) so the true frequency is `1000 / frequency` cycles per second. The particle flow per second is
 
     1000 * quantity / frequency
 
-The default frequency is `0`, which means every update, but since that can vary depending on the game loop delta, you may want to give an explicit value instead.
+The default flow is `{ frequency: 0, quantity: 1 }`, which is 1 particle per game loop step. If you want a flow rate independent of the step rate, use a positive value for `frequency`. `{ frequency: 16.666 }` is about 60 cycles per second.
+
+The emitter creates particles on demand and then recycles the expired ones. When the flow is stable, the particle counts are approximately:
+
+    alive : quantity * lifespan / frequency
+    dead  : quantity
+    -----
+    total : quantity * (1 + lifespan / frequency)
 
 You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `on` property. `start()` starts a new flow cycle immediately.
 
