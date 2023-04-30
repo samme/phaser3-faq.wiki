@@ -58,6 +58,29 @@ With `moveTo` the particles move continuously toward the target coordinates and 
 
 ### Emitter ops
 
+| Emit Phase    | Update Phase  |
+| ------------- | ------------- |
+| accelerationX | accelerationX |
+| accelerationY | accelerationY |
+| alpha         | alpha         |
+| angle         | —             |
+| bounce        | bounce        |
+| delay         | —             |
+| lifespan      | —             |
+| maxVelocityX  | maxVelocityX  |
+| maxVelocityY  | maxVelocityY  |
+| moveToX       | —             |
+| moveToY       | —             |
+| quantity      | —             |
+| rotate        | rotate        |
+| scaleX        | scaleX        |
+| scaleY        | scaleY        |
+| speedX        | —             |
+| speedY        | —             |
+| tint          | tint          |
+| x             | x             |
+| y             | y             |
+
 Emitter ops (operations? operators? — we will never know) can hold a single value or a rule for generating a value.
 
 For "emit-only" ops you can give a single value, a random range, a stepped range, or a custom function.
@@ -65,31 +88,6 @@ For "emit-only" ops you can give a single value, a random range, a stepped range
 For the other ops you can give a random range or a stepped range (for the emit phase); or a single value, an eased range, or a custom function (for the update phase); or an object with `onEmit` and `onUpdate` to work in both phases.
 
 These will make more sense if you look at the examples.
-
-The ops value (number, array, function, or object) is in its `propertyValue`, e.g., `emitter.x.propertyValue`.
-
-Only a few ops have an update phase:
-
-| Emit Phase    | Update Phase |
-| ------------- | ------------ |
-| accelerationX | —            |
-| accelerationY | —            |
-| alpha         | alpha        |
-| angle         | —            |
-| bounce        | —            |
-| delay         | —            |
-| lifespan      | —            |
-| maxVelocityX  | —            |
-| maxVelocityY  | —            |
-| moveToX       | —            |
-| moveToY       | —            |
-| quantity      | —            |
-| rotate        | rotate       |
-| scaleX        | scaleX       |
-| scaleY        | scaleY       |
-| speedX        | —            |
-| speedY        | —            |
-| tint          | tint         |
 
 To update a particle's velocity after emit, you need to use a particle processor.
 
