@@ -5,7 +5,9 @@ Particles are fun and not so difficult, but there are a lot of details. Read the
 Particle emitter
 ----------------
 
-    const emitter = this.add.particles(0, 0, 'textureKey', config);
+```js
+const emitter = this.add.particles(0, 0, 'textureKey', config);
+```
 
 You can reconfigure an emitter at any time with `fromJSON(config)`, or set individual properties by method. Methods that set [ops](#emitter-ops) can pass any suitable value, just like in the config:
 
@@ -34,11 +36,11 @@ The emitter creates particles on demand and then recycles the expired ones. When
     -----
     total : quantity * (1 + lifespan / frequency)
 
-You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `on` property. `start()` starts a new flow cycle immediately.
+You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `emitting` property. `start()` starts a new flow cycle immediately, resetting all the counters.
 
 ### Explode
 
-`explode(count, x, y)` switches out of flow mode and releases particles immediately. It uses the passed arguments (if given) or the emitter's current `quantity`, `x`, and `y`.
+`explode(count, x, y)` switches out of flow mode and releases particles immediately. It uses the passed arguments (if given) or the emitter's current `quantity`, `particleX`, and `particleY`.
 
 ### Emit particles manually
 
@@ -51,8 +53,8 @@ You can stop emitter flow with `stop()` and restart with `start()`, or toggle th
 Particles are "fired" from the emitter with a velocity determined by
 
 - the `moveToX` and `moveToY` coordinates if set; or
-- `speedX` and `speedY` if set (point); or
-- `angle` and `speed` (radial)
+- `speedX` and `speedY` if set; or
+- `angle` and `speed`
 
 With `moveTo` the particles move continuously toward the target coordinates and arrive at the end of their life.
 
@@ -115,8 +117,6 @@ emitter.setAlpha({
 
 - [Tween particle values](https://codepen.io/samme/pen/ZZzgQK)
 
-##### 
-
 #### Stepped ranges
 
 ![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
@@ -139,15 +139,13 @@ makes a burst of 100 particles every second.
 
 ### Death zones
 
-They kill the particles when they enter or leave the zone, as you specify. Position the zone accordingly!
+Death zones kill particles when they enter or leave the zone, as you specify. Position the zone accordingly.
 
 ### Emit zones
 
-![](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/random%20emit%20zone.png)
+**Random** emit zones release each particle at a random position given by a source. The source can be a Geom shape, path, curve, or anything with a `getRandomPoint(point)` method. Geom sources give a random position within their area. `getRandomPoint(point)` is called each time a particle is released.
 
-Random emit zones release each particle at a random position given by a source. The source can be a Geom shape, path, curve, or anything with a `getRandomPoint(point)` method. Geom sources give a random position within their area. `getRandomPoint(point)` is called each time a particle is released.
-
-Edge emit zones release each particle from a sequence of positions given by a source. The source can be a Geom shape, path, curve, or anything with a `getPoints(quantity, stepRate)` method. Geom sources place the points on their edges, start to end. The point sequence is generated once when the zone is created; you can call `edgeZone.updateSource()` to create a new sequence.
+**Edge** emit zones release each particle from a sequence of positions given by a source. The source can be a Geom shape, path, curve, or anything with a `getPoints(quantity, stepRate)` method. Geom sources place the points on their edges, start to end. The point sequence is generated once when the zone is created; you can call `edgeZone.updateSource()` to create a new sequence.
 
 ### Bounds
 
