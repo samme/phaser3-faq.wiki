@@ -18,3 +18,8 @@ console.table(firstObjectLayer.objects);
 console.info('Object custom properties in %s:', firstObjectLayer.name);
 console.table(firstObjectLayer.objects.map(o => o.properties));
 ```
+
+Collision shapes
+----------------
+
+- [tilemap/collision/matter detect collision with tile](https://labs.phaser.io/edit.html?src=src/tilemap/collision/matter%20detect%20collision%20with%20tile.js)
