@@ -2,6 +2,11 @@
 - [Modular Game Worlds in Phaser 3 — Dynamic Platformer](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-2-dynamic-platformer-3d68e73d494a)
 - [Modular Game Worlds in Phaser 3 — Procedural Dungeon](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-3-procedural-dungeon-3bc19b841cd)
 
+Tileset images
+--------------
+
+Every tilemap needs a tileset image to render. `load.image()` is fine, but you can also use `load.spritesheet()` (with the appropriate frame dimensions) if you want to use the same texture in sprites and such.
+
 Object layers
 -------------
 
