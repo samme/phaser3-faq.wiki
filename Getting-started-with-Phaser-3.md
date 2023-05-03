@@ -42,7 +42,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the latest Phaser 3 release for a new project.  If you've forked another project or are following a tutorial, use that Phaser version, and you can consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
+Generally, use the latest Phaser 3 release for a new project.  If you've forked another project or are following a tutorial, use that Phaser version, and can consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
 
 You can use any **one** of the alternative builds:
 
@@ -71,7 +71,7 @@ If you haven't installed Phaser with npm, you can try copying Phaser's [type dec
 
 ### Modules
 
-Phaser 3 is a CommonJS module, not an [ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), so you can't use it as a module directly in the browser:
+The default Phaser 3 build (`phaser.js`) is a CommonJS module, not an [ES module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), so you can't use it as a module directly in the browser:
 
 ```html
 <!-- NO -->
@@ -91,6 +91,14 @@ You can write your own code in ES modules; just use the `Phaser` global like usu
 import { gameConfig } from './gameConfig';
 
 new Phaser.Game(gameConfig);
+```
+
+Since Phaser v3.60, there's an experimental ES module build:
+
+```js
+import * as Phaser from './phaser.esm.js';
+
+new Phaser.Game(/*…*/);
 ```
 
 ### NPM
