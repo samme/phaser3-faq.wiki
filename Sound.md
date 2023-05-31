@@ -11,6 +11,8 @@ Chrome gives a console warning if the game boots using Web Audio:
 
 That's normal. Phaser will try to resume the audio context after the first user gesture (click/tap). If you don't need sound in your game, disable audio and you won't see this warning.
 
+You can also [create the game from a click/tap](https://codepen.io/samme/pen/bGjQKqR) to avoid this problem.
+
 Some browsers give a console error when playing a locked sound fails, and some don't.
 
 Sound modes
