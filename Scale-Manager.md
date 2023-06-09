@@ -88,6 +88,8 @@ Scale the canvas to fit the parent on both axes. If the aspect ratios don't matc
 
 You can use `setGameSize()` in this mode, but that's unusual.
 
+This is the easiest mode and the best choice for most games.
+
 ### HEIGHT_CONTROLS_WIDTH, WIDTH_CONTROLS_HEIGHT
 
 Scale the canvas to fit the parent on the controlling axis. If the aspect ratios don't match, there will be either gaps or overflow on the non-controlling axis.
@@ -102,12 +104,18 @@ You can use `setGameSize()` in this mode, but that's unusual.
 
 ### RESIZE
 
-The canvas is resized to match the parent exactly, without scaling. Scene cameras with a default viewport are also resized automatically.
+The canvas is resized to match the parent exactly, without scaling. Scene cameras with a default viewport (i.e., the game dimensions) are also resized automatically.
 
-**Don't** use `resize()` or `setGameSize()` in this mode — the Scale Manager is already doing that!. If you want to resize the game canvas by your own criteria, use scale mode NONE and call `resize()` from a resize event callback.
+**Don't** use `resize()` or `setGameSize()` in this mode — the Scale Manager is already doing that! If you want to resize the game canvas by your own criteria, use scale mode NONE and call `resize()` from a resize event callback instead.
+
+RESIZE only adds or removes pixels to the canvas context. It can't magically make your game look right at any size. You have to decide what to do with the new game area.
 
 Responsive games
 ----------------
+
+Truly responsive games could use scale mode NONE or RESIZE and then scale and reposition game objects from the resize event callback, but that's quite complex.
+
+A simpler method is [zooming and scrolling cameras](https://codepen.io/samme/pen/VwrRKrm) to fit the new game size.
 
 Orientation
 -----------
