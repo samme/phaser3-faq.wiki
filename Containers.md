@@ -73,7 +73,7 @@ If you need to manage only alpha, blend modes, depth, masks, or visibility toget
 
 If you need to translate (shift) a bunch of same-texture images, a blitter can be used instead.
 
-Particle emitters can be translated, scaled, or rotated via their particle manager instead.
+You can scale, shift, and rotate one particle emitter without using a container at all.
 
 For a scrolling/zooming "window", an extra camera may be a better choice.
 
