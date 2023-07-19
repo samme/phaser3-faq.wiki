@@ -221,6 +221,12 @@ All of the essential systems are added by the Scene Manager when booting the sce
 
 See [Phaser.Plugins.DefaultPlugins.DefaultScene](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Plugins.DefaultPlugins.DefaultScene).
 
+## Rendering
+
+Scenes render from first to last (bottom to top). You can rearrange them with Scene Manager methods like `bringToTop()`, or `sendToBack()`, but this isn't typical. Don't use these methods to "fix" visibility problems when changing scenes — you should probably be using sleep/wake or start/stop instead.
+
+You can toggle a scene's visibility with `scene.setVisible()`. This doesn't change the scene's status.
+
 ## The scene life cycle
 
 A scene that hasn't been added to the manager has status `PENDING`.
