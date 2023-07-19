@@ -68,6 +68,8 @@ Scenes can be created from a class or a config object. They're added to the game
 - The scene is booted.
 - The scene is started, if you indicated so.
 
+Every scene in the Scene Manager's list is an object (instance) that's been booted. They last until they're removed (destroyed).
+
 ### Examples: single-scene game
 
 It's simplest to use the game config. When only one scene is given, it is started automatically.
