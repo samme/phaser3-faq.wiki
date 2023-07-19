@@ -474,6 +474,7 @@ Table shows: **SCENE STATUS**, `scene events`, *scene methods*
 |        | `ready` |              |          |                   |             |          |            |           |
 |        | *init*  |              |          |                   |             |          |            |           |
 |        |         |              | *create* |                   |             |          |            |           |
+|        |         |              | `create` |                   |             |          |            |           |
 |        |         | `preupdate`  |          | `preupdate`       |             |          |            |           |
 |        |         | `update`     |          | `update`          |             |          |            |           |
 |        |         |              |          | *update*          |             |          |            |           |
