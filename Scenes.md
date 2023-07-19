@@ -40,7 +40,7 @@ Within the scene callbacks, [this](https://developer.mozilla.org/en-US/docs/Web/
 let scene;
 
 function init() {
-  if (scene) throw new Error("`scene` variable already holds a scene");
+  if (scene) throw new Error("Only one scene can use the `scene` variable");
 
   scene = this;
 
