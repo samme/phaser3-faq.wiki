@@ -419,6 +419,41 @@ function create () {
 }
 ```
 
+## Removing a scene
+
+If you never use a scene again, you can remove it:
+
+```js
+this.scene.destroy();
+```
+
+### Replacing a scene with the same key
+
+You can't reuse the key until the original scene is removed.
+
+#### A scene removing itself
+
+```js
+// After destruction `this.scene` will be gone.
+const { manager } = this.scene;
+
+this.events.once('destroy', () => {
+  manager.add('key', newScene);
+}
+
+this.scene.remove();
+```
+
+#### A second scene removing the first
+
+```js
+oldScene.events.once('destroy', () => {
+  this.scene.add('key', newScene);
+}
+
+this.scene.remove('key');
+```
+
 ## Appendix
 
 ### Scene control
