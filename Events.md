@@ -11,7 +11,9 @@ Some Phaser classes (e.g., GameObject) extend Phaser.Events.EventEmitter directl
 
 You can emit and listen to your own events on these objects, but don't use any of Phaser's event names (e.g., "update"), and never remove listeners that aren't yours.
 
-All of [Phaser's events](https://newdocs.phaser.io/docs/3.60.0/events) (names, default context, arguments) are defined in the API. It's safer to use Phaser's event name constants instead of plain strings.
+All of [Phaser's events](https://newdocs.phaser.io/docs/3.60.0/events) (names, default context, arguments) are defined in the API. It's a little safer to use Phaser's event name constants instead of plain strings.
+
+Remember that event emitters just hook functions onto other functions. The emitter doesn't know or care what the listener belongs to. It's up to you to remove the listener when appropriate. 
 
 
 
