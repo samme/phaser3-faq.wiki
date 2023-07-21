@@ -250,6 +250,8 @@ You can toggle a scene's visibility with `scene.setVisible()`. This doesn't chan
 
 ## The scene life cycle
 
+A scene is booted once and can be started any number of times (or never). It lasts until it's removed (destroyed).
+
 A scene that hasn't been added to the manager has status `PENDING`.
 
 A scene that has been added to the manager but never started has status `INIT`.
