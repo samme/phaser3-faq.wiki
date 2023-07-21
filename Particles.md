@@ -91,7 +91,7 @@ For the other ops you can give a random range or a stepped range (for the emit p
 
 These will make more sense if you look at the examples.
 
-To update a particle's velocity after emit, you need to use a particle processor.
+Since `speedX` and `speedY` are emit only, you need to use a particle processor to change a particle's velocity after it's emitted.
 
 #### Easings
 
@@ -129,7 +129,7 @@ For example,
 
     { frequency: 10, quantity: 1, angle: { start: 0, end: 360, steps: 100 } }
 
-will step the angle from 0 to 360° over 1 second (1000 ms == 10 ms * 100 steps / 1). Visually the angle is "moving" through one turn (3.6° per 10ms).
+steps the angle from 0 to 360° over 1 second, where each step is 3.6° per 10ms (1000 ms == 10 ms * 100 steps / 1).
 
 When `quantity` equals `steps`, the whole range is encompassed at once, making a uniform spread. For example,
 
