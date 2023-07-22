@@ -209,6 +209,44 @@ new Phaser.Game({
 
 ## Configuration
 
+You can create a scene from an object config or a class.
+
+### From an object config
+
+The config includes [scene settings](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Scenes.SettingsConfig) and [other properties](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Scenes#CreateSceneFromObjectConfig) to be copied onto the scene. 
+
+### From a class
+
+Pass [scene settings](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Scenes.SettingsConfig).
+
+You can do this directly during instantiation:
+
+```js
+new Scene({ key: 'example', /* etc. */});
+```
+
+Or you can do it within the constructor:
+
+```js
+class Scene extends Phaser.Scene {
+  constructor() {
+    super({ key: 'example', /* etc. */});
+  }
+}
+```
+
+Or you can do some of both:
+
+```js
+class Scene extends Phaser.Scene {
+  constructor(config) {
+    super({ ...defaultConfig, ...config });
+  }
+}
+```
+
+If you create more than one scene from the class, you'll need some way to pass unique keys.
+
 You can create a scene directly, but there's nothing much for it to do by itself.
 
 ```js
