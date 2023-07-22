@@ -261,15 +261,13 @@ All of the essential systems are added by the Scene Manager when booting the sce
 
 Scenes have [core plugins](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Plugins.DefaultPlugins.CoreScene) that are always installed and [default plugins](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Plugins.DefaultPlugins.DefaultScene) that are installed unless disabled. Any extra scene plugins you've added in the game config with `{ start: true }` or any `{ mapping: … }` are also default plugins.
 
-If you've added a scene plugin to the game config without those, it's not installed by default, and you can install it in a specific scene:
+If you've added a scene plugin to the game config without those, the plugin isn't installed by default, and you can install it in a specific scene by adding its key to the `plugins` array:
 
 ```js
 new Phaser.Scene({
   plugins: [ ...Phaser.Plugins.DefaultPlugins.DefaultScene, 'SomeOtherPluginKey' ]
 });
 ```
-
-The key is the `key` you used in the scene plugin's entry in the game config.
 
 You can also remove default plugins this way:
 
@@ -279,6 +277,8 @@ new Phaser.Scene({
   plugins: [ 'Clock', 'InputPlugin', 'TweenManager' ]
 });
 ```
+
+Physics plugins are different. They are installed in a scene if the game config's `physics.default` is `'arcade'` or `'matter'` or if the scene settings config includes `physics.arcade` or `physics.matter` config objects (even if empty).
 
 ## Rendering
 
