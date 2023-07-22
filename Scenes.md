@@ -254,7 +254,7 @@ A scene is booted once and can be started any number of times (or never). It las
 
 A scene that hasn't been added to the manager has status `PENDING`.
 
-A scene that has been added to the manager but never started has status `INIT`.
+A scene that has been added to the manager but never started has status `INIT`. (This means "booted" and is unrelated to the scene `init()` method.)
 
 When a scene starts it goes through statuses `START`, `LOADING` (if assets were queued during `preload()`), `CREATING`, and `RUNNING`. Its methods `init()`, `preload()`, and `create()` are called also, if they exist. `update()` is called at each game step while the scene is in the `RUNNING` state.
 
@@ -263,6 +263,8 @@ A `RUNNING` scene can change to `PAUSED` and back by pause/resume or to `SLEEPIN
 A scene that has been stopped has status `SHUTDOWN`. It can be started again.
 
 A scene that has been removed/destroyed has status `DESTROYED`. It can't be used again.
+
+A scene is **active** only during `START`, `LOADING`, `CREATING`, and `RUNNING`; and **visible** only during `START`, `LOADING`, `CREATING`, `RUNNING`, and `PAUSED`.
 
 ## Changing scenes
 
@@ -512,9 +514,7 @@ All other operations are queued always.
 
 Within a scene, you can listen to these events from `this.events`.
 
-`active` means a scene is updating its objects and plugins.
-
-`visible` means a scene is rendering its objects and plugins.
+Note that `isActive()` is true only for status `RUNNING`.
 
 method   | status    | identity     | active | visible | events
 ---------|-----------|--------------|--------|---------|-----------------
