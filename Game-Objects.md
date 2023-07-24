@@ -157,7 +157,7 @@ Change texture:
 ```js
 const sprite = this.add.sprite(0, 0, 'mummy');
 
-sprite.loadTexture('bat');
+sprite.setTexture('bat');
 console.log(sprite.texture.key); // → 'bat'
 ```
 
