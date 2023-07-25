@@ -175,25 +175,27 @@ Position, origin, and size
 
 `x` and `y` are the game object's local position (if within a Container) or local and world position (if not within a Container). `z` and `w` aren't used by Phaser, so you could use them yourself. `z` is not `depth`.
 
-`originX` and `originY` place the game object onto its position: (0, 0) is the top-left and (1, 1) is the bottom-right. Rotation and scaling happen from the origin; flipping happens across the center. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Blitter, Container, and Graphics have a nonconfigurable origin of (0, 0), as they're dimensionless.
+`width` and `height` are a game object's intrinsic or unscaled size. For frame-based objects (Image, Sprite), these are the size of the current texture frame and you shouldn't set them. For others (Container, TileSprite), you can set an intrinsic size this way.
+
+`originX` and `originY` are the game object's visual origin, in normalized coordinates: (0, 0) is the top-left and (1, 1) is the bottom-right. Rotation and scaling happen from the origin; flipping happens across the center. Most game objects have a default origin of (0.5, 0.5), the center. Render Texture, Text, and Bitmap Text game objects have a default origin of (0, 0), the top-left. Blitter, Container, and Graphics have a nonconfigurable origin of (0, 0), as they're dimensionless.
+
+`displayOriginX` and `displayOriginY` are the game object's origin in unscaled pixel coordinates:
+
+    (displayOriginX, displayOriginY) == (width, height) * (originX, originY)
+
+They are unrelated to `displayWidth` and `displayHeight`, since they refer to the intrinsic size.
+
+`displayWidth` and `displayHeight` are the game object's scaled dimensions, in pixel coordinates:
 
     (displayWidth, displayHeight) == (width, height) * (scaleX, scaleY)
     
-    (displayOriginX, displayOriginY) == (width, height) * (originX, originY)
-
-For most game objects that have `displayWidth` and `displayHeight` properties, use those properties to get or set a game object's visual size. `displayWidth` is `width * scaleX` and `displayHeight` is `height * scaleY`.
-
-`width` and `height` are a game object's intrinsic or unscaled size. For frame-based objects (Image, Sprite), these are the size of the current texture frame and you shouldn't set them. For others (Container, TileSprite), you can set an intrinsic size this way.
-
-`displayOriginX` is `width * originX` and `displayOriginY` is `height * originY`. They are unrelated to `displayWidth` and `displayHeight`, since they refer to the intrinsic size.
+You can get or set a game object's visual size from these. There's no need to set both `displayWidth` and `scaleX`, etc., because they're both doing the same thing.
 
 Frame-based game objects (Image, Sprite) may change size when switching frames or textures.
 
 When a texture frame has a custom pivot set (usually in the texture atlas), the game object origin is updated automatically when changing frames.
 
-`angle` (degrees, -180 to 180) and `rotation` (radians, -π to π) are the same attribute, in different units. In its initial position, a game object has angle  and rotation 0.
-
-Use `flipX` and `flipY` instead of negative scale values.
+`angle` (degrees, -180 to 180) and `rotation` (radians, -π to π) are the same attribute, in different units. In its initial position, a game object has angle and rotation 0.
 
 Local position and bounds
 -------------------------
