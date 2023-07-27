@@ -2,20 +2,29 @@ Phaser 3 includes [RTree](https://newdocs.phaser.io/docs/3.55.2/Phaser.Structs.R
 
 Nodes are indexed by `{ left, right, top, bottom }` and searched with `{ minX, maxX, minY, maxY }`.
 
-For objects without `{ left, right, top, bottom }`, you can give your own bounding box mapping.
+For objects without `{ left, right, top, bottom }`, you can set a `toBBox()` ("to bounding box") method that gives `{ minX, maxX, minY, maxY }`.
 
 ```js
 // This tree is for game objects.
 const gTree = new Phaser.Structs.RTree();
 
-gTree.toBBox = (g) => g.getBounds();
+// Provide a bounding box.
+gTree.toBBox = (g) => {
+  const { left: minX, right: maxX, top: minY, bottom: maxY } = g.getBounds();
+
+  return { minxX, maxX, minY, maxY };
+}
+
 gTree.load(gameObjects);
+```
 
 ```js
 // This tree is for 2d vectors (points).
 const vTree = new Phaser.Structs.RTree();
 
+// Provide a bounding box.
 vTree.toBBox = ({ x, y }) => ({ minX: x, maxX: x, minY: y, maxY: y });
+
 vTree.load(vectors);
 ```
 
@@ -38,6 +47,11 @@ const cTree = new Phaser.Structs.RTree();
 
 cTree.load(circles);
 
+// Search at position:
+const x = 0;
+const y = 0;
+
 const results = cTree
-  .search({ minX: 0, maxX: 1, minX: 1, max: 1 })
-  .filter(/*…*/);
+  .search({ minX: x, minY: y, maxX: x + 1, maxY: y + 1 })
+  .filter(circle => circle.contains(x, y));
+```
