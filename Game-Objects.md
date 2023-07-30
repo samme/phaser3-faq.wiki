@@ -618,7 +618,7 @@ class MummySprite extends Phaser.GameObjects.Sprite {
     }, this);
   }
 
-  update (systems, time, delta) {
+  update (time, delta) {
     // …
   }
 }
