@@ -7,7 +7,7 @@ Tileset images
 
 Every tilemap layer needs at least one tileset image to render. You assign this with `addTilesetImage()`.
 
-`load.image()` is fine for this, but you can also use `load.spritesheet()` (with the appropriate frame dimensions) if you want to use the tiles for other game objects like sprites. (And if you want `createFromObjects()` to assign texture frames automatically, you must use `load.spritesheet()`.)
+`load.image()` is fine for this, but you can also use `load.spritesheet()` (with the appropriate frame dimensions) if you want to use the the same tileset image as a multiframe texture for other game objects like sprites. (And if you want `createFromObjects()` to assign texture frames automatically, you must use `load.spritesheet()`.)
 
 Object layers
 -------------
