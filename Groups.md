@@ -133,6 +133,8 @@ elfGroup.add(new Elf(this, 0, 0, 'Yves'));
 
 ## Groups as pools
 
+- [Sprite pool with inspector](https://codepen.io/samme/pen/MWEKyZv)
+
 In pooling you create game objects once and then recycle them as needed. **Inactive** game objects (also called **dead** or **unused**) are retrieved and reactivated when needed. **Active** game objects (also called **alive** or **used**) are deactivated when no longer needed. You will usually toggle a game object's visibility at the same time. In Arcade Physics groups, you should toggle `body.enable` as well.
 
 You can use `getFirstAlive(false)` and `getFirstDead(false)` to **select** (not create) existing pool members that are active or inactive, respectively.
