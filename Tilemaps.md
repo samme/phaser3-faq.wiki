@@ -70,6 +70,12 @@ function create() {
 }
 ```
 
+Tilemap from Tiled
+------------------
+
+- [Tiled JSON map](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20json%20map.js)
+- [Tiled multiple tilesets](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
+
 Object layers
 -------------
 
