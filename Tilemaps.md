@@ -18,7 +18,7 @@ The basic procedure is:
 1. Load a tileset image
 2. Load a tileset file, if using one
 3. Create a tilemap object
-4. Assign a tileset image to the tilemap
+4. Assign tileset images to the tilemap
 5. Create a tilemap layer, specifying one or more tilesets for it
 
 Tileset images
@@ -31,50 +31,21 @@ Every tilemap layer needs at least one tileset image to render. You assign this 
 Tilemap from CSV
 ----------------
 
-- [CSV map](https://labs.phaser.io/view.html?src=src/tilemap\csv%20map.js)
+- [CSV map example](https://labs.phaser.io/view.html?src=src/tilemap\csv%20map.js)
 
-A CSV tilemap is a simple grid of tile IDs.
+Since the CSV data is just tile IDs, you need to give the tile dimensions in [add.tilemap()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObjectFactory-tilemap) or [make.tilemap()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObjectCreator-tilemap).
 
-```csv
-0,0,0,0
-0,1,1,0
-0,2,3,0
-```
-
-Load the map and tileset image.
+A CSV map has only one layer, identified as `0`.
 
 ```js
-function preload() {
-  this.load.tilemapCSV('map', 'assets/tilemaps/csv/catastrophi_level2.csv');
-  this.load.image('tiles', 'assets/tilemaps/tiles/catastrophi_tiles_16.png');
-}
-```
-
-Create the tilemap from the CSV map key. Since the CSV data is just tile IDs, you need to give the tile dimensions that match the tileset image.
-
-```js
-function create() {
-  const map = this.make.tilemap({ key: 'map', tileWidth: 16, tileHeight: 16 });
-  // …
-}
-```
-
-Add the tileset image to the map and create a tilemap layer. A CSV map has only one layer data, at index `0`.
-
-```js
-function create() {
-  // …
-  const tileset = map.addTilesetImage('tiles');
-
-  const layer = map.createLayer(0, tileset);
-}
+map.createLayer(0, tileset);
 ```
 
 Tilemap from Tiled
 ------------------
 
-- [Tiled JSON map](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20json%20map.js)
-- [Tiled multiple tilesets](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
+- [Tiled JSON map example](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20json%20map.js)
+- [Tiled multiple tilesets example](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
 - [Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6): **Building a Map in Tiled**
 
 In Tiled,
