@@ -76,6 +76,14 @@ Tilemap from Tiled
 - [Tiled JSON map](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20json%20map.js)
 - [Tiled multiple tilesets](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
 
+In Tiled,
+
+- Create a map. Choose **uncompressed** data format.
+- [Export as JSON](https://doc.mapeditor.org/en/latest/manual/preferences/#export-options)
+  - Embed tilesets
+  - Detach templates
+  - Resolve object types and properties
+
 Object layers
 -------------
 
