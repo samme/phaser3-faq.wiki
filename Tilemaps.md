@@ -75,6 +75,7 @@ Tilemap from Tiled
 
 - [Tiled JSON map](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20json%20map.js)
 - [Tiled multiple tilesets](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
+- [Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6): **Building a Map in Tiled**
 
 In Tiled,
 
