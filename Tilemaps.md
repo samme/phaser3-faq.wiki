@@ -7,7 +7,7 @@ Summary
 
 - Tilemap file: a [Tiled JSON](https://doc.mapeditor.org/en/latest/reference/json-map-format/) or CSV file
 - Tilemap:
-  - Layer data: a 2-dimensional array (grid) of tiles, identified by index or name
+  - Layer data: a 2-dimensional array (grid) of tiles
     - Tile: a tile placed on a map layer
   - Tileset: a mapping of tile IDs onto a tileset image
   - Object layer: a nonrenderable layer with object data, created in Tiled
@@ -16,7 +16,7 @@ Summary
 The basic procedure is:
 
 1. Load a tileset image
-2. Load a tileset file, if using one
+2. Load a tilemap file, if using one
 3. Create a tilemap object
 4. Assign tileset images to the tilemap
 5. Create a tilemap layer, specifying one or more tilesets for it
