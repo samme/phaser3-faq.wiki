@@ -2,6 +2,17 @@
 - [Modular Game Worlds in Phaser 3 — Dynamic Platformer](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-2-dynamic-platformer-3d68e73d494a)
 - [Modular Game Worlds in Phaser 3 — Procedural Dungeon](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-3-procedural-dungeon-3bc19b841cd)
 
+Summary
+-------
+
+- Tilemap file: a [Tiled JSON](https://doc.mapeditor.org/en/latest/reference/json-map-format/) or CSV file
+- Tilemap:
+  - Layer data: a 2-dimensional array (grid) of tiles
+    - Tile: a tile placed on a map layer
+  - Tileset: a mapping of tile IDs onto a tileset image
+  - Object layer: a nonrenderable layer with object data, created in Tiled
+- Tilemap layer: a game object on the scene display list, rendering one map layer data
+
 Tileset images
 --------------
 
