@@ -28,25 +28,22 @@ Every tilemap layer needs at least one tileset image to render. You assign this 
 
 `load.image()` is fine for this, but you can also use `load.spritesheet()` (with the appropriate frame dimensions) if you want to use the tileset image as a multiframe texture for other game objects like sprites.
 
+Tilemap from array
+------------------
+
+- [Create from array example](https://labs.phaser.io/edit.html?src=src\tilemap\create%20from%20array.js)
+
 Tilemap from CSV
 ----------------
 
 - [CSV map example](https://labs.phaser.io/view.html?src=src/tilemap\csv%20map.js)
-
-Since the CSV data is just tile IDs, you need to give the tile dimensions in [add.tilemap()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObjectFactory-tilemap) or [make.tilemap()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObjectCreator-tilemap).
-
-A CSV map has only one layer, identified as `0`.
-
-```js
-map.createLayer(0, tileset);
-```
 
 Tilemap from Tiled
 ------------------
 
 - [Tiled JSON map example](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20json%20map.js)
 - [Tiled multiple tilesets example](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
-- [Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6): **Building a Map in Tiled**
+- [Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6): **Building a Map in Tiled** etc.
 
 In Tiled,
 
