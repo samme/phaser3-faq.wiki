@@ -5,14 +5,6 @@
 Summary
 -------
 
-- Tilemap file: a [Tiled JSON](https://doc.mapeditor.org/en/latest/reference/json-map-format/) or CSV file
-- Tilemap:
-  - Layer data: a 2-dimensional array (grid) of tiles
-    - Tile: a tile placed on a map layer
-  - Tileset: a mapping of tile IDs onto a tileset image
-  - Object layer: a nonrenderable layer with object data, created in Tiled
-- Tilemap layer: a game object on the scene display list, rendering one map layer data
-
 The basic procedure is:
 
 1. Load a tileset image
@@ -57,6 +49,8 @@ In Tiled,
   - Embed tilesets
   - Detach templates
   - Resolve object types and properties
+
+- [Load tileset images from Tiled JSON](https://codepen.io/samme/pen/ZEvdzMe)
 
 Object layers
 -------------
