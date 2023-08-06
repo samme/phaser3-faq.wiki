@@ -28,6 +28,11 @@ Every tilemap layer needs at least one tileset image to render. You assign this 
 
 `load.image()` is fine for this, but you can also use `load.spritesheet()` (with the appropriate frame dimensions) if you want to use the tileset image as a multiframe texture for other game objects like sprites.
 
+Empty tilemap
+-------------
+
+- [Creating blank layers example](https://labs.phaser.io/edit.html?src=src\tilemap\creating%20blank%20layers.js)
+
 Tilemap from array
 ------------------
 
