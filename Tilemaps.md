@@ -16,9 +16,11 @@ The basic procedure is:
 Tileset images
 --------------
 
-Every tilemap layer needs at least one tileset image to render. You assign this to the map with `addTilesetImage()`.
+Every tilemap layer needs at least one tileset image to render. You assign this to the map with [addTilesetImage()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tilemaps.Tilemap-addTilesetImage).
 
-`load.image()` is fine for this, but you can also use `load.spritesheet()` (with the appropriate frame dimensions) if you want to use the tileset image as a multiframe texture for other game objects like sprites.
+[load.image()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-image) is fine for this, but you can also use [load.spritesheet()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-spritesheet) (with the appropriate frame dimensions) if you want to [use the tileset image as a multiframe texture for other game objects like sprites](https://codepen.io/samme/pen/abBpoee).
+
+If you get any errors loading images, fix those first before creating the tilemap.
 
 Empty tilemap
 -------------
@@ -42,13 +44,19 @@ Tilemap from Tiled
 - [Tiled multiple tilesets example](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
 - [Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6): **Building a Map in Tiled** etc.
 
-In Tiled,
+The Tiled JSON map already has the tile and map dimensions, so you usually don't override those. Just give the map key that you loaded:
 
-- Create a map. Choose **uncompressed** data format.
-- [Export as JSON](https://doc.mapeditor.org/en/latest/manual/preferences/#export-options)
-  - Embed tilesets
-  - Detach templates
-  - Resolve object types and properties
+```js
+const tilemap = this.add.tilemap('map');
+```
+
+If you've forgotten the tile layer or tileset names, they're all in there:
+
+```js
+console.log('tile layer', tilemap.layers);
+
+console.log('tilesets', tilemap.tilesets);
+```
 
 - [Load tileset images from Tiled JSON](https://codepen.io/samme/pen/ZEvdzMe)
 
