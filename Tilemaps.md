@@ -53,8 +53,7 @@ const tilemap = this.add.tilemap('map');
 If you've forgotten the tile layer or tileset names, they're all in there:
 
 ```js
-console.log('tile layer', tilemap.layers);
-
+console.log('tile layers', tilemap.layers);
 console.log('tilesets', tilemap.tilesets);
 ```
 
