@@ -48,17 +48,33 @@ Tilemap from Tiled
 - [Tiled multiple tilesets example](https://labs.phaser.io/view.html?src=src/tilemap\tiled%20%20multi%20tileset.js)
 - [Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6): **Building a Map in Tiled** etc.
 
-The Tiled JSON map already has the tile and map dimensions, so you usually don't override those. Just give the map key that you loaded:
+Create the tilemap from the loaded map data:
 
 ```js
 const tilemap = this.add.tilemap('map');
 ```
 
-If you've forgotten the tile layer or tileset names, they're all in there:
+If you've forgotten the tile layer or tileset names, you can find them there:
 
 ```js
 console.log('tile layers', tilemap.layers);
 console.log('tilesets', tilemap.tilesets);
+```
+
+Link the texture to the tileset and then create tile layers:
+
+```js
+const tileset = tilemap.addTilesetImage('tilesetName', 'tilesetTextureKey');
+
+const tileLayer = tilemap.createLayer('tileLayerName', tileset);
+```
+
+The lazy way to create tilemap layers:
+
+```js
+for (const { name } of map.layers) {
+  map.createLayer(name, tilemap.tilesets);
+}
 ```
 
 - [Load tileset images from Tiled JSON](https://codepen.io/samme/pen/ZEvdzMe)
