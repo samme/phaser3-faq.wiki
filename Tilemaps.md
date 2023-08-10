@@ -79,6 +79,11 @@ for (const { name } of map.layers) {
 
 - [Load tileset images from Tiled JSON](https://codepen.io/samme/pen/ZEvdzMe)
 
+Collisions with Arcade Physics
+------------------------------
+
+
+
 Object layers
 -------------
 
