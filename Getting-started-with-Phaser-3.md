@@ -126,12 +126,14 @@ You'll probably have to customize the entry point imports for each Phaser versio
 Some bundler matters:
 
 - Parcel, Vite, and Webpack also bundle static assets, so you have to import them in your Phaser code.
+- Vite and Webpack convert very small assets to data URIs, and these won't work in Phaser. Turn off this feature.
 
 You can find project templates on GitHub.
 
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
 - [parcel-plugin-static-files-copy](https://github.com/elwin013/parcel-plugin-static-files-copy)
 - [vite Build Options: build.assetsInlineLimit](https://vitejs.dev/config/build-options.html#build-assetsinlinelimit)
+- [webpack: Asset Modules](https://webpack.js.org/guides/asset-modules/) — turn off inline assets
 
 ### Typescript
 
