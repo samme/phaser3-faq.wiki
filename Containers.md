@@ -6,13 +6,13 @@ When you add a child game object to a container, the child's `x` and `y` values 
 
 You can convert world coordinates into the container's coordinate space with its `pointToContainer()` method.
 
-Containers are dimensionless, but you can give them an artificial size:
+Containers are dimensionless, but you can give them an artificial size for pointer input, physics, and camera culling:
 
 ```js
 container.setSize(100, 50);
 ```
 
-These `width` and `height` values and the container's origin (0.5, 0.5) are used for input, physics, and camera culling only. They don't influence child positioning at all. The `width` and `height` are initially zero.
+For these purposes the container is treated like a rectangle with dimensions `width` and `height` and origin (0.5, 0.5). These dimensions don't influence child positioning at all. The `width` and `height` are initially zero.
 
 You can calculate a container's bounds, the smallest rectangle containing all of its children:
 
@@ -75,9 +75,9 @@ If you need to manage only alpha, blend modes, depth, masks, or visibility toget
 
 If you need to translate (shift) a bunch of same-texture images, a blitter can be used instead.
 
-You can scale, shift, and rotate one particle emitter without using a container at all.
+You can scale, shift, and rotate a particle emitter without using a container at all.
 
-For a scrolling/zooming "window", an extra camera may be a better choice.
+For a scrolling/zooming "window", [an extra camera](https://codepen.io/samme/pen/eYQompY) may be a better choice.
 
 
 
