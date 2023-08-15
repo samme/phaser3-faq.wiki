@@ -105,3 +105,12 @@ Collision shapes
 ----------------
 
 - [tilemap/collision/matter detect collision with tile](https://labs.phaser.io/edit.html?src=src/tilemap/collision/matter%20detect%20collision%20with%20tile.js)
+
+Performance
+-----------
+
+- Reduce the number of visible layers
+- Reduce the number of visible tiles in the viewport (e.g., don't zoom out)
+- Reduce the number of cameras
+
+For small static maps, you can draw map layers onto a Render Texture (maybe 4096 × 4096 at largest) and then hide or destroy the originals.
