@@ -17,7 +17,9 @@ The game is available on all scenes as `this.game` and is passed as an argument 
 Configuration
 -------------
 
-There are a lot of [config options](https://photonstorm.github.io/phaser3-docs/Phaser.Types.Core.html#.GameConfig), and you can read about all of them. For historical reasons, some config values can be set in two places: e.g., `width` and `height` are the same as `scale.width` and `scale.height`.
+- [Game config examples](https://labs.phaser.io/index.html?dir=game%20config/&q=)
+
+There are a lot of [config options](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Core.GameConfig), and you can read about all of them. For historical reasons, some config values can be set in two places: e.g., `width` and `height` are the same as `scale.width` and `scale.height`.
 
 For most cases, you should add scenes and any plugins directly to the game config, as that's the simplest method.
 
@@ -33,11 +35,11 @@ new Phaser.Game({
   callbacks: {
     preBoot: function (game) {
       // Config (including defaults) has been created
-      console.log(game.config);
+      console.log('config' game.config);
     },
     postBoot: function (game) {
       // Game canvas has been created
-      console.log(game.canvas);
+      console.log('canvas', game.canvas);
     }
   }
 });
@@ -62,7 +64,7 @@ The default rendering settings are `antialias: true`, `antialiasGL: true`, and `
 Events
 ------
 
-[Game events](https://newdocs.phaser.io/docs/3.55.2/Phaser.Core.Events) are emitted from the game's `events`.
+[Game events](https://newdocs.phaser.io/docs/3.60.0/Phaser.Core.Events) are emitted from the game's `events`.
 
 `FOCUS` and `BLUR` happen when the game window or frame gains or loses focus by the user's mouse clicks or key presses.
 
@@ -73,7 +75,7 @@ You can emit and listen to your own events on this emitter as long you avoid Pha
 Registry
 --------
 
-There's no way to pass data directly through the game config, but you can do it in a callback:
+There's no way to pass registry data directly through the game config, but you can do it in a callback:
 
 ```js
 new Phaser.Game({
