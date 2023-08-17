@@ -130,9 +130,9 @@ You'll probably have to customize the entry point imports for each Phaser versio
 Some bundler matters:
 
 - Parcel, Vite, and Webpack also bundle static assets, so you have to import them in your Phaser code. The imported value is the URL of the bundled asset, which you'll use in Phaser's load methods. You may be able to find a bundler plugin or build script that copies static assets without bundling them, if you prefer that.
-- Vite and Webpack convert very small assets to [data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs), and these can't be loaded in Phaser. Turn off this feature.
+- Vite and Webpack convert very small static assets to [data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs), and these can't be loaded in Phaser. Turn off this feature.
 - Parcel and Vite output URLs from the base `/`. This is fine if you're publishing to the root of a domain, but if you're publishing to a subdirectory (such as on [itch.io](https://itch.io/games)), the links will break. Set the base URL to `./` instead.
-- Some bundler dev servers act like a "single-page app" by serving the main page (usually `index.html`) instead of 404 Not Found. This is extremely confusing for game development because you'll get errors parsing JSON, creating textures, or creating audio buffers instead of proper network errors.
+- Some bundler web servers act like a "single-page app" by serving the main page (usually `index.html`) instead of [404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404) for any URL with no matching resource. This is extremely confusing for game development because you'll get errors processing bad assets instead of proper network errors.
 
 You can find project templates on GitHub.
 
