@@ -107,11 +107,15 @@ new Phaser.Game(/*…*/);
 
 You may want to stay within a minor version, e.g.,
 
-    npm install phaser@~3.55
+    npm install phaser@~3.60
 
 For beta testing:
 
     npm install phaser@beta
+
+Beta releases are uncommon. You can check
+
+    npm show phaser dist-tags
 
 ### Custom builds
 
