@@ -61,7 +61,7 @@ I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g.,
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.js" crossorigin></script>
 ```
 
-You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/phaser?path=dist) directory, and you can switch Phaser versions in the dropdown menu. [Plugins](https://www.jsdelivr.com/package/npm/phaser?path=plugins) and [types](https://www.jsdelivr.com/package/npm/phaser?path=types) are also in there.
+You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/phaser?path=dist) directory, and you can switch Phaser versions in the dropdown menu. Phaser 3 [plugins](https://www.jsdelivr.com/package/npm/phaser?path=plugins) and [types](https://www.jsdelivr.com/package/npm/phaser?path=types) are also in there.
 
 ### Autocomplete, Intellisense, suggestions
 
@@ -116,6 +116,12 @@ For beta testing:
 Beta releases are uncommon. You can check
 
     npm show phaser dist-tags
+
+You can install from the development branch:
+
+    npm install photonstorm/phaser#COMMIT
+
+Then either build Phaser yourself or alias it to `src/phaser.js` for your bundler.
 
 ### Custom builds
 
