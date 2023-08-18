@@ -63,6 +63,12 @@ I use [Phaser 3 on jsDelivr](https://www.jsdelivr.com/package/npm/phaser), e.g.,
 
 You can choose any script in the [dist](https://www.jsdelivr.com/package/npm/phaser?path=dist) directory, and you can switch Phaser versions in the dropdown menu. Phaser 3 [plugins](https://www.jsdelivr.com/package/npm/phaser?path=plugins) and [types](https://www.jsdelivr.com/package/npm/phaser?path=types) are also in there.
 
+### Source code
+
+You don't need to download all of Phaser 3's source code (usually a zip file) unless you want to build it yourself.
+
+If you do have the source code, you can use the script file at `dist/phaser.js` inside.
+
 ### Autocomplete, Intellisense, suggestions
 
 If you've installed Phaser with npm then VS Code should find Phaser's type declarations automatically.
@@ -155,7 +161,7 @@ You can find project templates on GitHub.
 #### Webpack
 
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
-- [webpack: Asset Modules](https://webpack.js.org/guides/asset-modules/) — turn off inline assets
+- [webpack: Asset Modules](https://webpack.js.org/guides/asset-modules/) — use [resource assets](https://webpack.js.org/guides/asset-modules/#resource-assets) instead of [inline assets](https://webpack.js.org/guides/asset-modules/#inlining-assets) or [general assets](https://webpack.js.org/guides/asset-modules/#general-asset-type) (v5); or use [file-loader](https://v4.webpack.js.org/loaders/file-loader/) instead of [url-loader](https://v4.webpack.js.org/loaders/url-loader/).
 
 ### Typescript
 
