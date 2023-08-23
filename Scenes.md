@@ -368,6 +368,14 @@ if (this.scene.isSleeping('target') {
 
 If the target scene is paused, `switch()` will restart it, not resume it.
 
+### launch()
+
+`launch()` starts or restarts the target scene. It never resumes or wakes — cf. `run()`.
+
+### run()
+
+`run()` resumes the target scene if paused; wakes it if sleeping; restarts it if running; and starts it otherwise.
+
 ## Problems restarting a scene
 
 Some common causes:
