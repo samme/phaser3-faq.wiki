@@ -503,13 +503,15 @@ Events
 
 Game objects emit events directly.
 
-Each game object emits `ADDED_TO_SCENE`, `REMOVED_FROM_SCENE`, and `DESTROY`. `ADDED_TO_SCENE` and `REMOVED_FROM_SCENE` are fired for any display list, e.g., containers. Only `DESTROY` happens only once.
+Each game object emits [ADDED_TO_SCENE](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.ADDED_TO_SCENE), [REMOVED_FROM_SCENE](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.REMOVED_FROM_SCENE), and [DESTROY](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.DESTROY). `ADDED_TO_SCENE` and `REMOVED_FROM_SCENE` are fired when adding to or removing from any display list, e.g., containers. Only `DESTROY` happens only once.
 
-Animatable game objects (e.g. Sprite) also emit animation events.
+Animatable game objects (e.g. Sprite) also emit [animation events](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.Events).
 
 Interactive game objects also emit interaction events.
 
 Video game objects also emit playback events.
+
+Game objects with a data store also emit [data events](https://newdocs.phaser.io/docs/3.60.0/Phaser.Data.Events).
 
 Creation patterns
 -----------------
