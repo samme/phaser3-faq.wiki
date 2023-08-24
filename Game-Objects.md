@@ -559,7 +559,7 @@ Extending game objects
 
 Most beginners shouldn't extend game object classes yet.
 
-Choose a class to extend and call `super()` with all required arguments. Don't extend `Phaser.GameObjects.GameObject` by itself, as it lacks any rendering.
+Choose a class to extend and call `super()` with all required arguments. Don't extend `Phaser.GameObjects.GameObject` by itself.
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
@@ -596,6 +596,8 @@ class MummySprite extends Phaser.GameObjects.Sprite {
   }
 }
 ```
+
+If you override the class's `destroy()` method, call the superclass method also. Or consider using the [DESTROY](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.DESTROY) event instead.
 
 Otherwise your game object may freeze.
 
