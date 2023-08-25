@@ -587,7 +587,7 @@ or add it from the class:
 this.scene.add.existing(this);
 ```
 
-If you override the class's `preUpdate()` method, call the superclass method as well:
+If you override the class's `preUpdate()` method, call the superclass method as well. Otherwise the game object may freeze.
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
@@ -600,8 +600,6 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 ```
 
 If you override the class's `destroy()` method, call the superclass method also. Or consider using the [DESTROY](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.DESTROY) event instead.
-
-Otherwise your game object may freeze.
 
 A game object's `update()` method isn't called automatically. You can
 
