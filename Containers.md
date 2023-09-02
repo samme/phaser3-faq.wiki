@@ -53,7 +53,7 @@ When containers are given `exclusive = false`, a game object can be added to sev
 Input
 -----
 
-As containers are dimensionless, you should pass a hit area or call `setSize()` first.
+As containers are dimensionless, you should pass a hit area or call [setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-getBounds) first.
 
 Without `setSize()` (the default), the container is treated as a point. The hit area's (x, y) is placed on the container's (x, y).
 
@@ -67,7 +67,7 @@ Containers and children can be masked, but the mask source (game object) must be
 Physics
 -------
 
-You can add a physics body to a container. You should call the container's `setSize()` first or use `setBodySize()` after.
+You can add a physics body to a container. You should call the container's [setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-getBounds) first or use [body.setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Physics.Arcade.Body-setSize) after.
 
 Container children can also have physics bodies.
 
