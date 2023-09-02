@@ -8,7 +8,7 @@ You can convert world coordinates into the container's coordinate space with its
 
 When you add a child game object to a container, the child is removed from any display list it belongs to (unless the container is not [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive)) and added to the container's own display list.
 
-If you remove a game object from a container, it's moved to the scene display list, so it will still be visible. If you want to remove it from the scene without destroying it, do instead
+If you remove a game object from a container, it's moved to the scene display list, so it will still be visible. If you want to remove it from the scene without destroying it, do also
 
 ```js
 gameObject.removeFromDisplayList().removeFromUpdateList();
