@@ -55,14 +55,14 @@ Input
 
 As containers are dimensionless, you should pass a hit area or call `setSize()` first.
 
-Without `setSize()` (the default), the hit area's (x, y) is placed on the container's (x, y).
+Without `setSize()` (the default), the container is treated as a point. The hit area's (x, y) is placed on the container's (x, y).
 
-With `setSize()`, the hit area's (x, y) is placed on the top-left of a (width, height) rectangle centered on the container's (x, y).
+With `setSize()`, the container is treated as a rectangle with origin (0.5, 0.5). The hit area's (x, y) is placed on the top-left of the rectangle, i.e., the container's (x - 0.5 * width, y - 0.5 * height).
 
 Masks
 -----
 
-Containers and children can be masked, but the mask source (game object) must be outside any container.
+Containers and children can be masked, but the mask source (game object) must be outside any container. (The mask will still apply, but it will appear in the wrong place.)
 
 Physics
 -------
