@@ -53,7 +53,7 @@ When containers are given `exclusive = false`, a game object can be added to sev
 Input
 -----
 
-As containers are dimensionless, you should pass a hit area or call [setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-getBounds) first.
+As containers are dimensionless, you should [pass a hit area](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-setInteractive) or call [setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-getBounds) first.
 
 Without `setSize()` (the default), the container is treated as a point. The hit area's (x, y) is placed on the container's (x, y).
 
