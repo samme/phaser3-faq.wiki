@@ -626,6 +626,26 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 }
 ```
 
+Classes containing game objects
+-------------------------------
+
+Some authors prefer making pure entity classes that hold a game object instead of extending a game object class.
+
+```js
+class Mummy {
+  constructor (scene, x, y) {
+    this.sprite = scene.add.sprite(x, y, 'mummy');
+    
+    // You may need to reach the parent object from the sprite, e.g., from within a callback.
+    this.sprite.setData('parent', this);
+  }
+  
+  onSpriteDestroyed (sprite) {
+    this.sprite = null;
+  }
+}
+```
+
 Problems
 --------
 
