@@ -18,7 +18,7 @@ Some browsers give a console error when playing a locked sound fails, and some d
 Sound modes
 -----------
 
-Phaser 3 uses [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), [the audio element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) (“HTML5 Audio”), or no audio, depending on the device support (which you can find in `game.device.audio`). Most devices support Web Audio. Detuning and panning effects are in Web Audio only. Web Audio may have lower latency.
+Phaser 3 uses [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), [the audio element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) (“HTML5 Audio”), or no audio, depending on the device support (which you can find in `game.device.audio`). [Most devices support Web Audio](https://caniuse.com/audio-api). Detuning and panning effects are in Web Audio only. Web Audio may have lower latency.
 
 You can disable Web Audio with
 
@@ -65,13 +65,12 @@ It can be convenient to [create a second sound manager](https://codepen.io/samme
 new Phaser.Game({
   callbacks: {
     preBoot: function (game) {
+      // Use `this.game.music` in a scene.
       game.music = Phaser.Sound.SoundManagerCreator.create(game);
     }
   }
 });
 ```
-
-Then in a scene you use `this.game.music` instead of `this.sound`.
 
 Sounds
 ------
@@ -98,7 +97,7 @@ kapowSound1.pause();
 kapowSound1.resume();
 ```
 
-If you call a sound's `play()` method again, it will restart. If you want to play multiple sounds at once from the same source, add multiple sounds (remember these are like tracks):
+If you call a sound's `play()` method again, it will restart. (Remember, these are like audio tracks.) If you want to play multiple sounds at once from the same source, add multiple sounds:
 
 ```js
 const kapowSound2 = this.sound.add('kapow');
