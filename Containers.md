@@ -14,8 +14,6 @@ If you remove a game object from a container, it's moved to the scene display li
 gameObject.removeFromDisplayList().removeFromUpdateList();
 ```
 
-Since containers render their entire display list at once, you can't mix depths of child game objects in different containers.
-
 Containers are dimensionless, but you can give them an artificial size for pointer input, physics, and camera culling:
 
 ```js
@@ -28,6 +26,21 @@ You can calculate a container's bounds, the smallest rectangle containing all of
 
 ```js
 const { left, right, top, bottom, width, height } = container.getBounds();
+```
+
+Depth
+-----
+
+Since containers render their entire display list at once, you can't mix depths of child game objects in different containers.
+
+```
+Display List (0)
+├ Container (1)
+│ ├ Sprite (2)
+│ └ Sprite (3)
+└ Container (4)
+  ├ Sprite (5)
+  └ Sprite (6)
 ```
 
 Updates
