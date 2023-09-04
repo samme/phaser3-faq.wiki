@@ -122,10 +122,25 @@ The Display List
 
 Any game object that can be displayed is on the scene display list either at the root level or as a descendant of a Container or Layer. A game object's [displayList](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-displayList) holds the display list or Layer it belongs to and its [parentContainer](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-parentContainer) holds the Container it belongs to, if the Container is [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive).
 
+You can print the contents of the display list:
+
+```js
+// Make sure the browser console is open.
+console.table(
+  this.sys.displayList.getChildren().map(o => Phaser.Utils.Objects.Pick(o, ['name', 'type', 'x', 'y', 'depth']))
+);
+```
+
+If you want to see the results of depth sorting, wrap this in
+
+```js
+this.events.once('render', () => {/* … */});
+```
+
 Textures
 --------
 
-Textured game objects hold a texture and texture frame:
+Certain game objects hold a texture and texture frame:
 
 ```js
 const sprite = this.add.sprite(0, 0, 'mummy', 1);
@@ -136,7 +151,7 @@ console.log(sprite.frame.name); // → 1
 
 The `texture` argument (`'mummy'`) is the key (name) of the texture to load into the sprite when creating it. It has no other significance.
 
-Textured game objects can't be created without a texture. Instead they will receive the "default" texture (32 × 32 transparent):
+These game objects can't be created without a texture. Instead they will receive the "default" texture and frame (32 × 32 transparent):
 
 ```js
 const sprite = this.add.sprite(0, 0);
@@ -194,7 +209,7 @@ They are unrelated to `displayWidth` and `displayHeight`, since they refer to th
 
     (displayWidth, displayHeight) == (width, height) * (scaleX, scaleY)
     
-You can get or set a game object's visual size from these. There's no need to set both `displayWidth` and `scaleX`, etc., because they're both doing the same thing.
+You can get or set a game object's visual size from these. There's no need to set both `displayWidth` and `scaleX` or `displayHeight` and `scaleY`, because both properties are doing the same thing.
 
 Frame-based game objects (Image, Sprite) may change size when switching frames or textures.
 
