@@ -59,6 +59,39 @@ function create() {
 }
 ```
 
+## Scene stuff
+
+Scenes have their own systems (bolded in the table below) as well as references to some global systems.
+
+The scene systems can be [mapped onto different property names](https://labs.phaser.io/edit.html?src=src\scenes\scene%20injection%20map.js) if you like.
+
+| Scene        | Systems           | Notes                         |
+| ------------ | ----------------- | ----------------------------- |
+| **add**      | sys.add           |                               |
+| anims        | sys.anims         |
+| cache        | sys.cache         |
+| **cameras**  | sys.cameras       |
+| **children** | sys.displayList   |
+| **data**     | sys.data          |                               |
+| **events**   | sys.events        | Different from `game.events`. |
+| facebook     | sys.facebook      |
+| game         | sys.game          |
+| **input**    | sys.input         |
+| **lights**   | sys.lights        |
+| **load**     | sys.load          |
+| **make**     | sys.make          |
+| **matter**   | sys.matterPhysics |
+| **physics**  | sys.arcadePhysics |
+| plugins      | sys.plugins       |
+| registry     | sys.registry      |
+| renderer     | sys.renderer      |
+| scale        | sys.scale         |
+| **scene**    | sys.scenePlugin   |
+| sound        | sys.sound         |
+| textures     | sys.textures      |
+| **time**     | sys.time          |
+| **tweens**   | sys.tweens        |
+
 ## Creating scenes
 
 Scenes can be created from a class or a config object. They're added to the game through the [Scene Manager](https://newdocs.phaser.io/docs/3.60.0/Phaser.Scenes.SceneManager). This can be done through the game config, the `add()` methods, or (rarely) [load.scene()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-scene).
