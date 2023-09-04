@@ -32,7 +32,7 @@ The scene keeps a **display list** for rendering game objects and an **update li
 And some quasi-game objects:
 
 - [Bobs](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Bob) are managed by a [Blitter](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Blitter)
-- [Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Light) (but not [Point Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.PointLight) are managed by the [Lights Manager](https://newdocs.phaser.io/docs/3.54.0/Phaser.GameObjects.LightsManager)
+- [Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Light) (but not [Point Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.PointLight)) are managed by the [Lights Manager](https://newdocs.phaser.io/docs/3.54.0/Phaser.GameObjects.LightsManager)
 
 Strategy
 --------
@@ -116,6 +116,11 @@ sprite.destroy();
 Destroyed game objects can't be reused. You can detect a destroyed game object by `gameObject.scene === undefined`. (It has `active === false` and `visible === false` as well.)
 
 All game objects are destroyed when the scene is stopped, so you don't need to do that yourself.
+
+The Display List
+----------------
+
+Any game object that can be displayed is on the scene display list either at the root level or as a descendant of a Container or Layer. A game object's [displayList](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-displayList) holds the display list or Layer it belongs to and its [parentContainer](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-parentContainer) holds the Container it belongs to, if the Container is [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive).
 
 Textures
 --------
