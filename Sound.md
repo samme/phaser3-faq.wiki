@@ -31,7 +31,7 @@ or disable all audio with
 Sound sources
 -------------
 
-See details in [Media container formats](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers) and [Web audio codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Audio_codecs). If you're publishing a game you should probably support more than one audio format.
+See details in [Media container formats](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers) and [Web audio codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Audio_codecs). If you're publishing a game you should probably support at least [MP3](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers#mpegmpeg-2). 
 
 When loading audio, Phaser matches the media type (inferred from the URL or given by you) with the device's support for that type. If there's no match, **nothing** is downloaded and if you try to create or play a sound with that key it will fail with an error.
 
@@ -48,9 +48,7 @@ If you want to play simultaneous sounds from the same source in HTML5 Audio mode
 
     this.load.audio('laser', 'laser.mpg', { instances: 4 });
 
-In Web Audio mode, the audio cache (`game.cache.audio`) stores [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer). In HTML5 Audio mode, it stores arrays of [audio element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement) (one per instance).
-
-- [audiosprite](https://github.com/tonistiigi/audiosprite) makes audio sprite files for loading in Phaser
+In Web Audio mode, the audio cache (`game.cache.audio`) stores [AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer). In HTML5 Audio mode, it stores arrays of [audio element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement) (one per instance). You don't use these sources directly; instead you play them through the sound manager.
 
 Sound manager
 -------------
@@ -119,6 +117,8 @@ You can work on sounds in the manager even without a direct reference: `get()`, 
 
 Audio sprites and markers
 -------------------------
+
+[audiosprite](https://github.com/tonistiigi/audiosprite) makes audio sprite files for loading in Phaser.
 
 For audio sprites you use `load.audioSprite()` and then `sound.playAudioSprite()` or `sound.addAudioSprite()`.
 
