@@ -10,9 +10,9 @@ new Phaser.Game({
 });
 ```
 
-It's not necessary (for Phaser's sake) to wait for [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event) or [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) before creating the game. But if you have external stylesheets or images that affect page layout and you're using the Scale Manager, you may need to use the window load event.
+It's not necessary (for Phaser's sake) to wait for [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event) or [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event) before creating the game. But if you have external stylesheets or images that affect page layout and you're using the Scale Manager, you may need to use [window.onload](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event).
 
-The game is available on all scenes as `this.game` and is passed as an argument to relevant callbacks and event listeners.
+The game is available on all scenes as `this.game` and is passed as an argument to relevant callbacks and event listeners, so you usually don't need to save a reference to the game unless you need to reach it from outside Phaser.
 
 Configuration
 -------------
@@ -34,11 +34,11 @@ new Phaser.Game({
   // …
   callbacks: {
     preBoot: function (game) {
-      // Config (including defaults) has been created
+      // Config (including defaults) has been created.
       console.log('config' game.config);
     },
     postBoot: function (game) {
-      // Game canvas has been created
+      // Game canvas has been created.
       console.log('canvas', game.canvas);
     }
   }
@@ -56,6 +56,8 @@ try {
   alert('This game requires WebGL.');
 }
 ```
+
+Lights, shaders, sprite effects, tints, and certain game objects (Mesh, Rope) are WebGL-only features. [Extra blend modes](https://newdocs.phaser.io/docs/3.60.0/Phaser.BlendModes) are in Canvas 2d only.
 
 The default rendering settings are `antialias: true`, `antialiasGL: true`, and `roundPixels: false`.
 
