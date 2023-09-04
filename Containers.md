@@ -31,7 +31,9 @@ const { left, right, top, bottom, width, height } = container.getBounds();
 Depth
 -----
 
-Since containers render their entire display list at once, you can't mix depths of child game objects in different containers.
+Game objects within a container aren't sorted by [depth](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Components.Depth-depth), so setting that will have no effect. Instead you use the container methods like [bringToTop](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-bringToTop), [sendToBack](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-sendToBack), and [moveTo](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-moveTo) to reorder the children.
+
+Since containers render their children all at once, you can't mix depths of child game objects in different containers.
 
 ```
 Display List (0)
