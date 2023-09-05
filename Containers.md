@@ -4,11 +4,13 @@ Containers are display containers for other game objects.
 
 When you add a child game object to a container, the child's `x` and `y` values don't change, but they become local coordinates, relative to the container's position. At render time the child is transformed into the container's space and drawn there. The local coordinates (0, 0) map onto the container's own `x` and `y`.
 
-You can convert world coordinates into the container's coordinate space with its `pointToContainer()` method.
+For display purposes, a container is a point, not a box. The local position (0, 0) is the transform origin for the children. You can treat (0, 0) as the "center" or "top-left" of the container by how you position the children, depending on the effect you want.
 
-When you add a child game object to a container, the child is removed from any display list it belongs to (unless the container is not [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive)) and added to the container's own display list. The child's [parentContainer](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-parentContainer) property holds the container.
+You can convert world coordinates into the container's coordinate space with its [pointToContainer()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-pointToContainer) method.
 
-If you remove a game object from a container, it's moved to the scene display list, so it will still be visible. If you want to remove it from the scene without destroying it, do also
+When you add a child game object to a container, the child is removed from any display list it belongs to (unless the container is not [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive)) and added to the container's own [list](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-list). The child's [parentContainer](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-parentContainer) property holds the container.
+
+If you remove a game object from a container, it's moved to the scene display list, so it will still be visible. If you want to remove the game object from the scene without destroying it, do also
 
 ```js
 gameObject.removeFromDisplayList().removeFromUpdateList();
@@ -20,7 +22,7 @@ Containers are dimensionless, but you can give them an artificial size for point
 container.setSize(100, 50);
 ```
 
-For these purposes the container is treated like a rectangle with dimensions `width` and `height` and origin (0.5, 0.5). These dimensions don't influence child positioning at all. The `width` and `height` are initially zero.
+For these purposes only, the container is treated like a rectangle with dimensions `width` and `height` and origin (0.5, 0.5). These dimensions don't influence child positioning at all. The `width` and `height` are initially zero.
 
 You can calculate a container's bounds, the smallest rectangle containing all of its children:
 
@@ -32,6 +34,12 @@ Depth
 -----
 
 Game objects within a container aren't sorted by [depth](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Components.Depth-depth), so setting that will have no effect. Instead you use the container methods like [bringToTop](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-bringToTop), [sendToBack](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-sendToBack), and [moveTo](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-moveTo) to reorder the children.
+
+You can also [sort](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-sort) the children:
+
+```js
+container.sort('y');
+``` 
 
 Since containers render their children all at once, you can't mix depths of child game objects in different containers.
 
@@ -63,7 +71,14 @@ Non-exclusive containers
 
 ![A rainbow band twirled through several non-exclusive containers](http://phaser.io/images/examples/3/game%20objects/container/twirl%206.png)
 
-When containers are given `exclusive = false`, a game object can be added to several of them at once, and each container will render it.
+When containers are given an [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive) value of `false`, a game object can be added to several of them at once, and each container will render it.
+
+Since game objects in non-exclusive containers are duplicated, they have some restrictions:
+
+- They can't be used with pointer input
+- They can't be given physics bodies
+- They can't calculate global bounds
+- They may work differently in camera culling
 
 Input
 -----
