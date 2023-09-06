@@ -75,7 +75,7 @@ Sounds
 
 These are like audio tracks.
 
-If you need to play a sound through once, use `sound.play()`:
+If you need to play a sound through once, use [sound.play()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Sound.BaseSound-play):
 
 ```js
 this.sound.play('kapow');
@@ -83,7 +83,7 @@ this.sound.play('kapow');
 
 That's it. Repeat as necessary.
 
-If you need to pause, stop, or monitor a specific sound, create a sound object:
+If you need to pause, stop, or monitor a specific sound, [create a sound object](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Sound.BaseSoundManager-add):
 
 ```js
 const kapowSound1 = this.sound.add('kapow');
@@ -118,10 +118,10 @@ You can work on sounds in the manager even without a direct reference: `get()`, 
 Audio sprites and markers
 -------------------------
 
-[audiosprite](https://github.com/tonistiigi/audiosprite) makes audio sprite files for loading in Phaser.
+Audio sprites combine several sounds into one source file. [audiosprite](https://github.com/tonistiigi/audiosprite) makes these.
 
-For audio sprites you use `load.audioSprite()` and then `sound.playAudioSprite()` or `sound.addAudioSprite()`.
+Load these with `load.audioSprite()` and then play them with `sound.playAudioSprite()` or `sound.addAudioSprite()`.
 
-You can also add markers to any sound created with `sound.add()`.
+You can also [add markers](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Sound.BaseSound-addMarker) to any sound created with `sound.add()`.
 
 - [Sound markers inspector demo](https://codepen.io/samme/full/XWeNazB)
