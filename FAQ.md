@@ -6,6 +6,7 @@
 - [Unofficial Phaser Help Center: searches examples and API reference](https://helpcenter.phasereditor2d.com)
 - [Examples][examples]
 - [API Reference](https://photonstorm.github.io/phaser3-docs/index.html)
+- [Changes in Phaser v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md)
 
 And see next questions.
 
