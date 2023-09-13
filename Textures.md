@@ -1,4 +1,4 @@
-**Textures** have a key, a first frame name, a map of frames, one or more source images, and zero or more data source images (normal maps). There are two texture classes, Texture and CanvasTexture.
+**Textures** have a key, a first frame name, a map of frames, one or more source images (canvas, image, or video), and zero or more data source images (normal maps). There are three texture classes, [CanvasTexture](https://newdocs.phaser.io/docs/3.60.0/Phaser.Textures.CanvasTexture), [DynamicTexture](https://newdocs.phaser.io/docs/3.60.0/Phaser.Textures.DynamicTexture), and [Texture](https://newdocs.phaser.io/docs/3.60.0/Phaser.Textures.Texture).
 
 The maximum texture dimensions depend on the device; you can check `renderer.getMaxTextureSize()`. 2048px for mobile and 4096px for desktop should be safe.
 
@@ -64,7 +64,7 @@ this.textures.get('mummy').setFilterMode(Phaser.Textures.FilterMode.LINEAR);
 
 #### Working from a game object
 
-You can use the same methods on a game object's `texture` and `frame`.
+A game object's `texture` and `frame` hold its current texture and frame, so you can access them there instead of from the texture manager. Just remember that you're working with shared objects. 
 
 ```js
 const mummy = this.add.sprite(0, 0, 'mummy', 1);
@@ -75,7 +75,7 @@ console.log(mummy.frame.name); // → 1
 const mummyFrame1 = mummy.texture.get(1); 
 ```
 
-Textures from loaded images
+Loading images for textures
 ---------------------------
 
 Usually you won't be creating textures directly. Phaser creates textures for you when you load images.
@@ -96,10 +96,10 @@ Textures from complete images
 
 If you already have a complete [image](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement "HTMLImageElement") or [canvas](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement) somehow, you can add it to the Texture Manager directly using methods such as `addImage()`, `addSpriteSheet()`, `addAtlas()`. These methods are very similar to the corresponding load methods, but they take a `sourceImage` argument (the image or canvas) instead of an URL.
 
-You can make a second texture from the same source this way, maybe if you wanted to use a different frame set:
+You can make a second texture from the same source this way, maybe if you wanted to create a different frame set:
 
 ```js
-this.textures.addImage('nileCopy', this.textures.get('nile').getSourceImage());
+this.textures.addImage('mummyCopy', this.textures.get('mummy').getSourceImage());
 ```
 
 Adding frames
@@ -112,7 +112,10 @@ You can use numeric or string frame names. `sourceIndex` is `0` for single-sourc
 Frames can be cloned but you then have to add the new frame object manually:
 
 ```js
+// Clone frame 0 of texture "asp".
 const aspFrame = this.textures.cloneFrame('asp', 0);
+
+// Add it as frame 0 of the "bat" texture.
 const batTexture = this.textures.get('bat');
 
 batTexture.frames[aspFrame.name] = aspFrame;
@@ -137,16 +140,20 @@ this.load.once('filecomplete-image-example', () => {
 });
 ```
 
-In practice you usually add frames to create a multi-frame Canvas Texture or Render Texture (see below).
+In practice you usually add frames to create a multi-frame Canvas Texture or Dynamic Texture (see below).
 
 Canvas Texture
 --------------
 
-A Canvas Texture is the only way to do per-pixel modifications.
+A Canvas Texture has a [canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas) with a [2d rendering context](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) as its source. You can use any of the [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) on it. You can draw texture frames on it, but not game objects (cf. Dynamic Texture).
 
 You can create a blank canvas texture with `createCanvas()`:
 
     const texture = this.textures.createCanvas('key', width, height);
+
+Or use an existing canvas:
+
+    const texture = this.textures.addCanvas('key', canvas);
 
 Use `drawFrame()` to draw another texture frame onto the Canvas Texture:
 
@@ -156,7 +163,7 @@ or `draw()` if you have a source image (unusual):
 
     texture.draw(sourceImage, x, y);
 
-You can use the Canvas 2D API directly. Refresh the texture when finished:
+If you work on the canvas context directly, refresh the texture when finished:
 
 ```js
 const ctx = texture.getContext();
@@ -171,56 +178,15 @@ ctx.fillRect(0, 0, width, height);
 texture.refresh();
 ```
 
-Don't call `refresh()` after `draw()` or `drawFrame()`; it's already included.
+`refresh()` is required to update the texture for display in WebGL rendering mode. Don't call `refresh()` after `draw()` or `drawFrame()`; it's already included.
 
 If you need to use `getPixel()` or `getPixels()` after drawing, call `update()` instead of `refresh()`.
 
-Render Texture
---------------
+Dynamic Texture
+---------------
 
-A Render Texture is actually a game object (like Sprite) holding a Canvas Texture and rendering with a FrameBuffer. It has a `canvas` property but you should leave that alone.
+> A Dynamic Texture is a special texture that allows you to draw textures, frames and most kind of Game Objects directly to it.
 
-If you want to use the texture separately from the game object, create the Render Texture off the scene display list:
+### Render Texture
 
-    const rt = this.make.renderTexture({ width: 100, height: 100 }, false);
-
-and then save the texture to access it by key:
-
-    const texture = rt.saveTexture('bubbles');
-
-then you can use the texture by the saved key:
-
-    this.add.tileSprite(0, 0, 1000, 1000, 'bubbles');
-
-You should remove saved textures from the manager later if you don't need them any longer.
-
-You can also read the texture directly off the game object, without saving it:
-    
-    this.add.tileSprite(0, 0, 1000, 1000, rt.texture);
-
-Render Texture drawing is a lot more sophisticated than Canvas Texture. You can draw one or multiple game objects, including all of their transforms.
-
-Use the drawing methods of the Render Texture itself, **not** its `texture`:
-
-```js
-rt.draw(gameObject);
-rt.drawFrame(textureKey, frameName, x, y, alpha, tint);
-
-// WRONG
-rt.texture.draw(gameObject);
-
-rt.erase(gameObject);
-rt.erase(textureFrame);
-rt.erase(textureKey);
-```
-
-If you're drawing a lot of frames at once you should batch them:
-
-```
-rt.beginDraw();
-rt.batchDraw(/*…*/); // etc.
-rt.batchDrawFrame(/*…*/); // etc.
-rt.endDraw();
-```
-
-To erase a batch finish with `endDraw(true)` instead.
+A Render Texture is essentially an [Image](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Image) holding a Dynamic Texture.
