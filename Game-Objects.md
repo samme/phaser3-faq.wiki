@@ -581,14 +581,13 @@ Extending game objects
 
 Most beginners shouldn't extend game object classes yet.
 
-Choose a class to extend and call `super()` with all required arguments. Don't extend `Phaser.GameObjects.GameObject` by itself.
+Choose a class to extend and call `super()` with all required arguments. Don't extend [Phaser.GameObjects.GameObject](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.GameObject) by itself.
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
   constructor(scene, x, y, texture = 'mummy', frame = 0) {
     super(scene, x, y, texture, frame);
-    // this.scene, this.x, this.y, this.texture, and this.frame are now set.
-    // …
+    // this.scene, this.x, this.y, this.texture, this.frame are set.
   }
 }
 ```
@@ -649,7 +648,7 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 Classes containing game objects
 -------------------------------
 
-Some authors prefer making pure entity classes that hold a game object instead of extending a game object class.
+Some authors prefer to make pure entity classes that hold a game object instead of extending a game object class.
 
 ```js
 class Mummy {
@@ -658,6 +657,8 @@ class Mummy {
     
     // You may need to reach the parent object from the sprite, e.g., from within a callback.
     this.sprite.setData('parent', this);
+
+    this.sprite.once('destroy', this.onSpriteDestroyed, this);
   }
   
   onSpriteDestroyed (sprite) {
