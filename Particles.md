@@ -9,13 +9,15 @@ Particle emitter
 const emitter = this.add.particles(0, 0, 'textureKey', config);
 ```
 
-You can reconfigure an emitter at any time with `fromJSON(config)`, or set individual properties by method. Methods that set [ops](#emitter-ops) can pass any suitable value, just like in the config:
+You can reconfigure an emitter at any time with `setConfig(config)`, or set individual properties by method. 
+
+To change [ops](#emitter-ops) values individually, use
 
 ```js
-emitter.setAlpha({ min: 0, max: 1 });
+emitter.ops.alpha.loadConfig({ alpha: { start: 0, end: 1 } });
 ```
 
-Emitters are on when created unless you use `{ emitting: false }`.
+Emitters are **on** when created unless you use `{ emitting: false }`.
 
 Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
 
