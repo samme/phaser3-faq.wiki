@@ -19,11 +19,11 @@ Load the image and XML data separately, then call `ParseFromAtlas()` to create t
 
 ### From a "retro font" image
 
-Load the image and then call `RetroFont.Parse()` with the font data.
+Load the image and then call `RetroFont.Parse()` with the [font data](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.GameObjects.BitmapText.RetroFontConfig).
 
 - [retro text 1](https://labs.phaser.io/view.html?src=src\game%20objects\bitmaptext\retro%20font\retro%20text%201.js)
 
 Bitmap text
 -----------
 
-There are two game object classes, BitmapText and DynamicBitmapText. DynamicBitmapText has [callbacks](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.GameObjects.BitmapText.DisplayCallbackConfig) for adjusting each character's rendering. Both are "dynamic" in the sense that you can change the text contents at any time.
+These are game objects that display text using the font. There are two classes, [BitmapText](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.BitmapText) and [DynamicBitmapText](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.DynamicBitmapText). They are both "dynamic" in the sense that you can change the text contents at any time. The difference is that DynamicBitmapText has [callbacks](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.GameObjects.BitmapText.DisplayCallbackConfig) for per-character rendering effects and [scrolling](https://labs.phaser.io/view.html?src=src\game%20objects\bitmaptext\dynamic\vertical%20scroller.js).
