@@ -399,7 +399,7 @@ if (this.scene.isSleeping('target') {
 }
 ```
 
-If the target scene is paused, `switch()` will restart it, not resume it.
+`switch()` **restarts** a paused scene, never resumes it — cf. `run()`.
 
 ### launch()
 
@@ -414,7 +414,7 @@ If the target scene is paused, `switch()` will restart it, not resume it.
 Some common causes:
 
 - Your own state variables haven't been reset
-- You're working on an invalid object from the previous scene cycle, e.g. a game object or camera
+- You're working on an invalid object from the previous scene cycle, e.g., a game object or camera
   - Often, a destroyed game object's method is still registered to an event emitter
 
 ### Example: bad state after restart
