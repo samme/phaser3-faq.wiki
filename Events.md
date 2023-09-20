@@ -5,15 +5,24 @@ Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/even
 - The emitter chooses the callback arguments
 - `on()` is the same as `addListener()`
 - `off()` is the same as `removeListener()`
+- `off()` with no arguments is the same as `removeAllListeners()`
 - `off()` can match event name; event name and listener; or event name, listener, and context; but no other combination
 
 Some Phaser classes (e.g., GameObject) extend Phaser.Events.EventEmitter directly, and some (e.g., Game, Scene) hold it on `events`.
 
-You can emit and listen to your own events on these objects, but don't use any of Phaser's event names (e.g., "update"), and never remove listeners that aren't yours.
+You can emit and listen to your own events on these objects, but don't use any of Phaser's event names (e.g., "update"), and never remove listeners that aren't yours. Be careful of removing more than you meant to with `off()`.
 
-All of [Phaser's events](https://newdocs.phaser.io/docs/3.60.0/events) (names, default context, arguments) are defined in the API. It's a little safer to use Phaser's event name constants instead of plain strings.
+```js
+// NO (removes all listeners on all events)
+this.game.events.off();
 
-Remember that event emitters just hook functions onto other functions. The emitter doesn't know or care what the listener belongs to. It's up to you to remove the listener when appropriate. 
+// NO (removes all listeners to `step`)
+this.game.events.off('step');
+```
+
+All of [Phaser's events](https://newdocs.phaser.io/docs/3.60.0/events) (names, default context, arguments) are defined in the API.
+
+Remember that event emitters just hook functions up to other functions. The emitter doesn't know or care what the listener function is. It's up to you to remove listeners when appropriate. 
 
 
 
