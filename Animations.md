@@ -7,7 +7,9 @@ Animations can use any texture frame, even from different textures. Each animati
 Creating animations
 -------------------
 
-Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a Sprite. They're identified by key (name).
+Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a Sprite. 
+
+Animations are identified by key. At minimum, you must give a `key` and `frames`.
 
 ### Every frame in a texture
 
@@ -19,7 +21,7 @@ this.anims.create({
 });
 ```
 
-### Choosing frames
+### Choosing texture frames
 
 You will usually need to know the texture frame names. If you forgot, use
 
@@ -47,9 +49,11 @@ this.anims.create({
 });
 ```
 
-### Per-frame durations
+### Timing
 
-Per-frame durations are **added** to the `duration` value in the animation config.
+You can give either `frameRate` (default 24 fps) or a `duration` for the whole animation.
+
+If you set per-frame durations, these are **added** to the calculated frame durations. So if you want to set only frame durations, use an animation duration of 1ms.
 
 ```js
 this.anims.create({
@@ -128,14 +132,12 @@ function update () {
 Events
 ------
 
-Use animation chaining instead of event handlers when possible. Chaining is easier to understand and debug.
-
 Be very careful with event handlers. For most cases you will want to add handlers using `once()`, not `on()`. Bear in mind that most events fire for any animation, but you can examine the animation key in the callback arguments.
 
 Trouble
 -------
 
-If you get errors loading images or parsing spritesheets/atlases, **stop** and fix those first before creating animations.
+If you get errors loading images or creating textures, **stop** and fix those first before creating animations. 
 
 **Test your animations** before you add game logic.
 
