@@ -94,6 +94,23 @@ The `generateFrameNames()` config has all the options of `generateFrameNumbers()
 
 Log the output of these methods if you run into trouble.
 
+Mixes
+-----
+
+An animation mix is a delay you choose for transitioning from one animation to another.
+
+```js
+this.anims.addMix('animA', 'animB', 200);
+```
+
+The delay is applied automatically if you play the second animation while the first is playing. It's very similar to
+
+```js
+if (sprite.anims.isPlaying && sprite.anims.getName() === 'animA') {
+  sprite.anims.playAfterDelay('animB', 200);
+}
+```
+
 Playing animations
 ------------------
 
