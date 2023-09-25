@@ -177,7 +177,32 @@ sprite.on('pointerdown', function () {
 Chaining
 --------
 
+`chain()`, `playAfterDelay()`, and `playAfterRepeat()` queue animations if an animation is currently playing. This is quite convenient, but you need to be careful with your logic so you don't fill the queue endlessly by mistake:
 
+```js
+function update () {
+  if (walkKeyIsDown && sprite.anims.getName() === 'idle') {
+    // BAD CODE
+    sprite.playAfterDelay('walk', 200);
+  }
+}
+```
+
+Bear in mind:
+
+- The queue doesn't advance until a playing animation completes (not repeats) or you call `stop()`.
+- The methods have no `ignoreIfPlaying` control, so you'll need to do that logic yourself if you need it.
+
+An ounce of prevention:
+
+```js
+function update () {
+  // Choose a reasonable maximum.
+  if (sprite.anims.nextAnimsQueue.length > 10) {
+    throw new Error('Too many chained animations');
+  }
+}
+```
 
 Events
 ------
