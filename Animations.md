@@ -134,7 +134,7 @@ function update () {
 }
 ```
 
-Same problem. Use `ignoreIfPlaying = true`.
+Same problem. Pass `true` as the `ignoreIfPlaying` argument.
 
 ```js
 function update () {
@@ -145,6 +145,19 @@ function update () {
   }
 }
 ```
+
+But if you specifically want an animation to restart, omit `ignoreIfPlaying`:
+
+```js
+sprite.on('pointerdown', function () {
+  sprite.play('smile'); 
+}
+```
+
+Chaining
+--------
+
+
 
 Events
 ------
