@@ -177,12 +177,13 @@ sprite.on('pointerdown', function () {
 Chaining
 --------
 
-`chain()`, `playAfterDelay()`, and `playAfterRepeat()` queue animations if an animation is currently playing. This is quite convenient, but you need to be careful with your logic so you don't fill the queue endlessly by mistake. Bear in mind:
+`chain()` schedules an animation to play once the current one **completes** or **stops**. Repeated chaining adds to the **end** of the queue. If an animation is repeating, only `stop()` will advance the queue. If you want a final stop, do
 
-- The queue doesn't advance until a playing animation completes (not repeats) or you call `stop()`.
-- The methods have no `ignoreIfPlaying` control, so you'll need to do that logic yourself if you need it.
+```js
+sprite.chain().stop();
+```
 
-An ounce of prevention:
+Be careful of chaining too many animations by mistake.
 
 ```js
 function update () {
@@ -193,13 +194,14 @@ function update () {
 }
 ```
 
-[stop()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-stop) will advance the queue if an animation is playing. If you want a final stop, do
+Internally, the next chained animation is in `nextAnim` and any additional ones are in `nextAnimsQueue`.
 
-```js
-sprite.chain().stop();
-```
+`playAfterDelay()` and `playAfterRepeat()`
+------------------------------------------
 
-Internally, the next chained animation is in `nextAnim` any additional ones are in `nextAnimsQueue`.
+`playAfterDelay()` and `playAfterRepeat()` schedule an animation to play once the condition is met or the current animation stops, adding an animation to the **start** of the queue.
+
+These methods have no `ignoreIfPlaying` control. Don't call these repeatedly without some additional logic, or the queue will grow too long.
 
 Events
 ------
