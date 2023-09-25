@@ -177,18 +177,7 @@ sprite.on('pointerdown', function () {
 Chaining
 --------
 
-`chain()`, `playAfterDelay()`, and `playAfterRepeat()` queue animations if an animation is currently playing. This is quite convenient, but you need to be careful with your logic so you don't fill the queue endlessly by mistake:
-
-```js
-function update () {
-  if (walkKeyIsDown && sprite.anims.getName() === 'idle') {
-    // BAD CODE
-    sprite.playAfterDelay('walk', 200);
-  }
-}
-```
-
-Bear in mind:
+`chain()`, `playAfterDelay()`, and `playAfterRepeat()` queue animations if an animation is currently playing. This is quite convenient, but you need to be careful with your logic so you don't fill the queue endlessly by mistake. Bear in mind:
 
 - The queue doesn't advance until a playing animation completes (not repeats) or you call `stop()`.
 - The methods have no `ignoreIfPlaying` control, so you'll need to do that logic yourself if you need it.
@@ -203,6 +192,14 @@ function update () {
   }
 }
 ```
+
+[stop()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-stop) will advance the queue if an animation is playing. If you want a final stop, do
+
+```js
+sprite.chain().stop();
+```
+
+Internally, the next chained animation is in `nextAnim` any additional ones are in `nextAnimsQueue`.
 
 Events
 ------
