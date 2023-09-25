@@ -51,7 +51,7 @@ this.anims.create({
 
 ### Timing
 
-You can give either `frameRate` (default 24 fps) or a `duration` for the whole animation.
+You can give either `frameRate` (default 24 fps) or a `duration` for the whole animation. The frame duration is calculated as `1000 / frameRate` or `duration / frames.length`.
 
 If you set per-frame durations, these are **added** to the calculated frame durations. So if you want to set only frame durations, use an animation duration of 1ms.
 
