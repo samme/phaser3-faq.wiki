@@ -94,6 +94,26 @@ The `generateFrameNames()` config has all the options of `generateFrameNumbers()
 
 Log the output of these methods if you run into trouble.
 
+Retrieving animations
+---------------------
+
+You can get an animation from the manager or the sprite it was created on.
+
+```js
+const walkAnim = this.anims.get('mummyWalk');
+```
+
+Animation frames
+----------------
+
+Unlike texture frames, [animation frames](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame) are indexed, not named. But they contain the [texture frame name](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#textureFrame "textureFrame") and the [texture frame object](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#frame "frame").
+
+For the [setCurrentFrame()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-setCurrentFrame) and [stopOnFrame()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-stopOnFrame) methods, you need to pass an actual animation frame object. You can get these like
+
+```js
+const mummyWalkFrame1 = this.anims.get('mummyWalk').getFrameAt(1);
+```
+
 Mixes
 -----
 
