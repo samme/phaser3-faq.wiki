@@ -172,3 +172,7 @@ You may need to use [type assertions](https://www.typescriptlang.org/docs/handbo
 If you find errors in Phaser's types, open an issue.
 
 - [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
+
+### Server-side rendering
+
+Turn it off. Phaser can't run outside a browser and doesn't render HTML.
