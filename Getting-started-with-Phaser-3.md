@@ -175,4 +175,6 @@ If you find errors in Phaser's types, open an issue.
 
 ### Server-side rendering
 
-Turn it off. Phaser can't run outside a browser and doesn't render HTML.
+Turn it off. Phaser can't run outside a browser (and [window](https://developer.mozilla.org/en-US/docs/Web/API/Window)).
+
+- [Using Non-SSR Friendly Components with Next.js](https://blog.bitsrc.io/using-non-ssr-friendly-components-with-next-js-916f38e8992c)
