@@ -15,6 +15,8 @@ You can also [create the game from a click/tap](https://codepen.io/samme/pen/bGj
 
 Some browsers give a console error when playing a locked sound fails, and some don't.
 
+- [Autoplay guide for media and Web Audio APIs](https://developer.mozilla.org/en-US/docs/Web/Media/Autoplay_guide)
+
 Sound modes
 -----------
 
