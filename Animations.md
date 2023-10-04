@@ -132,7 +132,15 @@ An animation mix is a delay you choose for transitioning from one animation to a
 this.anims.addMix('animA', 'animB', 200);
 ```
 
-The delay is applied automatically if you play the second animation while the first is playing. It's very similar to
+The delay is applied automatically if you play the second animation while the first is playing.
+
+```js
+sprite.play('animA');
+// Later:
+sprite.play('animB');
+```
+
+It's very similar to
 
 ```js
 if (sprite.anims.isPlaying && sprite.anims.getName() === 'animA') {
