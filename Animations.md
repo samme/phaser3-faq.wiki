@@ -40,13 +40,22 @@ this.anims.create({
 ```
 
 ```js
-this.anims.create({
-  key: 'mummyWalk',
-  defaultTextureKey: 'mummy',
-  frames: [ { frame: 0 },
-            { frame: 1 },
-            { frame: 2 }  ]
-});
+const textureKeys = ['giant', 'elf', 'goblin'];
+
+const anims = {
+  idle: [0],
+  walk: [1, 2],
+  attack: [3, 4]
+};
+
+for (const textureKey of textureKeys) {
+  for (const suffix of anims) {
+    this.anims.create({
+      key: `${textureKey}:${suffix}`,
+      frames: anims[suffix]
+    });
+  }
+}
 ```
 
 ### Timing
