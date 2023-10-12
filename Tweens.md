@@ -95,12 +95,9 @@ Timing
 Callbacks and events
 --------------------
 
-| Tween    | TweenData |
-| -------- | --------- |
-| active   | update    |
-| start    | repeat    |
-| loop     | yoyo      |
-| complete |           |
+The Tween events are `active`, `start`, `loop`, and `complete`. They all pass `(tween, targets)`.
+
+The TweenData events are `update`, `repeat`, and `yoyo`. They all pass `(tween, target, key, current, previous)`. Each TweenData sends its own event, so there is one call per property per target. Unfortunately, you don't receive the TweenData itself in the call, but you could search for it in `tween.data` if you really need it.
 
 Counters
 --------
