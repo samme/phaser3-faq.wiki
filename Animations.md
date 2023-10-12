@@ -7,7 +7,7 @@ Animations can use any texture frame, even from different textures. Each animati
 Creating animations
 -------------------
 
-Animations need to be created (defined) before they can be used. You can store them in the global Animations Manager or on a Sprite. 
+Animations need to be created (defined) before they can be used. You can store them in the global [Animations Manager](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.Animation) or on a [Sprite](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Sprite). If an animation is used on only one sprite, and that sprite doesn't live throughout the game, you can save a bit of memory by storing the animation on the sprite instead of globally. 
 
 Animations are identified by key. At minimum, you must give a `key` and `frames`.
 
@@ -40,8 +40,10 @@ this.anims.create({
 ```
 
 ```js
+// We have 3 textures with identical frame patterns.
 const textureKeys = ['giant', 'elf', 'goblin'];
 
+// We will create 9 animations from 3 sequences.
 const anims = {
   idle: [0],
   walk: [1, 2],
@@ -50,6 +52,7 @@ const anims = {
 
 for (const textureKey of textureKeys) {
   for (const suffix of anims) {
+    // 'giant:idle', 'giant:walk', etc.
     this.anims.create({
       key: `${textureKey}:${suffix}`,
       frames: anims[suffix]
@@ -109,13 +112,13 @@ Retrieving animations
 You can get an animation from the manager or the sprite it was created on.
 
 ```js
-const walkAnim = this.anims.get('mummyWalk');
+const mummyWalkAnim = this.anims.get('mummyWalk');
 ```
 
 Animation frames
 ----------------
 
-Unlike texture frames, [animation frames](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame) are indexed, not named. But they contain the [texture frame name](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#textureFrame "textureFrame") and the [texture frame object](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#frame "frame").
+Unlike texture frames, [animation frames](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame) are indexed, not named. But they contain the texture frame name ([textureFrame](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#textureFrame)) and object ([frame](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#frame)).
 
 For the [setCurrentFrame()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-setCurrentFrame) and [stopOnFrame()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-stopOnFrame) methods, you need to pass an actual animation frame object. You can get these like
 
@@ -129,6 +132,9 @@ Mixes
 An animation mix is a delay you choose for transitioning from one animation to another.
 
 ```js
+this.anims.create({ key: 'animA' /* etc. */ });
+this.anims.create({ key: 'animB' /* etc. */ });
+
 this.anims.addMix('animA', 'animB', 200);
 ```
 
