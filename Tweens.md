@@ -9,19 +9,22 @@ Tweens are a timed change in one or more numeric properties of one or more targe
 ```js
 this.tweens.add({
   targets: sound,
+  duration: 2000,
   volume: 0,
-  duration: 2000
 });
 ```
 
 ```js
 this.tweens.add({
   targets: [ sprite1, sprite2 ],
+  duration: 1000,
   x: -1,
   y: 1,
   alpha: 0
 });
 ```
+
+Tweens are discarded immediately once they complete. If you want to restart or seek a tween after it completes, create it with `{ persist: true }` or set its [persist](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-persist) to `true` before it completes.
 
 Properties
 ----------
@@ -54,3 +57,15 @@ this.tweens.add({
   // …
 });
 ```
+
+Timing
+------
+
+Callbacks and events
+--------------------
+
+Counters
+--------
+
+Chains
+------
