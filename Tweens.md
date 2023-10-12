@@ -48,11 +48,41 @@ this.tweens.add({
 });
 ```
 
+You can give relative values instead of end values:
+
+```js
+this.tweens.add({
+  x: '+=1',
+  y: '-=1'
+  // …
+});
+```
+
+The implicit start values are the current values of the target properties (when the tween is created), but you can give both start and end as `from` and `to`:
+
+```js
+this.tweens.add({
+  x: { from: 0, to: 1 },
+  // …
+});
+```
+
+If the tween also has a [start delay](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-startDelay), you can also give a  `start` value:
+
+ this.tweens.add({
+  delay: 500,
+  x: { start: -1, from: 0, to: 1 },
+  // …
+});
+```
+
+This is applied to the target as soon as the tween activates, and until the start delay has expired.
+
 You can tween the properties independently:
 
 ```js
 this.tweens.add({
-  x: { value: 1, duration: 1000, delay: 1000 },
+  x: { value: 1, duration: 500, delay: 500, repeat: 1 },
   y: { value: 2, duration: 2000 }
   // …
 });
