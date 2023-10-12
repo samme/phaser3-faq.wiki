@@ -1,5 +1,5 @@
-- Examples
-- Tween changes in v3.60
+- [Examples](https://labs.phaser.io/index.html?dir=tweens/&q=)
+- [Tween changes in v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/TweenManager.md)
 
 Basics
 ------
