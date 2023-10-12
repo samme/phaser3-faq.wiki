@@ -95,6 +95,13 @@ Timing
 Callbacks and events
 --------------------
 
+| Tween    | TweenData |
+| -------- | --------- |
+| active   | update    |
+| start    | repeat    |
+| loop     | yoyo      |
+| complete |           |
+
 Counters
 --------
 
