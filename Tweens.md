@@ -69,7 +69,8 @@ this.tweens.add({
 
 If the tween also has a [start delay](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-startDelay), you can also give a  `start` value:
 
- this.tweens.add({
+```js
+this.tweens.add({
   delay: 500,
   x: { start: -1, from: 0, to: 1 },
   // …
