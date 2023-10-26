@@ -9,6 +9,11 @@ Strategy
 - For special cases, run the scene loader manually and access the newly loaded assets in event callbacks
 - You can remove assets if they are no longer needed to save some memory
 
+About caching
+-------------
+
+- [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching)
+
 Assets
 ------
 
