@@ -4,7 +4,7 @@
 Basics
 ------
 
-Tweens are a timed change in one or more numeric properties of one or more target objects. The targets are often game objects, but they can be anything.
+[Tweens](https://newdocs.phaser.io/docs/3.60.0/Phaser.Tweens.Tween) are a timed change in one or more numeric properties of one or more target objects. The targets are often game objects, but they can be anything.
 
 ```js
 this.tweens.add({
