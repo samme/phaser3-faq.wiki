@@ -162,19 +162,19 @@ You can find project templates on GitHub.
 #### Parcel
 
 - [parcel-plugin-static-files-copy](https://github.com/elwin013/parcel-plugin-static-files-copy) — for parcel v1
-- [parcel Targets: publicUrl](https://parceljs.org/features/targets/#publicurl) — set to `./` if publishing to a subdirectory
+- [Targets: publicUrl](https://parceljs.org/features/targets/#publicurl) — set to `./` if publishing to a subdirectory
 
 #### Vite
 
-- [vite Static Asset Handling](https://vitejs.dev/guide/assets.html)
-- [vite Build Options: build.assetsInlineLimit](https://vitejs.dev/config/build-options.html#build-assetsinlinelimit) — set to `0`
-- [vite Shared Options: base](https://vitejs.dev/config/shared-options.html#base) — set to `./` if publishing to a subdirectory
+- [Static Asset Handling](https://vitejs.dev/guide/assets.html)
+- [Build Options: build.assetsInlineLimit](https://vitejs.dev/config/build-options.html#build-assetsinlinelimit) — set to `0`
+- [Shared Options: base](https://vitejs.dev/config/shared-options.html#base) — set to `./` if publishing to a subdirectory
 
 #### Webpack
 
 - [phaser3-project-template](https://github.com/photonstorm/phaser3-project-template)
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
-- [webpack: Asset Modules](https://webpack.js.org/guides/asset-modules/) — use [resource assets](https://webpack.js.org/guides/asset-modules/#resource-assets) instead of [inline assets](https://webpack.js.org/guides/asset-modules/#inlining-assets) or [general assets](https://webpack.js.org/guides/asset-modules/#general-asset-type) (v5); or use [file-loader](https://v4.webpack.js.org/loaders/file-loader/) instead of [url-loader](https://v4.webpack.js.org/loaders/url-loader/).
+- [Asset Modules](https://webpack.js.org/guides/asset-modules/) — use [resource assets](https://webpack.js.org/guides/asset-modules/#resource-assets) instead of [inline assets](https://webpack.js.org/guides/asset-modules/#inlining-assets) or [general assets](https://webpack.js.org/guides/asset-modules/#general-asset-type) (v5); or use [file-loader](https://v4.webpack.js.org/loaders/file-loader/) instead of [url-loader](https://v4.webpack.js.org/loaders/url-loader/) (v4).
 
 ### Typescript
 
@@ -187,8 +187,6 @@ If you find errors in Phaser's types, open an issue.
 - [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
 
 ### Server-side rendering
-
-> ReferenceError: HTMLVideoElement is not defined
 
 Turn it off. Phaser can't run outside a browser (and [window](https://developer.mozilla.org/en-US/docs/Web/API/Window)).
 
