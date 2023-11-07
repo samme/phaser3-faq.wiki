@@ -42,7 +42,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the latest Phaser 3 release for a new project.  If you've forked another project or are following a tutorial, use that Phaser version, and can consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
+Generally, use the latest Phaser 3 release for a new project.  If you've forked another project or are following a tutorial, use that Phaser version, and consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
 
 You can use any **one** of the alternative builds:
 
@@ -166,11 +166,13 @@ You can find project templates on GitHub.
 
 #### Vite
 
+- [vite Static Asset Handling](https://vitejs.dev/guide/assets.html)
 - [vite Build Options: build.assetsInlineLimit](https://vitejs.dev/config/build-options.html#build-assetsinlinelimit) — set to `0`
 - [vite Shared Options: base](https://vitejs.dev/config/shared-options.html#base) — set to `./` if publishing to a subdirectory
 
 #### Webpack
 
+- [phaser3-project-template](https://github.com/photonstorm/phaser3-project-template)
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
 - [webpack: Asset Modules](https://webpack.js.org/guides/asset-modules/) — use [resource assets](https://webpack.js.org/guides/asset-modules/#resource-assets) instead of [inline assets](https://webpack.js.org/guides/asset-modules/#inlining-assets) or [general assets](https://webpack.js.org/guides/asset-modules/#general-asset-type) (v5); or use [file-loader](https://v4.webpack.js.org/loaders/file-loader/) instead of [url-loader](https://v4.webpack.js.org/loaders/url-loader/).
 
