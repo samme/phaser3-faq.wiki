@@ -92,12 +92,21 @@ this.tweens.add({
 Timing
 ------
 
+Easing
+------
+
+The "in" functions are accelerating. The "out" functions are decelerating. The "in-out" functions are accelerating then decelerating, so they work well with yo-yos.
+
+- [Ease Map](https://github.com/photonstorm/phaser/blob/v3.60.0/src/math/easing/EaseMap.js) — shortcut names
+- [Phaser.Math.Easing](https://newdocs.phaser.io/docs/3.60.0/Phaser.Math.Easing) — constant namespace
+- [Easing graphs](https://labs.phaser.io/index.html?dir=tweens/eases/&q=)
+
 Callbacks and events
 --------------------
 
 The Tween events are `active`, `start`, `loop`, and `complete`. They all pass `(tween, targets)`.
 
-The TweenData events are `update`, `repeat`, and `yoyo`. They all pass `(tween, target, key, current, previous)`. Each TweenData sends its own event, so there is one call per property per target. Unfortunately, you don't receive the TweenData itself in the call, but you could search for it in `tween.data` if you really need it.
+The TweenData events are `update`, `repeat`, and `yoyo`. They all pass `(tween, target, key, current, previous)`. Each TweenData sends its own event, so there is one call per property per target.
 
 Counters
 --------
