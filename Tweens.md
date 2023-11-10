@@ -98,6 +98,8 @@ A Tween can **loop** and have a **loopDelay** and **completeDelay**.
 
 A TweenData can **repeat** or **yoyo** and have a **delay**, **hold**, or **repeatDelay**. Yoyo means it plays forward for 1 duration, holds, then plays backward for 1 duration.
 
+### Staggers
+
 Easing
 ------
 
@@ -117,5 +119,11 @@ The TweenData events are `update`, `repeat`, and `yoyo`. They all pass `(tween, 
 Counters
 --------
 
+You can get the current value of the counter in the `current` argument of the `onUpdate` callback or elsewhere from `counter.getValue()`.
+
 Chains
 ------
+
+Chains are sequences of tweens.
+
+Unlike tweens, they don't have `duration`, `elapsed`, or `progress`, etc., and they can't seek, but they can be paused, stopped, or restarted.
