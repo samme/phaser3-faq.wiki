@@ -100,10 +100,15 @@ A TweenData can **repeat** or **yoyo** and have a **delay**, **hold**, or **repe
 
 ### Staggers
 
+Each TweenData (property per target) can have a different delay.
+
+- [delay function](https://labs.phaser.io/edit.html?src=src\tweens\delay%20function.js)
+- [stagger delay](https://labs.phaser.io/edit.html?src=src\tweens\stagger%20delay.js)
+
 Easing
 ------
 
-The "in" functions are accelerating. The "out" functions are decelerating. The "in-out" functions are accelerating then decelerating, so they work well with yo-yos.
+The "in" functions are accelerating. The "out" functions are decelerating. The "in-out" functions are accelerating then decelerating, so they work well with yoyos.
 
 - [Ease Map](https://github.com/photonstorm/phaser/blob/v3.60.0/src/math/easing/EaseMap.js) — shortcut names
 - [Phaser.Math.Easing](https://newdocs.phaser.io/docs/3.60.0/Phaser.Math.Easing) — constant namespace
@@ -116,10 +121,14 @@ The Tween events are `active`, `start`, `loop`, and `complete`. They all pass `(
 
 The TweenData events are `update`, `repeat`, and `yoyo`. They all pass `(tween, target, key, current, previous)`. Each TweenData sends its own event, so there is one call per property per target.
 
+- [callbacks](https://labs.phaser.io/view.html?src=src\tweens\callbacks.js)
+
 Counters
 --------
 
 You can get the current value of the counter in the `current` argument of the `onUpdate` callback or elsewhere from `counter.getValue()`.
+
+- [counter tween](https://labs.phaser.io/edit.html?src=src\tweens\counter%20tween.js)
 
 Chains
 ------
@@ -127,3 +136,5 @@ Chains
 Chains are sequences of tweens.
 
 Unlike tweens, they don't have `duration`, `elapsed`, or `progress`, etc., and they can't seek, but they can be paused, stopped, or restarted.
+
+- [Chains examples](https://labs.phaser.io/index.html?dir=tweens/chains/&q=)
