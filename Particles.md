@@ -108,7 +108,7 @@ The ease duration is the particle lifespan. You can use your own easing function
 ##### Yoyo ease
 
 ```js
-const Ease = Phaser.Math.Easing.Quadratic.In;
+const Ease = Phaser.Math.Easing.Quadratic.InOut;
 
 emitter.setAlpha({
   start: 0,
@@ -120,8 +120,6 @@ emitter.setAlpha({
 - [Tween particle values](https://codepen.io/samme/pen/ZZzgQK)
 
 #### Stepped ranges
-
-![Four emitters with stepped angle](https://labs.phaser.io/screenshots/game%20objects/particle%20emitter/stepped%20angle.png)
 
 A stepped range advances at one step per particle emit, so the step cycle interval (start to end) in milliseconds is
 
