@@ -14,6 +14,8 @@ this.tweens.add({
 });
 ```
 
+Tweens contain [TweenData](https://newdocs.phaser.io/docs/3.60.0/Phaser.Tweens.TweenData), which represent the state of one property on one target.
+
 ```js
 this.tweens.add({
   targets: [ sprite1, sprite2 ],
@@ -21,7 +23,7 @@ this.tweens.add({
   x: -1,
   y: 1,
   alpha: 0
-});
+}); // -> 2 targets × 3 properties = 6 TweenData
 ```
 
 Tweens are discarded immediately once they complete. If you want to restart or seek a tween after it completes, create it with `{ persist: true }` or set its [persist](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-persist) to `true` before it completes.
@@ -67,7 +69,7 @@ this.tweens.add({
 });
 ```
 
-If the tween also has a [start delay](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-startDelay), you can also give a  `start` value:
+If the tween also has a [start delay](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-startDelay), you can also give a  `start` value (which means **active**):
 
 ```js
 this.tweens.add({
@@ -91,6 +93,10 @@ this.tweens.add({
 
 Timing
 ------
+
+A Tween can **loop** and have a **loopDelay** and **completeDelay**.
+
+A TweenData can **repeat** or **yoyo** and have a **delay**, **hold**, or **repeatDelay**. Yoyo means it plays forward for 1 duration, holds, then plays backward for 1 duration.
 
 Easing
 ------
