@@ -59,7 +59,7 @@ try {
 
 Lights, shaders, sprite effects, tints, and certain game objects (Mesh, Rope) are WebGL-only features. [Extra blend modes](https://newdocs.phaser.io/docs/3.60.0/Phaser.BlendModes) are in Canvas 2d only.
 
-The default rendering settings are `antialias: true`, `antialiasGL: true`, and `roundPixels: false`.
+The default rendering settings are `antialias: true`, `antialiasGL: true`, and `roundPixels: true`. Before v3.70, the `roundPixels` default was `false`. `roundPixels` can also be set per camera.
 
 `pixelArt: true` **includes** `antialias: false`, `antialiasGL: false`, and `roundPixels: true`. If you want to set `antialias`, `antialiasGL`, or `roundPixels` separately, then don't set `pixelArt`.
 
