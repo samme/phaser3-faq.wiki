@@ -63,6 +63,11 @@ The default rendering settings are `antialias: true`, `antialiasGL: true`, and `
 
 `pixelArt: true` **includes** `antialias: false`, `antialiasGL: false`, and `roundPixels: true`. If you want to set `antialias`, `antialiasGL`, or `roundPixels` separately, then don't set `pixelArt`.
 
+Pause and resume
+----------------
+
+
+
 Events
 ------
 
