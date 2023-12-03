@@ -25,7 +25,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 <style>html, body { height: 100%; margin: 0; }</style>
 
 <body>
-  <script src='https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.js'></script>
+  <script src='https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.js'></script>
   <script>
     new Phaser.Game({
       scene: {
