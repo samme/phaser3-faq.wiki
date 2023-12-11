@@ -135,6 +135,18 @@ They're done with Webpack and Phaser's source files. See details in [phaser3-cus
 
 You'll probably have to customize the entry point imports for each Phaser version. See [src/phaser.js](https://github.com/photonstorm/phaser/blob/master/src/phaser.js) for an example.
 
+### Terser (minifier)
+
+Remove all comments.
+
+    terser({ format: { comments: false } })
+
+or
+
+    terser({ output: { comments: false } })
+
+- [Terser: format options](https://terser.org/docs/options/#format-options)
+
 ### Bundlers
 
 [Webpack](https://webpack.js.org) is notoriously complicated, but better than it used to be. [Parcel](https://parceljs.org) and [Rollup](https://rollupjs.org) are easier. [ESBuild](https://esbuild.github.io) and [Vite](https://vitejs.dev) are newer and faster.
