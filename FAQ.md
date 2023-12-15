@@ -17,7 +17,7 @@ And see next questions.
 
 ### I'm new to JavaScript
 
-- [A re-introduction to JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript)
+- [JavaScript language overview](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Language_overview) — JS in a nutshell, very good
 - [JavaScript guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
 
 ### I know JavaScript but I've never made a game before / I've made a game before but I've never used Phaser
