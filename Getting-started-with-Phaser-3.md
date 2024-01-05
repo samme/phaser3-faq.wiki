@@ -113,7 +113,7 @@ new Phaser.Game(/*…*/);
 
 You may want to stay within a minor version, e.g.,
 
-    npm install phaser@~3.60
+    npm install phaser@~3.70
 
 For beta testing:
 
