@@ -179,6 +179,7 @@ You can find project templates on GitHub.
 #### Vite
 
 - [Static Asset Handling](https://vitejs.dev/guide/assets.html)
+  - [The `public` directory](https://vitejs.dev/guide/assets.html#the-public-directory) — assets here are served and copied directly into the bundle, without importing
 - [Build Options: build.assetsInlineLimit](https://vitejs.dev/config/build-options.html#build-assetsinlinelimit) — set to `0`
 - [Shared Options: base](https://vitejs.dev/config/shared-options.html#base) — set to `./` if publishing to a subdirectory
 
