@@ -240,6 +240,20 @@ new Phaser.Game({
 };
 ```
 
+### Listing scenes after boot
+
+```js
+new Phaser.Game({
+  scene: [/* etc. */],
+  callbacks: {
+    postBoot: function (game) {
+      game.scene.dump();
+      // Look for output in console.
+    }
+  }
+});
+```
+
 ## Configuration
 
 You can create a scene from an object config or a class.
