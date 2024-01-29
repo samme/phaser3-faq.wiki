@@ -61,19 +61,23 @@ console.log('tile layers', tilemap.layers);
 console.log('tilesets', tilemap.tilesets);
 ```
 
-Link the texture to the tileset and then create tile layers:
+For each tileset, add an image:
 
 ```js
-const tileset = tilemap.addTilesetImage('tilesetName', 'tilesetTextureKey');
+const tileset = tilemap.addTilesetImage('name', 'textureKey');
+```
 
+For each layer, create a layer with at least one tileset:
+
+```
 const tileLayer = tilemap.createLayer('tileLayerName', tileset);
 ```
 
 The lazy way to create tilemap layers:
 
 ```js
-for (const { name } of map.layers) {
-  map.createLayer(name, tilemap.tilesets);
+for (const { name } of tilemap.layers) {
+  tilemap.createLayer(name, tilemap.tilesets);
 }
 ```
 
@@ -82,7 +86,23 @@ for (const { name } of map.layers) {
 Collisions with Arcade Physics
 ------------------------------
 
+`collide()` and `add.collider()` test only the tile IDs or locations set by `setCollision()` etc., `setTileIndexCallback()`, and `setTileLocationCallback()`. For the last two, your callback can return `false` to cancel separation with the tile.
 
+`overlap()` and `add.overlap()` test all intersecting tiles, including empty tiles. You can filter these out pretty easily if you need to.
+
+```js
+this.physics.add.overlap(
+  sprite,
+  tilemapLayer,
+  function onOverlap(sprite, tile) {
+    console.log("overlap", tile.x, tile.y);
+  },
+  function process(sprite, tile) {
+    // Tile not empty
+    return tile.index > -1;
+  }
+);
+```
 
 Object layers
 -------------
