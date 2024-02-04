@@ -91,10 +91,15 @@ import Phaser from './phaser.js';
 
 You can write your own code in ES modules; just use the `Phaser` global like usual.
 
+```html
+<script src='phaser.js'></script>
+<script type='module' src='main.js'></script>
+```
+
 ```js
 /* global Phaser */
 
-import { gameConfig } from './gameConfig';
+import { gameConfig } from './gameConfig.js';
 
 new Phaser.Game(gameConfig);
 ```
