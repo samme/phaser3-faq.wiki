@@ -119,7 +119,16 @@ The "in" functions are accelerating. The "out" functions are decelerating. The "
 
 The Tween events are `active`, `start`, `loop`, and `complete`. They all pass `(tween, targets)`.
 
-The TweenData events are `update`, `repeat`, and `yoyo`. They all pass `(tween, target, key, current, previous)`. Each TweenData sends its own event, so there is one call per property per target.
+The TweenData events are `update`, `repeat`, and `yoyo`. They all pass `(tween, target, key, current, previous)`. Each TweenData sends its own event, so there is one call per property per target. You can test the property key to be more specific:
+
+```js
+this.tweens.add({
+  // …
+  onYoyo: function (tween, target, key) {
+    if (key === 'x') target.toggleFlipX();
+  }
+});
+```
 
 - [callbacks](https://labs.phaser.io/view.html?src=src\tweens\callbacks.js)
 
