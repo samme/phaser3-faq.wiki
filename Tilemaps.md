@@ -1,9 +1,9 @@
-There is a good tutorial series:
+There is a good tutorial series, **Modular Game Worlds in Phaser 3**:
 
-- [Modular Game Worlds in Phaser 3 — Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6)
-- [Modular Game Worlds in Phaser 3 — Dynamic Platformer](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-2-dynamic-platformer-3d68e73d494a)
-- [Modular Game Worlds in Phaser 3 — Procedural Dungeon](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-3-procedural-dungeon-3bc19b841cd)
-- [Modular Game Worlds in Phaser 3 — Meet Matter.js](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-4-meet-matter-js-abf4dfa65ca1)
+- [Static Maps](https://medium.com/@michaelwesthadley/modular-game-worlds-in-phaser-3-tilemaps-1-958fc7e6bbd6) — tilesets, map from array, map from CSV, map from Tiled JSON, collisions with Arcade Physics
+- [Dynamic Platformer](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-2-dynamic-platformer-3d68e73d494a) — painting tiles, converting tiles to sprites, Arcade Physics hitboxes
+- [Procedural Dungeon](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-3-procedural-dungeon-3bc19b841cd) — blank layers, fill tiles, put tiles at
+- [Meet Matter.js](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-4-meet-matter-js-abf4dfa65ca1) — Matter Physics, convert tilemap layer, collision shapes
 
 Summary
 -------
