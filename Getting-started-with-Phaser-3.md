@@ -200,6 +200,10 @@ You can find project templates on GitHub.
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
 - [Asset Modules](https://webpack.js.org/guides/asset-modules/) — use [resource assets](https://webpack.js.org/guides/asset-modules/#resource-assets) instead of [inline assets](https://webpack.js.org/guides/asset-modules/#inlining-assets) or [general assets](https://webpack.js.org/guides/asset-modules/#general-asset-type) (v5); or use [file-loader](https://v4.webpack.js.org/loaders/file-loader/) instead of [url-loader](https://v4.webpack.js.org/loaders/url-loader/) (v4).
 
+#### Create React App
+
+- [Using the Public Folder](https://create-react-app.dev/docs/using-the-public-folder/)
+
 ### Typescript
 
 Phaser's type declarations are included if you install with npm. You can also download them from GitHub or [jsDelivr](https://www.jsdelivr.com/package/npm/phaser?path=types), in the `types` directory. Make sure the versions match.
