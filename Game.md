@@ -59,7 +59,19 @@ try {
 }
 ```
 
-Lights, shaders, sprite effects, tints, and certain game objects (Mesh, Rope) are WebGL-only features. [Extra blend modes](https://newdocs.phaser.io/docs/3.60.0/Phaser.BlendModes) are in Canvas 2d only.
+#### WebGL advantages
+
+- Lights, shaders, sprite effects, tints
+- Mesh, Nine Slice, and Rope game objects
+- Better performance, possibly
+
+#### Canvas 2d advantages
+
+- [Extra blend modes](https://newdocs.phaser.io/docs/3.70.0/Phaser.BlendModes)
+- Better performance for Canvas Texture and Text
+- Smaller build
+
+#### Render settings
 
 The default rendering settings are `antialias: true`, `antialiasGL: true`, and `roundPixels: true`. Before v3.70, the `roundPixels` default was `false`. `roundPixels` can also be set per camera.
 
@@ -68,7 +80,7 @@ The default rendering settings are `antialias: true`, `antialiasGL: true`, and `
 Pause and resume
 ----------------
 
-
+You can pause or resume the entire game with its `pause()` and `resume()` methods. You won't be able to resume the game from Phaser's input events, though, since they're also paused.
 
 Events
 ------
