@@ -125,9 +125,10 @@ Any game object that can be displayed is on the scene display list either at the
 You can print the contents of the display list:
 
 ```js
-// Make sure the browser console is open.
+// Open the browser console first to see `console.table()`.
+// You can also use `console.log()` instead.
 console.table(
-  this.sys.displayList.getChildren().map(o => Phaser.Utils.Objects.Pick(o, ['name', 'type', 'x', 'y', 'depth']))
+  this.sys.displayList.getChildren().map(o => ({ name: o.name, type: o.type, x: o.x, y: o.y, depth: o.depth }))
 );
 ```
 
