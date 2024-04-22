@@ -115,7 +115,7 @@ A File Pack needs at least one named section (e.g., `section1` above). If you're
 You can add assets to the load queue while the loader is running:
 
 ```js
-this.load.json('level1');
+this.load.json('level1', 'level1.json');
 this.load.on('filecomplete-json-level1', (key, type, data) => {
   this.load.image(data.images);
   this.load.spritesheet(data.spritesheets);
