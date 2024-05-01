@@ -96,6 +96,8 @@ You can emit and listen to your own events on this emitter as long you avoid Pha
 Registry
 --------
 
+The registry is the game's [data store](https://github.com/samme/phaser3-faq/wiki/Data).
+
 There's no way to pass registry data directly through the game config, but you can do it in a callback:
 
 ```js
