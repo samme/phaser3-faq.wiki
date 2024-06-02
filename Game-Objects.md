@@ -89,7 +89,7 @@ Game objects instantiated directly are not added to the scene display list or up
 const sprite = new Phaser.GameObjects.Sprite(this, 0, 0, 'mummy');
 ```
 
-The update list will also update any object with `active: true` and a `preUpdate` method:
+The update list will also update any object with `active: true` and a `preUpdate()` method:
 
 ```js
 this.sys.updateList.add({
@@ -607,7 +607,7 @@ or add it from the class:
 this.scene.add.existing(this);
 ```
 
-If you override the class's `preUpdate()` method, call the superclass method as well. Otherwise the game object may freeze.
+If you override the class's `preUpdate()` method, call the superclass method as well with the same arguments. Otherwise the game object may freeze.
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
@@ -625,7 +625,7 @@ A game object's `update()` method isn't called automatically. You can
 
 - call the `update()` method yourself; or
 - add the game object to a group with `runChildUpdate = true`; or
-- bind to the scene's UPDATE event:
+- bind the `update()` method to the scene's UPDATE event (the arguments match):
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
