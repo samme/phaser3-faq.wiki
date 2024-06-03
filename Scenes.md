@@ -61,9 +61,9 @@ function create() {
 
 ## Scene stuff
 
-Scenes have their own systems (bolded in the table below) as well as references to some global systems.
+Scenes have their own systems and plugins (bolded in the table below) as well as references to some global systems.
 
-The scene systems can be [mapped onto different property names](https://labs.phaser.io/edit.html?src=src\scenes\scene%20injection%20map.js) if you like.
+These can be [mapped onto different property names](https://labs.phaser.io/edit.html?src=src\scenes\scene%20injection%20map.js) if you like.
 
 | Scene        | Systems           | Notes                         |
 | ------------ | ----------------- | ----------------------------- |
@@ -107,6 +107,8 @@ Every scene in the Scene Manager's list is an object (instance) that's been boot
 
 It's simplest to use the game config. When only one scene is given, it is started automatically.
 
+#### A scene config in the game config
+
 ```js
 const sceneConfig = { create: function () {/*…*/} };
 
@@ -114,6 +116,8 @@ new Phaser.Game({
   scene: sceneConfig
 });
 ```
+
+#### A scene class in the game config
 
 ```js
 class Scene extends Phaser.Scene {
@@ -124,6 +128,8 @@ new Phaser.Game({
   scene: Scene
 });
 ```
+
+#### A scene instance in the game config
 
 ```js
 class Scene extends Phaser.Scene {
@@ -137,6 +143,8 @@ new Phaser.Game({
 
 You may also use `scene.add()`, although there's no great advantage in this case. `autoStart` (the third argument) means start the scene at the time that's added.
 
+#### Add a scene from a config object
+
 ```js
 const sceneConfig = { create: function () {/*…*/} };
 
@@ -148,6 +156,8 @@ new Phaser.Game({
   }
 });
 ```
+
+#### Add a scene from a scene class
 
 ```js
 class Scene extends Phaser.Scene {
@@ -162,6 +172,8 @@ new Phaser.Game({
   }
 });
 ```
+
+#### Add a scene from a scene instance
 
 ```js
 class Scene extends Phaser.Scene {
@@ -184,7 +196,7 @@ Beware that with `scene.add()`, it's possible provide conflicting scene keys:
 game.scene.add('yin', new Scene('yang'), true);
 ```
 
-In this case the scene is instantiated as 'yang' and then the Scene Manager changes it to 'yin'.
+In this case the scene is instantiated with the key 'yang' and then the Scene Manager changes the key to 'yin'.
 
 ### Examples: multi-scene game
 
@@ -192,8 +204,9 @@ In a multi-scene game, each scene needs a unique key.
 
 Again, it's easiest to add scenes in the game config. The first scene plus any additional scenes with `{ active: true }` are started automatically.
 
+#### Multiple scene configs in the game config
+
 ```js
-// Scene config objects:
 const bootSceneConfig = { key: 'boot', /*…*/ };
 const playSceneConfig = { key: 'play', /*…*/ };
 const uiSceneConfig = { key: 'ui', active: true };
@@ -203,6 +216,8 @@ new Phaser.Game({
   scene: [ bootSceneConfig, playSceneConfig, uiSceneConfig ]
 }; 
 ```
+
+#### Multiple scene instances in the game config
 
 ```js
 // Scene classes:
@@ -218,7 +233,7 @@ new Phaser.Game({
 
 You can [configure scenes](#scene-configuration) in their constructors instead if you like.
 
-### Example: multiple scenes from a base config
+#### Multiple scenes from a base config
 
 ```js
 const levelSceneConfig = { preload, create, update };
@@ -230,7 +245,7 @@ new Phaser.Game({
 };
 ```
 
-### Example: multiple scenes from one class
+#### Multiple scenes from one class
 
 ```js
 class LevelScene {/*…*/};
@@ -240,7 +255,35 @@ new Phaser.Game({
 };
 ```
 
-### Listing scenes after boot
+#### A 2-scene game
+
+```js
+class Boot extends Phaser.Scene {
+  // Load assets
+  preload() {}
+
+  // Start Play scene
+  create() {}
+}
+
+class Play extends Phaser.Scene {
+  // Create game objects with loaded assets
+  create() {}
+
+  // Update the scene
+  update() {}
+}
+
+new Phaser.Game({
+  scene: [
+    // Only 'boot' will start.
+    new Boot('boot'),
+    new Play('play')
+  ]
+});
+```
+
+### Listing scenes after game boot
 
 ```js
 new Phaser.Game({
@@ -255,8 +298,6 @@ new Phaser.Game({
 ```
 
 ## Configuration
-
-You can create a scene from an object config or a class.
 
 ### From an object config
 
@@ -329,7 +370,7 @@ Physics plugins are different. They are installed in a scene if the game config'
 
 ## Rendering
 
-Scenes render from first to last (bottom to top). You can rearrange them with Scene Manager methods like `bringToTop()`, or `sendToBack()`, but this isn't typical. Don't use these methods to "fix" visibility problems when changing scenes — you should probably be using sleep/wake or start/stop instead.
+Scenes render from first to last (bottom to top). You can rearrange them with Scene Manager methods like `bringToTop()`, or `sendToBack()`, but this is unusual, except for some visual effects. Don't use these methods to "fix" visibility problems when changing scenes — you should probably be using sleep/wake or start/stop instead. Remember you can add all your scene definitions to the game config and so establish the rendering order there, even for scenes that aren't started immediately.
 
 You can toggle a scene's visibility with `scene.setVisible()`. This doesn't change the scene's status.
 
@@ -351,9 +392,13 @@ A scene that has been removed/destroyed has status `DESTROYED`. It can't be used
 
 A scene is **active** only during `START`, `LOADING`, `CREATING`, and `RUNNING`; and **visible** only during `START`, `LOADING`, `CREATING`, `RUNNING`, and `PAUSED`.
 
+## Configuring a scene cycle
+
 ## Changing scenes
 
 There are a lot of ways, because it depends on what you want to do, and Phaser lets you run multiple scenes at once.
+
+### The scene operations
 
 The basic operation pairs are **pause–resume**, **sleep–wake**, and **shutdown–start**.
 
@@ -365,9 +410,27 @@ And to move to a modal scene and back, you might exit the gameplay scene with **
 
 With scenes like menu or title screens that you expect the player to revisit, you have a choice of **sleep–wake** or **shutdown–start**. The sleep–wake pattern may be more manageable. It's easier to reason about scenes that start only once.
 
-The "double" scene control methods are `start()` and `switch()`; they affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
+### The scene control methods
 
-### start()
+#### The simple methods
+
+- `launch()` and `stop()` do start and shutdown.
+- `sleep()` and `wake()` do sleep and wake.
+- `pause()` and `resume()` do pause and resume.
+
+#### The conditional methods
+
+- `run()` may start, wake, or resume a scene
+- `switch()` may start or wake a scene
+
+#### The "double" methods
+
+These affect both the target scene and the calling scene. They're convenient for moving through scenes one at a time.
+
+- `start()` stops the calling scene.
+- `switch()` sleeps the calling scene.
+
+#### start()
 
 `start('target')` starts the target scene and stops the calling scene. It's equivalent to `stop().launch('target')`.
 
@@ -384,7 +447,7 @@ this.scene.start('C');
 this.scene.start('A');
 ```
 
-### switch()
+#### switch()
 
 `switch('target')` starts or wakes the target scene and sleeps the calling scene.
 
@@ -415,11 +478,11 @@ if (this.scene.isSleeping('target') {
 
 `switch()` **restarts** a paused scene, never resumes it — cf. `run()`.
 
-### launch()
+#### launch()
 
 `launch()` starts or restarts the target scene. It never resumes or wakes — cf. `run()`.
 
-### run()
+#### run()
 
 `run()` resumes the target scene if paused; wakes it if sleeping; restarts it if running; and starts it otherwise.
 
@@ -565,6 +628,8 @@ this.registry.set('levelSceneKey', 'level2');
 
 this.scene.add(this.registry.get('levelSceneKey'), Level, true);
 ```
+
+## Transitions
 
 ## Appendix
 
