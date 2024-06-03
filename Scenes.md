@@ -5,7 +5,7 @@ Scenes are the "worlds" of your Phaser game and where you will do most of your w
 The scene callback methods are `init()`, `preload()`, `create()`, and `update()`. The archetypal callback pattern is
 
 ```js
-// Configure the scene
+// Configure this scene cycle
 function init(data) {}
 
 // Queue assets for downloading
@@ -101,7 +101,7 @@ Scenes can be created from a class or a config object. They're added to the game
 - The scene is booted.
 - The scene is started, if you indicated so.
 
-Every scene in the Scene Manager's list is an object (instance) that's been booted. They last until they're removed (destroyed).
+Every scene in the Scene Manager's list is an object (instance) that's been booted, and lasts until it's removed (destroyed).
 
 ### Examples: single-scene game
 
