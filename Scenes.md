@@ -531,7 +531,8 @@ You can't reuse the key until the original scene is removed.
 #### A scene removing itself
 
 ```js
-// After destruction `this.scene` will be gone.
+// After destruction, `this.scene` and `this.sys.scenePlugin` are unusable.
+// So we need to use the manager directly.
 const { manager } = this.scene;
 
 this.events.once('destroy', () => {
@@ -544,11 +545,25 @@ this.scene.remove();
 #### A second scene removing the first
 
 ```js
-oldScene.events.once('destroy', () => {
+sceneToRemove.events.once('destroy', () => {
   this.scene.add('key', newScene);
 }
 
-this.scene.remove('key');
+this.scene.remove(sceneToRemove);
+```
+
+#### An alternative
+
+Instead of juggling scene keys, you can use dynamic keys.
+
+```js
+this.registry.set('levelSceneKey', 'level1');
+
+this.scene.remove(this.registry.get('levelSceneKey'));
+
+this.registry.set('levelSceneKey', 'level2');
+
+this.scene.add(this.registry.get('levelSceneKey'), Level, true);
 ```
 
 ## Appendix
