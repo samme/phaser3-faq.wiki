@@ -70,6 +70,12 @@ You can change each camera's `roundPixels` property. By default it's the same va
 
 `startFollow()` also sets the camera's `roundPixels` property, even if the `roundPixels` argument is omitted.
 
+Effects
+-------
+
+- [Camera effect with `setPostPipeline()`](https://labs.phaser.io/edit.html?src=src\camera\change%20camera%20shader.js "change camera shader")
+- [Camera effect with `postFX`](https://labs.phaser.io/edit.html?src=src/fx\vignette\vignette%20camera.js "vignette camera")
+
 Bounds
 ------
 
