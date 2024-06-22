@@ -70,7 +70,7 @@ You can change each camera's `roundPixels` property. By default it's the same va
 
 `startFollow()` also sets the camera's `roundPixels` property, even if the `roundPixels` argument is omitted.
 
-Effects
+Shaders
 -------
 
 - [Camera effect with `setPostPipeline()`](https://labs.phaser.io/edit.html?src=src\camera\change%20camera%20shader.js "change camera shader")
@@ -99,7 +99,7 @@ The camera deadzone (if set) is an area where the follow target can move (relati
 Effects
 -------
 
-Cameras have timed fade, flash, pan, rotate, shake, and zoom effects. See the methods for details. Most methods won't interrupt an ongoing effect unless you pass `force = true`. You can reset a given effect with, e.g., `fadeEffect.reset()` or `flashEffect.reset()`. You can monitor an ongoing effect with, e.g., `fadeEffect.isRunning`, `fadeEffect.progress`, etc.
+Cameras have timed **fade**, **flash**, **pan**, **rotate**, **shake**, and **zoom** effects. See the methods for details. Most methods won't interrupt an ongoing effect unless you pass `force = true`. You can reset a given effect with, e.g., `fadeEffect.reset()` or `flashEffect.reset()`. You can monitor an ongoing effect with, e.g., `fadeEffect.isRunning`, `fadeEffect.progress`, etc.
 
 You shouldn't start a camera effect during every update. For that you should be using methods like `centerOn()`, `setRotation()`, `setZoom()` instead.
 
