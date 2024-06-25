@@ -31,6 +31,7 @@ console.log(this.textures.get('mummy').getFrameNames());
 ```
 
 ```js
+// Create animation 'mummyWalk' from frames 0, 1, 2 of texture 'mummy':
 this.anims.create({
   key: 'mummyWalk',
   frames: [ { key: 'mummy', frame: 0 },
@@ -38,6 +39,8 @@ this.anims.create({
             { key: 'mummy', frame: 2 }  ]
 });
 ```
+
+You can of course create animations using any technique.
 
 ```js
 // We have 3 textures with identical frame patterns.
@@ -51,11 +54,11 @@ const anims = {
 };
 
 for (const textureKey of textureKeys) {
-  for (const suffix of anims) {
-    // 'giant:idle', 'giant:walk', etc.
+  for (const animName of anims) {
     this.anims.create({
-      key: `${textureKey}:${suffix}`,
-      frames: anims[suffix]
+      // 'giant:idle', 'giant:walk', etc.
+      key: `${textureKey}:${animName}`,
+      frames: anims[animName]
     });
   }
 }
