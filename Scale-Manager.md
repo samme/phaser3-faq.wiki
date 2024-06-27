@@ -1,11 +1,11 @@
 The Scale Manager is a global system found on the game's `scale` property and on each scene's `scale` property (`this.scale`). Its `width` and `height` (`this.scale.width` and `this.scale.height`, in a scene) are the current game dimensions, in game pixels.
 
-Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Types.Core.GameConfig).
+Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.80.0/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.80.0/focus/Phaser.Types.Core.GameConfig).
 
 Easy mode
 ---------
 
-Use scale mode [FIT](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.ScaleModes.FIT) or [NONE](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Scale.ScaleModes.NONE) and the default parent.
+Use scale mode [FIT](https://newdocs.phaser.io/docs/3.80.0/focus/Phaser.Scale.ScaleModes.FIT) or [NONE](https://newdocs.phaser.io/docs/3.80.0/focus/Phaser.Scale.ScaleModes.NONE) and the default parent.
 
 Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML knowledge.
 
@@ -17,7 +17,7 @@ The parent is the HTML element where the game canvas is inserted. The default pa
 You can give an [HTML Element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) or its [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) as a `parent` config value. Generally, the parent needs an effective height that isn't `auto` for scaling or resizing to work correctly.
 
 ```html
-<div id=parent></parent>
+<div id="parent"></div>
 
 <script>new Phaser.Game({ parent: 'parent' });</script>
 ```
@@ -31,10 +31,10 @@ If you're using scale mode NONE, you will probably set the viewport width to the
 <meta name="viewport" content="width=1024">
 ```
 
-If you're using one of the scaling modes, you will probably set the viewport width to the device width.
+If you're using one of the scaling modes, you will probably set the viewport width to the initial width.
 
 ```html
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="initial-scale=1">
 ```
 
 - [Viewport meta tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag)
@@ -72,7 +72,9 @@ Scale modes
 
 The Scale Manager does whole-canvas scaling or resizing, depending on the scale mode you choose.
 
-**Scaling** means canvas pixels are mapped onto CSS pixels. The game dimensions (`width`, `height`, `gameSize`) stay the same; only the display dimensions (`displaySize`) change. The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`. With scale mode `NONE`, you can also scale the canvas with `zoom`.
+**Scaling** means canvas pixels are mapped onto CSS pixels. The game dimensions (`width`, `height`, `gameSize`) stay the same; only the display dimensions (`displaySize`) change. The scaling modes are `FIT`, `ENVELOP`, `HEIGHT_CONTROLS_WIDTH`, and `WIDTH_CONTROLS_HEIGHT`. 
+
+With scale mode `NONE`, you can also scale the canvas by a fixed multiple with `zoom`.
 
 **Resizing** means pixels are added or removed from the canvas context itself. The game and display dimensions are identical. This happens with scale mode `RESIZE`.
 
@@ -129,4 +131,3 @@ Problems
 ![A debug view of the Scale Manager's values](https://repository-images.githubusercontent.com/314664684/cf308080-d4ba-11eb-8edd-6786eb2fc0d2)
 
 - [phaser-plugin-debug-game-scale](https://github.com/samme/phaser-plugin-debug-game-scale)
-
