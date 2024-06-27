@@ -125,8 +125,11 @@ Any game object that can be displayed is on the scene display list either at the
 You can print the contents of the display list:
 
 ```js
-// Open the browser console first to see `console.table()`.
-// You can also use `console.log()` instead.
+console.log('scene display list', this.sys.displayList.getChildren());
+```
+
+```js
+// Fancy display. Open the browser console first to see output from `console.table()`.
 console.table(
   this.sys.displayList.getChildren().map(o => ({ name: o.name, type: o.type, x: o.x, y: o.y, depth: o.depth }))
 );
@@ -136,6 +139,26 @@ If you want to see the results of depth sorting, wrap this in
 
 ```js
 this.events.once('render', () => {/* … */});
+```
+
+The Update List
+---------------
+
+```js
+console.log('scene update list', this.sys.updateList.getActive());
+```
+
+```js
+// Fancy display. Open the browser console first to see output from `console.table()`.
+console.table(
+  this.sys.updateList.getActive().map(o => ({ name: o.name, type: o.type, active: o.active }))
+);
+```
+
+Modifications to the scene update list are queued, so if you have just made changes (such as creating or destroying game objects), wrap these in
+
+```js
+this.events.once('update', () => {/* … */});
 ```
 
 Textures
