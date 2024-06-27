@@ -9,7 +9,7 @@ The game loop steps based on requestAnimationFrame() (preferred) or setTimeout()
 
 You can check the [frame rate distribution for setInterval() and requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) on your device. (`setInterval()` has similar timing to `setTimeout()`.)
 
-Let's look at the game loop timing in the context of its default configuration.
+Let's look at the game loop timing in the context of its default configuration. ([View these in a running Phaser game](https://codepen.io/samme/full/KbdXad).)
 
 | name           | default value | description                                                                                   |
 |----------------|---------------|-----------------------------------------------------------------------------------------------|
