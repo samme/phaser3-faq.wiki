@@ -37,11 +37,11 @@ new Phaser.Game({
   callbacks: {
     preBoot: function (game) {
       // Config (including defaults) has been created.
-      console.log('config' game.config);
+      console.log('game config' game.config);
     },
     postBoot: function (game) {
       // Game canvas has been created.
-      console.log('canvas', game.canvas);
+      console.log('game canvas', game.canvas);
     }
   }
 });
@@ -58,6 +58,10 @@ try {
   alert('This game requires WebGL.');
 }
 ```
+
+After Phaser boots it prints `WebGL` or `Canvas` in the console depending on which renderer was selected.
+
+You can check [WebGL support on your device](https://get.webgl.org).
 
 #### WebGL advantages
 
