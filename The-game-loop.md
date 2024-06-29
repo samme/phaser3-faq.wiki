@@ -1,11 +1,9 @@
 Timing
 ------
 
-[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) steps based on [requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) (preferred) or [setTimeout()](https://developer.mozilla.org/en-US/docs/Web/API/setTimeout). 
+[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) steps based on [requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) (preferred) or [setTimeout()](https://developer.mozilla.org/en-US/docs/Web/API/setTimeout) at a target interval. 
 
-`requestAnimationFrame()` is usually 60Hz or higher (on fast displays), but it can be lower (e.g., 30Hz) when a device is in low-power mode or on a different-origin document frame that the user hasn't clicked on.
-
-`setTimeout()` can give intervals of at least 4ms, but probably larger than that in practice.
+`requestAnimationFrame()` generally matches the display refresh rate (commonly 60Hz, higher on fast displays), but it can be lower (e.g., 30Hz) when a device is in low-power mode or the game is running in a different-origin document frame that the user hasn't clicked on. `requestAnimationFrame()` is usually paused by the browser in background tabs or hidden document frames.
 
 You can check the [frame rate distribution for setInterval() and requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) on your device. ([setInterval()](https://developer.mozilla.org/en-US/docs/Web/API/setInterval) has similar timing to `setTimeout()`.)
 
@@ -28,11 +26,36 @@ Some common configurations
 
 When `forceSetTimeOut` is off, you probably shouldn't change `target`.
 
-You could increase `min`, but it should be much smaller than `target`.
+You could increase `min`, but it should be much smaller than `target`, otherwise you'll produce time distortion from tto much clamping. 
 
-The default `panicMax` is rather large, so you could reduce it or set it to `0` to disable it.
+The default `panicMax` is rather large, so you could [reduce it](https://codepen.io/samme/pen/QWRRojj?editors=0010) or [set it to `0` to disable it](https://codepen.io/samme/pen/LYNObRY).
 
-If you turn off `smoothStep`, there's no delta smoothing, clamping, or cool down.
+Turning off `smoothStep` turns off delta smoothing, clamping, and [cool down](https://codepen.io/samme/pen/bGdaPJm).
+
+Limiting FPS with `limit`
+-------------------------
+
+When you set `limit`, the game loop skips animation frames from the browser until the minimum delta is reached. (`actualFps` will show the browser's frame rate, not game's step rate.)
+
+On a 60Hz display, [a limit of 33 fps](https://codepen.io/samme/pen/oNRRBaR) is smoother than [30 fps](https://codepen.io/samme/pen/PoBKwQb) because of the variance in animation frame deltas.
+
+Limiting FPS with `forceSetTimeOut` and `target`
+------------------------------------------------
+
+```js
+new Phaser.Game({
+  fps: {
+    forceSetTimeOut: true,
+    target: 30,
+  }
+});
+```
+
+`target` probably shouldn't be set above `60` except for testing (for logical update deltas). Theoretically it could be high as `240` but you would just be wasting renders.
+
+When `forceSetTimeOut` is on, the actual step rate is always slightly slower than `target`.
+
+Be careful spelling `forceSetTimeOut`.
 
 Cool down ☃️
 ---------
