@@ -5,14 +5,14 @@ Timing
 
 `requestAnimationFrame()` generally matches the display refresh rate (commonly 60Hz, higher on fast displays), but it can be lower (e.g., 30Hz) when a device is in low-power mode or the game is running in a different-origin document frame that the user hasn't clicked on. `requestAnimationFrame()` is usually paused by the browser in background tabs or hidden document frames.
 
-You can check the [frame rate distribution for setInterval() and requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) on your device. ([setInterval()](https://developer.mozilla.org/en-US/docs/Web/API/setInterval) has similar timing to `setTimeout()`.)
+You can check the [frame rate distribution for requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) (click ** requestAnimationFrame** in the top menu) on your device.
 
 Let's look at the game loop timing in the context of its default configuration.
 
 | name           | default value | description                                                                                   |
 |----------------|---------------|-----------------------------------------------------------------------------------------------|
 | min            | 5             | The maximum acceptable delta is 200 ms (5 fps).                                                       |
-| target         | 60            | The ideal delta is 16.6 ms (60 fps).                                                                   |
+| target         | 60            | The expected delta is 16.6 ms (60 fps).                                                                   |
 | limit          | 0             | No rate limit. Every animation frame from the browser causes one game step with the frame delta. |
 | forceSetTimeOut| false         | Use requestAnimationFrame().                                                                  |
 | deltaHistory   | 10            | Use 10 consecutive frame deltas to calculate the smoothed value.                              |
