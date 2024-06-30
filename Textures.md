@@ -82,7 +82,7 @@ Usually you won't be creating textures directly. Phaser creates textures for you
 
 - `load.image()` creates a texture with the single frame `__BASE`.
 - `load.spritesheet()` creates a texture with frames named as integers starting from `0`, plus `__BASE`.
-- `load.atlas()` creates a texture with frames named in the atlas data, plus `__BASE`.
+- `load.atlas()` or `load.unityAtlas()` creates a texture with frames named in the atlas data, plus `__BASE`.
 - `load.multiatlas()` creates the same, with multiple source images
 
 In Phaser terms a "spritesheet" has uniform cells in rows or columns and an "atlas" has frames in any size and position. Phaser can load atlases created by Texture Packer (any "Phaser 3" format) or Unity.
@@ -100,6 +100,23 @@ You can make a second texture from the same source this way, maybe if you wanted
 
 ```js
 this.textures.addImage('mummyCopy', this.textures.get('mummy').getSourceImage());
+```
+
+Setting custom pivot points (origin)
+------------------------------------
+
+```js
+for (const frame of Object.values(this.textures.get('sprites').frames)) {
+  if (frame.name === '__BASE') {
+      continue;
+  }
+
+  frame.customPivot = true;
+  frame.pivotX = 0.5;
+  frame.pivotY = 1;
+
+  console.log(frame.texture.key, frame.name, frame.pivotX, frame.pivotY);
+}
 ```
 
 Adding frames
@@ -123,10 +140,11 @@ batTexture.frames[aspFrame.name] = aspFrame;
 batTexture.frameTotal += 1;
 ```
 
-You can add frames to any texture. Here you can "convert" a single-frame image into a spritesheet:
+You can add frames to any texture. Here you can "convert" a single-frame texture into a multi-frame spritesheet texture:
 
 ```js
 this.load.image('example', 'example.png');
+
 this.load.once('filecomplete-image-example', () => {
   const texture = this.textures.get('image');
   
