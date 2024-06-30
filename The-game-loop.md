@@ -26,7 +26,7 @@ Some common configurations
 
 When `forceSetTimeOut` is off, you probably shouldn't change `target`.
 
-You could increase `min`, but it should be much smaller than `target`, otherwise you'll produce time distortion from tto much clamping. 
+You could increase `min`, but it should be much smaller than `target`, otherwise you'll produce time distortion from too much clamping. 
 
 The default `panicMax` is rather large, so you could [reduce it](https://codepen.io/samme/pen/QWRRojj?editors=0010) or [set it to `0` to disable it](https://codepen.io/samme/pen/LYNObRY).
 
@@ -35,9 +35,18 @@ Turning off `smoothStep` turns off delta smoothing, clamping, and [cool down](ht
 Limiting FPS with `limit`
 -------------------------
 
-When you set `limit`, the game loop skips animation frames from the browser until the minimum delta is reached. (`actualFps` will show the browser's frame rate, not game's step rate.)
+```js
+new Phaser.Game({
+  fps: {
+    limit: 33,
+    target: 30
+  }
+});
+```
 
-On a 60Hz display, [a limit of 33 fps](https://codepen.io/samme/pen/oNRRBaR) is smoother than [30 fps](https://codepen.io/samme/pen/PoBKwQb) because of the variance in animation frame deltas.
+When you set `limit`, the game loop skips animation frames from the browser until the minimum delta is reached. (`actualFps` will show the browser's frame rate, not the game's step rate.)
+
+On a 60Hz display, [a 33 fps limit](https://codepen.io/samme/pen/oNRRBaR) is smoother than [a 30 fps limit](https://codepen.io/samme/pen/PoBKwQb) because of the variance in animation frame deltas.
 
 Limiting FPS with `forceSetTimeOut` and `target`
 ------------------------------------------------
@@ -46,18 +55,16 @@ Limiting FPS with `forceSetTimeOut` and `target`
 new Phaser.Game({
   fps: {
     forceSetTimeOut: true,
-    target: 30,
+    target: 30
   }
 });
 ```
 
-`target` probably shouldn't be set above `60` except for testing (for logical update deltas). Theoretically it could be high as `240` but you would just be wasting renders.
+`target` probably shouldn't be set above `60` except for testing logical update deltas.
 
-When `forceSetTimeOut` is on, the actual step rate is always slightly slower than `target`.
-
-Be careful spelling `forceSetTimeOut`.
+When `forceSetTimeOut` is on, the actual step rate may be slightly slower than `target`, because of how `setTimeout()` works.
 
 Cool down ☃️
 ---------
 
-The cool down feature happens **when the game starts** and if the user returns to a browser tab or document frame after leaving. It ignores the actual delta from the browser and uses the ideal delta instead until `panicMax` frames have elapsed. The purpose is to provide a consistent delta value during a period when the actual deltas can be unstable, but it can cause time distortion. 
+The cool down feature happens **when the game starts** and if the user returns to a browser tab or document frame after leaving (refocusing). During the cool down period, the game loop ignores the actual deltas from the browser and uses the target delta instead until `panicMax` frames have elapsed. The purpose is to provide a consistent delta value during a period when the actual deltas can be unstable, but it can cause time distortion (for the period of the cool down) if the actual deltas are very different from the target (16.6 ms by default). 
