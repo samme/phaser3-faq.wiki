@@ -1,11 +1,13 @@
+[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) uses a **variable step** with **delta time scaling**. Some systems (Arcade Physics, Tweens) use fixed steps within that.
+
 Timing
 ------
 
-[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) steps based on [requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) (preferred) or [setTimeout()](https://developer.mozilla.org/en-US/docs/Web/API/setTimeout) at a target interval. 
+The game loop steps based on [requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) (preferred) or [setTimeout()](https://developer.mozilla.org/en-US/docs/Web/API/setTimeout) at a target interval. Unless you use `limit`, the game makes one step (update and render) per animation frame.
 
 `requestAnimationFrame()` generally matches the display refresh rate (commonly 60Hz, higher on fast displays), but it can be lower (e.g., 30Hz) when a device is in low-power mode or the game is running in a different-origin document frame that the user hasn't clicked on. `requestAnimationFrame()` is usually paused by the browser in background tabs or hidden document frames.
 
-You can check the [frame rate distribution for requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) (click ** requestAnimationFrame** in the top menu) on your device.
+You can check the [frame rate distribution for requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) (click **requestAnimationFrame** in the top menu) on your device.
 
 Let's look at the game loop timing in the context of its default configuration.
 
