@@ -18,7 +18,7 @@ Let's look at the game loop timing in the context of its default configuration.
 | limit          | 0             | No rate limit. Every animation frame from the browser causes one game step with the frame delta. |
 | forceSetTimeOut| false         | Use requestAnimationFrame().                                                                  |
 | deltaHistory   | 10            | Use 10 consecutive frame deltas to calculate the smoothed value.                              |
-| panicMax       | 120           | During cool down, use the ideal delta for 120 frames.                                         |
+| panicMax       | 120           | During cool down, use the target delta for 120 frames instead of the actual delta.                                     |
 | smoothStep     | true          | Smooth the raw deltas and discard any deltas above 200 ms. 
 
 [View these in a running Phaser game](https://codepen.io/samme/full/KbdXad).
@@ -26,7 +26,7 @@ Let's look at the game loop timing in the context of its default configuration.
 Some common configurations
 --------------------------
 
-When `forceSetTimeOut` is off, you probably shouldn't change `target`.
+When `forceSetTimeOut` is off, you probably shouldn't change `target`. 
 
 You could increase `min`, but it should be much smaller than `target`, otherwise you'll produce time distortion from too much clamping. 
 
