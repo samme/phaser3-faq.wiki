@@ -1,13 +1,15 @@
-[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) uses a **variable step** with **delta time scaling**. Some systems (Arcade Physics, Tweens) use fixed steps within that. [Matter Physics](https://phaser.discourse.group/t/matter-physics-in-phaser-v3-60/13398) uses its own variable-step loop, which can be problematic.
+[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) uses a **variable step** with **delta time scaling**. Some systems (Arcade Physics, Tweens) use fixed steps within the main step. [Matter Physics](https://phaser.discourse.group/t/matter-physics-in-phaser-v3-60/13398) uses its own variable-step loop, which can be problematic.
 
-The game loop's [now](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#now) and [delta](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#delta) are the values passed as `time` and `delta` to the scene `update()` and similar callbacks. You should use `delta` for your own timing logic (i.e., apart from Phaser's animations, physics, timers, and tweens). **Never use** [actualFps](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#actualFps) for timing logic; it's intended as a summary statistic.
+The game loop's [now](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#now) and [delta](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#delta) are the values passed as `time` and `delta` to the scene `update()` and similar callbacks. You should use `delta` for any of your own timing logic (i.e., apart from Phaser's animations, physics, timers, and tweens). **Never use** [actualFps](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#actualFps) for timing logic; it's intended as a summary statistic.
 
 Timing
 ------
 
 The game loop steps based on [requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) (preferred) or [setTimeout()](https://developer.mozilla.org/en-US/docs/Web/API/setTimeout) at a target interval. Unless you use `limit`, the game makes one step (update and render) per animation frame.
 
-`requestAnimationFrame()` generally matches the display refresh rate (commonly 60Hz, higher on fast displays), but it can be lower (e.g., 30Hz) when a device is in low-power mode or the game is running in a different-origin document frame that the user hasn't clicked on. `requestAnimationFrame()` is usually paused by the browser in background tabs or hidden document frames.
+`requestAnimationFrame()` generally matches the display refresh rate (commonly 60Hz, higher on fast displays), but it can be lower (e.g., 30Hz) when a device is in low-power mode or the game is running in a different-origin document frame that the user hasn't clicked on. `requestAnimationFrame()` is usually paused by the browser in background tabs or hidden document frames, so the game won't step at all then.
+
+`setTimeout()` generally follows the target interval or a little slower, but it's not necessarily synchronized to the display.
 
 You can check the [frame rate distribution for requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) (click **requestAnimationFrame** in the top menu) on your device.
 
@@ -20,7 +22,7 @@ Let's look at the game loop timing in the context of its default configuration.
 | limit          | 0             | No rate limit. Every animation frame from the browser causes one game step with the frame delta. |
 | forceSetTimeOut| false         | Use requestAnimationFrame().                                                                  |
 | deltaHistory   | 10            | Use 10 consecutive frame deltas to calculate the smoothed value.                              |
-| panicMax       | 120           | During cool down, use the target delta for 120 frames instead of the actual delta.                                     |
+| panicMax       | 120           | During cool down, use the target delta (16.6 ms) for 120 frames instead of the actual delta.                                     |
 | smoothStep     | true          | Smooth the raw deltas and discard any deltas above 200 ms. 
 
 [View these in a running Phaser game](https://codepen.io/samme/full/KbdXad).
@@ -64,9 +66,21 @@ new Phaser.Game({
 });
 ```
 
-`target` probably shouldn't be set above `60` except for testing logical update deltas.
+Increasing the update rate with `forceSetTimeOut` and `target`
+--------------------------------------------------------------
 
-When `forceSetTimeOut` is on, the actual step rate may be slightly slower than `target`, because of how `setTimeout()` works.
+For testing your game's logic with a small delta, you can use a large `target`. Just bear in mind that any extra renders are wasted!
+
+```js
+new Phaser.Game({
+  fps: {
+    // For testing only, try deltas as small as 4-5 ms.
+    // 240 Hz is a hard maximum for `setTimeout()`.
+    forceSetTimeOut: true,
+    target: 240
+  }
+});
+```
 
 Cool down ☃️
 ---------
