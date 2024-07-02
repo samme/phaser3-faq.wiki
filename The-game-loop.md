@@ -1,4 +1,6 @@
-[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) uses a **variable step** with **delta time scaling**. Some systems (Arcade Physics, Tweens) use fixed steps within that.
+[Phaser's game loop](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep) uses a **variable step** with **delta time scaling**. Some systems (Arcade Physics, Tweens) use fixed steps within that. [Matter Physics](https://phaser.discourse.group/t/matter-physics-in-phaser-v3-60/13398) uses its own variable-step loop, which can be problematic.
+
+The game loop's [now](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#now) and [delta](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#delta) are the values passed as `time` and `delta` to the scene `update()` and similar callbacks. You should use `delta` for your own timing logic (i.e., apart from Phaser's animations, physics, timers, and tweens). **Never use** [actualFps](https://newdocs.phaser.io/docs/3.80.0/Phaser.Core.TimeStep#actualFps) for timing logic; it's intended as a summary statistic.
 
 Timing
 ------
