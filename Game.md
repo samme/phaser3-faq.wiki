@@ -67,13 +67,14 @@ You can check [WebGL support on your device](https://get.webgl.org).
 
 - Lights, shaders, sprite effects, tints
 - Mesh, Nine Slice, and Rope game objects
-- Better performance, possibly
+- Better performance, usually
 
 #### Canvas 2d advantages
 
 - [Extra blend modes](https://newdocs.phaser.io/docs/3.70.0/Phaser.BlendModes)
 - Better performance for Canvas Texture and Text
 - Smaller build
+- Slightly faster startup and canvas resizing
 
 #### Render settings
 
