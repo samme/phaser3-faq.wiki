@@ -50,6 +50,15 @@ new Phaser.Game({
 });
 ```
 
+```js
+new Phaser.Game({
+  fps: {
+    limit: 66,
+    target: 60
+  }
+});
+```
+
 When you set `limit`, the game loop skips animation frames from the browser until the minimum delta is reached. (`actualFps` will show the browser's frame rate, not the game's step rate.)
 
 On a 60Hz display, [a 33 fps limit](https://codepen.io/samme/pen/oNRRBaR) is smoother than [a 30 fps limit](https://codepen.io/samme/pen/PoBKwQb) because of the variance in animation frame deltas.
