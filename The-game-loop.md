@@ -27,8 +27,8 @@ Let's look at the game loop timing in the context of its default configuration.
 
 [View these in a running Phaser game](https://codepen.io/samme/full/KbdXad).
 
-Some common configurations
---------------------------
+Some configurations
+-------------------
 
 When `forceSetTimeOut` is off, you probably shouldn't change `target`. 
 
