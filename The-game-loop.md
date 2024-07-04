@@ -11,7 +11,7 @@ The game loop steps based on [requestAnimationFrame()](https://developer.mozilla
 
 `setTimeout()` generally follows the target interval or a little slower, but it's not necessarily synchronized to the display.
 
-You can check the [frame rate distribution for requestAnimationFrame()](http://laucheukhim.github.io/frame-rate-distribution/) (click **requestAnimationFrame** in the top menu) on your device.
+You can check the [frame rate distribution for requestAnimationFrame()](https://www.testufo.com/animation-time-graph#scale=40&ppf=1&measure=interval&busywait=0) on your device.
 
 Let's look at the game loop timing in the context of its default configuration.
 
