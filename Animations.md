@@ -256,7 +256,7 @@ in [setCurrentFrame()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animat
 
 > TypeError: undefined is not an object (evaluating 'state.currentFrame.duration')
 
-in [getFirstTick()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.Animation-getFirstTick). You're playing an empty animation (no frames). This is usually because `generateFrameNames()` or `generateFrameNumbers()` couldn't select any frames; look for preceding warnings in the console.
+in [getFirstTick()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.Animation-getFirstTick). You're playing an empty animation (no frames), or you're playing a `startFrame` that's out of range. If the animation has no frames, this is usually because `generateFrameNames()` or `generateFrameNumbers()` couldn't select any; look for preceding warnings in the console.
 
 > TypeError: undefined is not an object (evaluating 'this.anims.play')
 
