@@ -157,20 +157,34 @@ When set the particles bounce off the interior edges, depending on the emitter `
 Particle Processors
 -------------------
 
+Particle processors change the velocity of emitted particles.
+
+```js
+const processor = {
+  active: true,
+  update: function (particle, deltaMs, deltaUs, lifeT) {
+    particle.velocityX *= 1;
+    particle.velocityY *= 1;
+  }
+};
+
+emitter.addParticleProcessor(processor);
+```
+
 - [Windy leaves example](https://codepen.io/samme/pen/MWMjdVR)
 
 ### Gravity wells
 
-Gravity wells are a built-in processor you can add.
+Gravity wells are a built-in processor.
 
     emitter.createGravityWell({ x: 0, y: 0, power: 2, epsilon: 100, gravity: 50 });
 
 Particles
 ---------
 
-You receive a particle in an emitter's `deathCallback` and `emitCallback` callbacks; an emitter op's `onEmit` and `onUpdate` callbacks; and a gravity well's `update` callbacks.
+You receive a particle in an emitter's `deathCallback` and `emitCallback` callbacks; an emitter op's `onEmit` and `onUpdate` callbacks; and a particle processor's `update` callback.
 
-- `life` is its lifespan (duration) in ms, from the `lifespan` value of the emitter.
+- `life` is its lifespan (duration) in ms, calculated from the `lifespan` value of the emitter.
 - `lifeCurrent` is its remaining life in ms, **decreasing** from `life` to 0.
 - `life - lifeCurrent` is its elapsed life in ms, increasing from 0 to `life`.
 - `lifeT` is `(life - lifeCurrent) / life`, **increasing** from 0 to 1.
