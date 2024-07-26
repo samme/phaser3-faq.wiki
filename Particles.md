@@ -25,20 +25,23 @@ An emitter's `emitCallback` and `deathCallback` are called at the start and end 
 
 ### Flow
 
-Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`. The flow can be on or off. Phaser's `frequency` is actually a time interval (period) so the true frequency is `1000 / frequency` cycles per second. The particle flow per second is
+Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`:
 
-    1000 * quantity / frequency
+| Period    | `frequency` ms                                     |
+| Frequency | `1000 / frequency` cycles per second               |
+| Output    | `1000 * quantity / frequency` particles per second |
 
 The default flow is `{ frequency: 0, quantity: 1 }`, which is 1 particle per game loop step. If you want a flow rate independent of the step rate, use a positive value for `frequency`. `{ frequency: 16.666 }` is about 60 cycles per second.
 
 The emitter creates particles on demand and then recycles the expired ones. When the flow is stable, the particle counts are approximately:
 
-    alive : quantity * lifespan / frequency
-    dead  : quantity
-    -----
-    total : quantity * (1 + lifespan / frequency)
+| State | Count   |
+|-------|---------|
+| Alive | quantity * lifespan / frequency |
+| Dead  | quantity |
+| Total | quantity * (1 + lifespan / frequency) |
 
-You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `emitting` property. `start()` starts a new flow cycle immediately, resetting all the counters.
+The flow can be on or off. You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `emitting` property. `start()` starts a new flow cycle immediately, resetting all the counters.
 
 ### Explode
 
@@ -151,14 +154,16 @@ Death zones kill particles when they enter or leave the zone, as you specify. Po
 
 When set the particles bounce off the interior edges, depending on the emitter `bounce`.
 
-Gravity wells
--------------
+Particle Processors
+-------------------
 
-Gravity wells can be added to the particle manager. 
+- [Windy leaves example](https://codepen.io/samme/pen/MWMjdVR)
 
-    manager.createGravityWell({ x: 0, y: 0, power: 2, epsilon: 100, gravity: 50 });
+### Gravity wells
 
-- [particle processor](https://labs.phaser.io/edit.html?src=src/game%20objects\particle%20emitter\particle%20processor.js)
+Gravity wells are a built-in processor you can add.
+
+    emitter.createGravityWell({ x: 0, y: 0, power: 2, epsilon: 100, gravity: 50 });
 
 Particles
 ---------
