@@ -171,7 +171,8 @@ const processor = {
 emitter.addParticleProcessor(processor);
 ```
 
-- [Windy leaves example](https://codepen.io/samme/pen/MWMjdVR)
+- [Windy leaves](https://codepen.io/samme/pen/MWMjdVR) — wind processor
+- [Fireworks](https://codepen.io/samme/pen/ZEdpMBv) — drag processor
 
 ### Gravity wells
 
