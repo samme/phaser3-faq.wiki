@@ -27,6 +27,8 @@ An emitter's `emitCallback` and `deathCallback` are called at the start and end 
 
 Emitters in flow mode (the default mode) release particles periodically, based on `frequency` and `quantity`:
 
+| Value     | Description                                        |
+|-----------|----------------------------------------------------|
 | Period    | `frequency` ms                                     |
 | Frequency | `1000 / frequency` cycles per second               |
 | Output    | `1000 * quantity / frequency` particles per second |
@@ -37,9 +39,9 @@ The emitter creates particles on demand and then recycles the expired ones. When
 
 | State | Count   |
 |-------|---------|
-| Alive | quantity * lifespan / frequency |
-| Dead  | quantity |
-| Total | quantity * (1 + lifespan / frequency) |
+| Alive | `quantity * lifespan / frequency` |
+| Dead  | `quantity` |
+| Total | `quantity * (1 + lifespan / frequency)` |
 
 The flow can be on or off. You can stop emitter flow with `stop()` and restart with `start()`, or toggle the emitter's `emitting` property. `start()` starts a new flow cycle immediately, resetting all the counters.
 
