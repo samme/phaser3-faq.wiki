@@ -114,11 +114,12 @@ The ease duration is the particle lifespan. You can use your own easing function
 
 ```js
 const Ease = Phaser.Math.Easing.Quadratic.InOut;
+const YoYo = (t) => t < 0.5 ? 2 * t : 2 - 2 * t;
 
 emitter.setAlpha({
   start: 0,
   end: 1,
-  ease: (t) => 0.5 * Ease(t > 0.5 ? 2 - 2 * t : 2 * t)
+  ease: (t) => Ease(YoYo(t))
 });
 ```
 
@@ -156,7 +157,7 @@ Death zones kill particles when they enter or leave the zone, as you specify. Po
 
 When set the particles bounce off the interior edges, depending on the emitter `bounce`.
 
-Particle Processors
+Particle processors
 -------------------
 
 Particle processors change the velocity of emitted particles.
