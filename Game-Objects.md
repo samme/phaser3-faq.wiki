@@ -131,7 +131,15 @@ console.log('scene display list', this.sys.displayList.getChildren());
 ```js
 // Fancy display. Open the browser console first to see output from `console.table()`.
 console.table(
-  this.sys.displayList.getChildren().map(o => ({ name: o.name, type: o.type, x: o.x, y: o.y, depth: o.depth }))
+  this.sys.displayList
+    .getChildren()
+    .map((o) => ({
+      name: o.name,
+      type: o.type,
+      x: o.x,
+      y: o.y,
+      depth: o.depth
+    }))
 );
 ```
 
@@ -151,7 +159,9 @@ console.log('scene update list', this.sys.updateList.getActive());
 ```js
 // Fancy display. Open the browser console first to see output from `console.table()`.
 console.table(
-  this.sys.updateList.getActive().map(o => ({ name: o.name, type: o.type, active: o.active }))
+  this.sys.updateList
+    .getActive()
+    .map((o) => ({ name: o.name, type: o.type, active: o.active }))
 );
 ```
 
