@@ -143,7 +143,22 @@ console.table(
 );
 ```
 
-If you want to see the results of depth sorting, wrap this in
+A quick check of rendering efficiency:
+
+```js
+console.table(
+  this.sys.displayList
+    .getChildren()
+    .map((o) => ({
+      name: o.name,
+      type: o.type,
+      blendMode: o.blendMode,
+      pipeline: o.pipeline?.name
+    }))
+);
+```
+
+If you want to see the results of depth sorting, wrap these in
 
 ```js
 this.events.once('render', () => {/* … */});
