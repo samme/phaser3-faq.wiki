@@ -18,6 +18,33 @@ The basic procedure is:
 6. Mark colliding tiles in a layer, if you want collisions
 7. Add a collider for a tile layer, if you want collisions
 
+Using Tiled
+-----------
+
+### New map
+
+- Map size must be fixed.
+
+### Tilesets
+
+- Use only a Tileset Image, not an Image Collection.
+- If you don't embed the tileset here, you'll need to do it when exporting. 
+
+### JSON export
+
+- Embed tilesets
+- Detach templates
+- Resolve object types and properties
+
+Alternatives to Tiled
+---------------------
+
+I find Tiled pretty painful to use.
+
+- [LDtk](https://ldtk.io)
+  - [Super simple export](https://ldtk.io/docs/game-dev/super-simple-export/)
+- [Ogmo Editor](https://ogmo-editor-3.github.io/)
+
 Tileset images
 --------------
 
