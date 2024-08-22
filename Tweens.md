@@ -95,9 +95,28 @@ this.tweens.add({
 
 ### Timing
 
-A Tween can **loop** and have a **loopDelay** and **completeDelay**.
+A Tween can **loop** and have a **loopDelay** and **completeDelay**. The Tween completes or loops after every TweenData completes. If a TweenData repeats infinitely, the Tween will never complete or loop.
 
 A TweenData can **repeat** or **yoyo** and have a **delay**, **hold**, or **repeatDelay**. Yoyo means it plays forward for 1 duration, holds, then plays backward for 1 duration.
+
+If you set `delay`, `duration`, `hold`, `repeat`, `repeatDelay`, or `yoyo` directly in the Tween config, these are applied to each TweenData in the Tween.
+
+```js
+this.add.tween({
+  repeat: -1,
+  x: 1,
+  y: 2,
+  // …
+})
+
+// means
+
+this.add.tween({
+  x: { value: 1, repeat: -1 },
+  y: { value: 2, repeat: -1 },
+  // …
+})
+```
 
 #### Staggers
 
