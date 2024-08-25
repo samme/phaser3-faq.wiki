@@ -97,7 +97,7 @@ const tileset = tilemap.addTilesetImage('name', 'textureKey');
 
 For each layer, create a layer with at least one tileset:
 
-```
+```js
 const tileLayer = tilemap.createLayer('tileLayerName', tileset);
 ```
 
@@ -161,4 +161,4 @@ Performance
 - Reduce the number of visible tiles in the viewport (e.g., don't zoom out)
 - Reduce the number of cameras
 
-For small static maps, you can draw map layers onto a Render Texture (maybe 4096 × 4096 at largest) and then hide or destroy the originals.
+For small static maps, you can draw tilemap layers onto a Render Texture (maybe 4096 × 4096 at largest) and then hide or destroy the originals.
