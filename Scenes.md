@@ -703,21 +703,20 @@ destroy  | DESTROYED |              | no     | no      | `destroy`
 ### Life cycle
 
 Table shows: **SCENE STATUS**, `scene events`, *scene methods*
-
-| INIT   | START   | LOADING      | CREATING | RUNNING           | PAUSED      | SLEEPING | SHUTDOWN   | DESTROYED |
-|--------|---------|--------------|----------|-------------------|-------------|----------|------------|-----------|
-| `boot` |         |              |          |                   |             |          |            |           |
-|        | `start` |              |          | (`resume`/`wake`) | `pause`     | `sleep`  | `shutdown` | `destroy` |
-|        | `ready` |              |          |                   |             |          |            |           |
-|        | *init*  |              |          |                   |             |          |            |           |
-|        |         |              | *create* |                   |             |          |            |           |
-|        |         |              | `create` |                   |             |          |            |           |
-|        |         | `preupdate`  |          | `preupdate`       |             |          |            |           |
-|        |         | `update`     |          | `update`          |             |          |            |           |
-|        |         |              |          | *update*          |             |          |            |           |
-|        |         | `postupdate` |          | `postupdate`      |             |          |            |           |
-|        |         | `prerender`  |          | `prerender`       | `prerender` |          |            |           |
-|        |         | `render`     |          | `render`          | `render`    |          |            |           |
+| INIT   | START                 | LOADING      | CREATING   | RUNNING           | PAUSED      | SLEEPING | SHUTDOWN   | DESTROYED |
+| ------ | --------------------- | ------------ | ---------- | ----------------- | ----------- | -------- | ---------- | --------- |
+| `boot` |                       |              |            |                   |             |          |            |           |
+|        | `start`               |              |            | (`resume`/`wake`) | `pause`     | `sleep`  | `shutdown` | `destroy` |
+|        | `ready`               |              |            |                   |             |          |            |           |
+|        | _init()_, _preload()_ |              |            |                   |             |          |            |           |
+|        |                       |              | _create()_ |                   |             |          |            |           |
+|        |                       |              | `create`   |                   |             |          |            |           |
+|        |                       | `preupdate`  |            | `preupdate`       |             |          |            |           |
+|        |                       | `update`     |            | `update`          |             |          |            |           |
+|        |                       |              |            | _update()_        |             |          |            |           |
+|        |                       | `postupdate` |            | `postupdate`      |             |          |            |           |
+|        |                       | `prerender`  |            | `prerender`       | `prerender` |          |            |           |
+|        |                       | `render`     |            | `render`          | `render`    |          |            |           |
 
 - `resume` is emitted only for PAUSED → RUNNING.
 - `wake` is emitted only for SLEEPING → RUNNING.
