@@ -65,32 +65,32 @@ Scenes have their own systems and plugins (bolded in the table below) as well as
 
 These can be [mapped onto different property names](https://labs.phaser.io/edit.html?src=src\scenes\scene%20injection%20map.js) if you like.
 
-| Scene        | Systems           | Notes                         |
-| ------------ | ----------------- | ----------------------------- |
-| **add**      | sys.add           |                               |
+| Scene        | Systems           | Notes                                      |
+| ------------ | ----------------- | ------------------------------------------ |
+| **add**      | sys.add           | Core plugin                                |
 | anims        | sys.anims         |
 | cache        | sys.cache         |
-| **cameras**  | sys.cameras       |
-| **children** | sys.displayList   |
-| **data**     | sys.data          |                               |
-| **events**   | sys.events        | Different from `game.events`. |
+| **cameras**  | sys.cameras       | Core plugin                                |
+| **children** | sys.displayList   | Core plugin                                |
+| **data**     | sys.data          | Default plugin                             |
+| **events**   | sys.events        | Core plugin. Different from `game.events`. |
 | facebook     | sys.facebook      |
 | game         | sys.game          |
-| **input**    | sys.input         |
-| **lights**   | sys.lights        |
-| **load**     | sys.load          |
-| **make**     | sys.make          |
-| **matter**   | sys.matterPhysics |
-| **physics**  | sys.arcadePhysics |
+| **input**    | sys.input         | Default plugin                             |
+| **lights**   | sys.lights        | Default plugin                             |
+| **load**     | sys.load          | Default plugin                             |
+| **make**     | sys.make          | Core plugin                                |
+| **matter**   | sys.matterPhysics | Optional plugin                            |
+| **physics**  | sys.arcadePhysics | Optional plugin                            |
 | plugins      | sys.plugins       |
 | registry     | sys.registry      |
 | renderer     | sys.renderer      |
 | scale        | sys.scale         |
-| **scene**    | sys.scenePlugin   |
+| **scene**    | sys.scenePlugin   | Core plugin                                |
 | sound        | sys.sound         |
 | textures     | sys.textures      |
-| **time**     | sys.time          |
-| **tweens**   | sys.tweens        |
+| **time**     | sys.time          | Default plugin                             |
+| **tweens**   | sys.tweens        | Default plugin                             |
 
 ## Creating scenes
 
