@@ -1,4 +1,4 @@
-Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/eventemitter3), as [Phaser.Events.EventEmitter](https://newdocs.phaser.io/docs/3.60.0/Phaser.Events.EventEmitter).
+Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/eventemitter3), as [Phaser.Events.EventEmitter](https://newdocs.phaser.io/docs/3.80.0/Phaser.Events.EventEmitter).
 
 - Event names are strings
 - The emitter chooses a default context (`this` value), but listeners can override this
@@ -8,7 +8,9 @@ Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/even
 - `off()` with no arguments is the same as `removeAllListeners()`
 - `off()` can match event name; event name and listener; or event name, listener, and context; but no other combination
 
-Some Phaser classes (e.g., GameObject) extend Phaser.Events.EventEmitter directly, and some (e.g., Game, Scene) hold it on `events`.
+All of [Phaser's events](https://newdocs.phaser.io/docs/3.60.0/events) (names, default context, arguments) are defined in the API.
+
+Some Phaser classes (e.g., GameObject) extend Phaser.Events.EventEmitter directly, and some (e.g., Game, Scene) hold an emitter on their `events` property.
 
 You can emit and listen to your own events on these objects, but don't use any of Phaser's event names (e.g., "update"), and never remove listeners that aren't yours. Be careful of removing more than you meant to with `off()`.
 
@@ -18,11 +20,12 @@ this.game.events.off();
 
 // NO (removes all listeners to `step`)
 this.game.events.off('step');
+
+// YES (same arguments used on `on()`)
+this.game.events.off('step', this.onStep, this);
 ```
 
-All of [Phaser's events](https://newdocs.phaser.io/docs/3.60.0/events) (names, default context, arguments) are defined in the API.
-
-Remember that event emitters just hook functions up to other functions. The emitter doesn't know or care what the listener function is. It's up to you to remove listeners when appropriate. 
+Remember that event emitters just hook functions up to other functions. The emitter doesn't know or care what the listener function is, or any state associated with the listener. It's up to you to remove listeners when appropriate. 
 
 
 
