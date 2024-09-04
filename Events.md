@@ -7,8 +7,9 @@ Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/even
 - `off()` is the same as `removeListener()`
 - `off()` with no arguments is the same as `removeAllListeners()`
 - `off()` can match event name; event name and listener; or event name, listener, and context; but no other combination
+- A listener added with `once()` is removed after its first call
 
-All of [Phaser's events](https://newdocs.phaser.io/docs/3.60.0/events) (names, default context, arguments) are defined in the API.
+All of [Phaser's events](https://newdocs.phaser.io/docs/3.80.0/events) (names, default context, arguments) are defined in the API.
 
 Some Phaser classes (e.g., GameObject) extend Phaser.Events.EventEmitter directly, and some (e.g., Game, Scene) hold an emitter on their `events` property.
 
@@ -25,7 +26,7 @@ this.game.events.off('step');
 this.game.events.off('step', this.onStep, this);
 ```
 
-Remember that event emitters just hook functions up to other functions. The emitter doesn't know or care what the listener function is, or any state associated with the listener. It's up to you to remove listeners when appropriate. 
+Remember that event emitters just hook up functions to other functions. The emitter doesn't know or care about any state associated with the listener. It's up to you to remove listeners when appropriate. 
 
 
 
