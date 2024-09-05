@@ -149,10 +149,24 @@ console.info('Object custom properties in %s:', firstObjectLayer.name);
 console.table(firstObjectLayer.objects.map(o => o.properties));
 ```
 
-Collision shapes
-----------------
+Collisions with Matter Physics
+------------------------------
+
+### Collision shapes
 
 - [tilemap/collision/matter detect collision with tile](https://labs.phaser.io/edit.html?src=src/tilemap/collision/matter%20detect%20collision%20with%20tile.js)
+
+### Ghost collisions
+
+> "Ghost collisions" can happen in physics engines when two colliding bodies are next to one another, e.g. a player trying to walk over two neighboring ground tiles. The order in which the collisions are resolved by the engine can cause "unrealistic" effects, e.g. the player being stopping dead in their tracks on flat ground. See <http://www.iforce2d.net/b2dtut/ghost-vertices> for more info.
+>
+> When working with tilemaps and Matter, there are a couple ways to mitigate this issue:
+>
+> - Add chamfer to bodies, i.e. round the edges, or use circular bodies to reduce the impact of the ghost collisions.
+> - Map out your level's hitboxes as as a few convex hulls instead of giving each tile a separate body. You can still use Tiled for this. > Create an object layer, and fill it with shapes, convert those shapes to Matter bodies in Phaser (see below).
+> - Use a library like [hull.js](https://github.com/AndriiHeonia/hull) to automatically figure out convex hulls from your tiles.
+
+— [tilemap/collision/matter ghost collisions](https://labs.phaser.io/edit.html?src=src\tilemap\collision\matter%20ghost%20collisions.js)
 
 Performance
 -----------
