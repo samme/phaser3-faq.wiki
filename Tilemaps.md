@@ -152,6 +152,9 @@ console.table(firstObjectLayer.objects.map(o => o.properties));
 Collisions with Matter Physics
 ------------------------------
 
+- [Meet Matter.js](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-4-meet-matter-js-abf4dfa65ca1)
+- [Matter Physics Platformer](https://itnext.io/modular-game-worlds-in-phaser-3-tilemaps-5-matter-physics-platformer-d14d1f614557)
+
 ### Collision shapes
 
 - [tilemap/collision/matter detect collision with tile](https://labs.phaser.io/edit.html?src=src/tilemap/collision/matter%20detect%20collision%20with%20tile.js)
