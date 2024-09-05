@@ -161,4 +161,4 @@ Performance
 - Reduce the number of visible tiles in the viewport (e.g., don't zoom out)
 - Reduce the number of cameras
 
-For small static maps, you can draw tilemap layers onto a Render Texture (maybe 4096 × 4096 at largest) and then hide or destroy the originals.
+For small static maps, you can [draw tilemap layers onto a Render Texture](https://phaser.io/sandbox/bk9JjiBC) (maybe 4096 × 4096 at largest) and then hide or destroy the originals.
