@@ -55,6 +55,14 @@ The flow can be on or off. You can stop emitter flow with `stop()` and restart w
 
 `emitParticleAt(x, y, count)` is the same but with a different argument order.
 
+### Position
+
+The final position of emitted particles is determined by
+
+    (x, y) → (particleX, particleY) → emit zone (x, y)
+
+The emitter's own (x, y) shifts the position of all particles, like a Container.
+
 ### Motion
 
 Particles are "fired" from the emitter with a velocity determined by
@@ -80,6 +88,8 @@ With `moveTo` the particles move continuously toward the target coordinates and 
 | maxVelocityY  | maxVelocityY  |
 | moveToX       | —             |
 | moveToY       | —             |
+| particleX     | particleX     |
+| particleY     | particleY     |
 | quantity      | —             |
 | rotate        | rotate        |
 | scaleX        | scaleX        |
@@ -87,8 +97,6 @@ With `moveTo` the particles move continuously toward the target coordinates and 
 | speedX        | —             |
 | speedY        | —             |
 | tint          | tint          |
-| x             | x             |
-| y             | y             |
 
 Emitter ops (operations? operators? — we will never know) can hold a single value or a rule for generating a value.
 
