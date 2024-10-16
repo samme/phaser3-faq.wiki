@@ -59,7 +59,7 @@ The flow can be on or off. You can stop emitter flow with `stop()` and restart w
 
 The final position of emitted particles is determined by
 
-    (x, y) → (particleX, particleY) → emit zone (x, y)
+    (x, y) → (particleX, particleY) or (follow + followOffset) → emit zone (x, y)
 
 The emitter's own (x, y) shifts the position of all particles, like a Container.
 
