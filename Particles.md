@@ -9,15 +9,27 @@ Particle emitter
 const emitter = this.add.particles(0, 0, 'textureKey', config);
 ```
 
-You can reconfigure an emitter at any time with `setConfig(config)`, or set individual properties by method. 
+There are lots of [config options](https://newdocs.phaser.io/docs/3.86.0/Phaser.Types.GameObjects.Particles.ParticleEmitterConfig). The default configuration includes
 
-To change [ops](#emitter-ops) values individually, use
+```
+{
+  x: 0,
+  y: 0,
 
-```js
-emitter.ops.alpha.loadConfig({ alpha: { start: 0, end: 1 } });
+  frequency: 0,
+  quantity: 1,
+  lifespan: 1000,
+
+  angle: { min: 0, max: 360 },
+  speed: 0,
+
+  emitting: true
+}
 ```
 
-Emitters are **on** when created unless you use `{ emitting: false }`.
+You can reconfigure an emitter at any time with `setConfig(config)`, or you can set individual properties like `setFrequency(frequency)`. But see notes on [ops](#emitter-ops) values below.
+
+Emitters are **on** (flowing) when created unless you use `{ emitting: false }`.
 
 Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
 
@@ -102,9 +114,15 @@ Emitter ops (operations? operators? — we will never know) can hold a single va
 
 For "emit-only" ops you can give a single value, a random range, a stepped range, or a custom function.
 
-For the other ops you can give a random range or a stepped range (for the emit phase); or a single value, an eased range, or a custom function (for the update phase); or an object with `onEmit` and `onUpdate` to work in both phases.
+For the other ops you can give a random range or a stepped range (for the emit phase); or a single value, an eased range, or a custom function (for the update phase); or an object with `onEmit` and `onUpdate` for both phases.
 
 These will make more sense if you look at the examples.
+
+It's a little complicated to change ops values individually. As of v3.86, you have to use the same type the op was loaded with. For example, if you created the emitter with `alpha: { min, max }`, you can only use `setParticleAlpha({ min, max })` after that. The foolproof method is to reload the op instead:
+
+```js
+emitter.ops.alpha.loadConfig({ alpha: { start: 0, end: 1 } });
+```
 
 Since `speedX` and `speedY` are emit only, you need to use a particle processor to change a particle's velocity after it's emitted.
 
