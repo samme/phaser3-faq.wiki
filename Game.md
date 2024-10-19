@@ -96,7 +96,7 @@ Events
 
 `HIDDEN` and `VISIBLE` happen when the game tab or window is hidden, switched away from, minimized, or restored, per the [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API). Operating systems can differ here. `PAUSE` and `RESUME` events usually occur at the same time.
 
-You can emit and listen to your own events on this emitter as long you avoid Phaser's event names.
+You can emit and listen to your own events on this emitter as long as you avoid Phaser's event names.
 
 Registry
 --------
