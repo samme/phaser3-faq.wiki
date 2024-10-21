@@ -9,29 +9,15 @@ Particle emitter
 const emitter = this.add.particles(0, 0, 'textureKey', config);
 ```
 
-There are lots of [config options](https://newdocs.phaser.io/docs/3.86.0/Phaser.Types.GameObjects.Particles.ParticleEmitterConfig). The default configuration includes
+The emitter game object acts like a Container for its particles. Its `x`, `y`, `scaleX`, `scaleY`, and `rotation` transform the entire particle field.
 
-```
-{
-  x: 0,
-  y: 0,
+There are lots of [config options](https://newdocs.phaser.io/docs/3.86.0/Phaser.Types.GameObjects.Particles.ParticleEmitterConfig) and you'll usually set these when you create the emitter.
 
-  frequency: 0,
-  quantity: 1,
-  lifespan: 1000,
-
-  angle: { min: 0, max: 360 },
-  speed: 0,
-
-  emitting: true
-}
-```
-
-You can reconfigure an emitter at any time with `setConfig(config)`, or you can set individual properties like `setFrequency(frequency)`. But see notes on [ops](#emitter-ops) values below.
+You can reconfigure an emitter at any time with `setConfig(config)`, or you can set individual properties like `setFrequency(frequency)`. But updating [ops](#emitter-ops) values can be a little more complicated.
 
 Emitters are **on** (flowing) when created unless you use `{ emitting: false }`.
 
-Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms.
+Particles last for `lifespan` and then disappear. The default lifespan is 1000 ms. You can use a long or even infinite lifespan, but in that case you'll need to eventually turn the emitter flow off or remove the particles manually.
 
 An emitter's `emitCallback` and `deathCallback` are called at the start and end of each particle's life.
 
