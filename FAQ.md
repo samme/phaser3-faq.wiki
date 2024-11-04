@@ -3,7 +3,7 @@
 - [Learn Phaser](https://phaser.io/learn)
 - [Notes of Phaser 3](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/)
 - [Ourcade](https://ourcade.co): [articles](https://blog.ourcade.co/posts/), [videos](https://www.youtube.com/channel/UCJyrgLkI9LcwzUhZXxrwpyA)
-- [Unofficial Phaser Help Center: searches examples and API reference](https://helpcenter.phasereditor2d.com)
+- [Phaser Explorer](https://explorer.phaser.io)
 - [Examples][examples]
 - [API Reference](https://docs.phaser.io/api-documentation/api-documentation)
 - [Changes in Phaser v3.60](https://github.com/phaserjs/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md)
