@@ -1,4 +1,4 @@
-Phaser 3 includes [RTree](https://newdocs.phaser.io/docs/3.55.2/Phaser.Structs.RTree), a spatial index class based on [RBush](https://github.com/mourner/rbush). Phaser uses it for Arcade Physics bodies, but you can also use it yourself.
+Phaser 3 includes [RTree](https://docs.phaser.io/api-documentation/class/structs-rtree), a spatial index class based on [RBush](https://github.com/mourner/rbush). Phaser uses it for Arcade Physics bodies, but you can also use it yourself.
 
 Nodes are indexed by `{ left, right, top, bottom }` and searched with `{ minX, maxX, minY, maxY }`.
 

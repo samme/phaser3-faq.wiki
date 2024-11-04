@@ -1,5 +1,5 @@
 - [Examples](https://labs.phaser.io/index.html?dir=physics/matterjs/&q=)
-- [Changes in Phaser v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/MatterPhysics.md)
+- [Changes in Phaser v3.60](https://github.com/phaserjs/phaser/blob/master/changelog/3.60/MatterPhysics.md)
 - [Practical Guide to Matter Physics Collision Filtering in Phaser 3](https://blog.ourcade.co/posts/2020/phaser-3-matter-physics-collision-filter/)
 - [Resolving collisions using Matter physics with Phaser 3 in constant O(1) time](https://phaser.discourse.group/t/resolving-collisions-using-matter-physics-with-phaser-3-in-constant-o-1-time/13244)
 - [Matter Physics in Phaser v3.60](https://phaser.discourse.group/t/matter-physics-in-phaser-v3-60/13398) — timestep

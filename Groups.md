@@ -12,7 +12,7 @@ Creating groups
 
     const group = this.add.group();
 
-If you give a config argument it's interpreted as both [GroupConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupConfig) and [GroupCreateConfig](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Types.GameObjects.Group.GroupCreateConfig), meaning it will create some members if `key` (texture) is included (see [Batch creation](#batch-creation)). `active` is ambiguous.
+If you give a config argument it's interpreted as both [GroupConfig](https://docs.phaser.io/api-documentation/typedef/types-gameobjects-group#groupconfig) and [GroupCreateConfig](https://docs.phaser.io/api-documentation/typedef/types-gameobjects-group#groupcreateconfig), meaning it will create some members if `key` (texture) is included (see [Batch creation](#batch-creation)). `active` is ambiguous.
 
 Groups as sets
 --------------
@@ -84,9 +84,9 @@ this.physics.add.overlap(group);
 
 ## Batch creation
 
-If you use [classType](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Group-classType) it must have the constructor arguments `(scene, x, y, texture, frame)`, like Image or Sprite.
+If you use [classType](https://docs.phaser.io/api-documentation/class/gameobjects-group#classtype) it must have the constructor arguments `(scene, x, y, texture, frame)`, like Image or Sprite.
 
-With [createMultiple()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Group-createMultiple) you must pass at least `key` (texture). The group's [defaultKey](https://newdocs.phaser.io/focus/3.60.0/Phaser.GameObjects.Group-defaultKey) isn't used.
+With [createMultiple()](https://docs.phaser.io/api-documentation/class/gameobjects-group#createmultiple) you must pass at least `key` (texture). The group's [defaultKey](https://docs.phaser.io/api-documentation/class/gameobjects-group#defaultkey) isn't used.
 
 ```js
 const group = this.add.group({
@@ -102,7 +102,7 @@ group.createMultiple({
 });
 ```
 
-You can use [create()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Group-create) for your own batches.
+You can use [create()](https://docs.phaser.io/api-documentation/class/gameobjects-group#create) for your own batches.
 
 ```js
 const group = this.add.group({

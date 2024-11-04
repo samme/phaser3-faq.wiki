@@ -1,4 +1,4 @@
-Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/eventemitter3), as [Phaser.Events.EventEmitter](https://newdocs.phaser.io/docs/3.80.0/Phaser.Events.EventEmitter).
+Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/eventemitter3), as [Phaser.Events.EventEmitter](https://docs.phaser.io/api-documentation/class/events-eventemitter).
 
 - Event names are strings
 - The emitter chooses a default context (`this` value), but listeners can override this
@@ -9,7 +9,7 @@ Phaser 3 uses a slightly modified [eventemitter3](https://github.com/primus/even
 - `off()` can match event name; event name and listener; or event name, listener, and context; but no other combination
 - A listener added with `once()` is removed after its first call
 
-All of [Phaser's events](https://newdocs.phaser.io/docs/3.80.0/events) (names, default context, arguments) are defined in the API.
+All of [Phaser's events](https://docs.phaser.io/api-documentation/event) (names, default context, arguments) are defined in the API.
 
 Some Phaser classes (e.g., GameObject) extend Phaser.Events.EventEmitter directly, and some (e.g., Game, Scene) hold an emitter on their `events` property.
 

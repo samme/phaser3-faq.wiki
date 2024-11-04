@@ -1,10 +1,10 @@
 - [Examples](https://labs.phaser.io/index.html?dir=tweens/&q=)
-- [Tween changes in v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/TweenManager.md)
+- [Tween changes in v3.60](https://github.com/phaserjs/phaser/blob/master/changelog/3.60/TweenManager.md)
 
 Tweens
 ------
 
-[Tweens](https://newdocs.phaser.io/docs/3.60.0/Phaser.Tweens.Tween) are a timed change in one or more numeric properties of one or more target objects. The targets are often game objects, but they can be anything.
+[Tweens](https://docs.phaser.io/api-documentation/class/tweens-tween) are a timed change in one or more numeric properties of one or more target objects. The targets are often game objects, but they can be anything.
 
 ```js
 // Fade a sound's volume to 0 over 2 seconds.
@@ -15,7 +15,7 @@ this.tweens.add({
 });
 ```
 
-Tweens contain [TweenData](https://newdocs.phaser.io/docs/3.60.0/Phaser.Tweens.TweenData), which represent the state of one property on one target.
+Tweens contain [TweenData](https://docs.phaser.io/api-documentation/class/tweens-tweendata), which represent the state of one property on one target.
 
 ```js
 // Change 2 sprites' coordinates and alpha over 1 second.
@@ -29,7 +29,7 @@ this.tweens.add({
 });
 ```
 
-Tweens are discarded immediately once they complete. If you want to restart or seek a tween after it completes, create it with `{ persist: true }` or set its [persist](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-persist) to `true` before it completes.
+Tweens are discarded immediately once they complete. If you want to restart or seek a tween after it completes, create it with `{ persist: true }` or set its [persist](https://docs.phaser.io/api-documentation/class/tweens-tween#persist) to `true` before it completes.
 
 ### Properties
 
@@ -71,7 +71,7 @@ this.tweens.add({
 });
 ```
 
-If the tween also has a [start delay](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tweens.Tween-startDelay), you can also give a  `start` value (which means **active**):
+If the tween also has a [start delay](https://docs.phaser.io/api-documentation/class/tweens-tween#startdelay), you can also give a  `start` value (which means **active**):
 
 ```js
 this.tweens.add({
@@ -129,8 +129,8 @@ Each TweenData (property per target) can have a different delay.
 
 Generally, the "in" functions are slow–fast (start-biased). The "out" functions are fast–slow (end-biased). The "in-out" functions are slow–fast–slow, so they work well with yo-yos.
 
-- [Ease Map](https://github.com/photonstorm/phaser/blob/v3.60.0/src/math/easing/EaseMap.js) — shortcut names, e.g. `'Sine.easeInOut'`
-- [Phaser.Math.Easing](https://newdocs.phaser.io/docs/3.60.0/Phaser.Math.Easing) — constant namespace, e.g. `Sine.InOut`
+- [Ease Map](https://github.com/phaserjs/phaser/blob/v3.60.0/src/math/easing/EaseMap.js) — shortcut names, e.g. `'Sine.easeInOut'`
+- [Phaser.Math.Easing](https://docs.phaser.io/api-documentation/namespace/math-easing) — constant namespace, e.g. `Sine.InOut`
 - [Easing demos](https://labs.phaser.io/index.html?dir=tweens/eases/&q=)
 - [Easing plots](https://codepen.io/samme/full/OJdgXYJ)
 

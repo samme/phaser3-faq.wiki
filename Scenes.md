@@ -94,7 +94,7 @@ These can be [mapped onto different property names](https://labs.phaser.io/edit.
 
 ## Creating scenes
 
-Scenes can be created from a class or a config object. They're added to the game through the [Scene Manager](https://newdocs.phaser.io/docs/3.60.0/Phaser.Scenes.SceneManager). This can be done through the game config, the `add()` methods, or (rarely) [load.scene()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-scene).
+Scenes can be created from a class or a config object. They're added to the game through the [Scene Manager](https://docs.phaser.io/api-documentation/class/scenes-scenemanager). This can be done through the game config, the `add()` methods, or (rarely) [load.scene()](https://docs.phaser.io/api-documentation/class/loader-loaderplugin#scene).
 
 - If a config object is given, a new `Phaser.Scene` is instantiated and some of the config values are copied onto it.
 - If a class is given, it's instantiated.
@@ -301,11 +301,11 @@ new Phaser.Game({
 
 ### From an object config
 
-The config includes [scene settings](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Scenes.SettingsConfig) and [other properties](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Scenes#CreateSceneFromObjectConfig) to be copied onto the scene. 
+The config includes [scene settings](https://docs.phaser.io/api-documentation/typedef/types-scenes#settingsconfig) and [other properties](https://docs.phaser.io/api-documentation/typedef/types-scenes#createscenefromobjectconfig) to be copied onto the scene. 
 
 ### From a class
 
-Pass [scene settings](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Scenes.SettingsConfig).
+Pass [scene settings](https://docs.phaser.io/api-documentation/typedef/types-scenes#settingsconfig).
 
 You can do this directly during instantiation:
 
@@ -347,7 +347,7 @@ All of the essential systems are added by the Scene Manager when booting the sce
 
 ## Plugins
 
-Scenes have [core plugins](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Plugins.DefaultPlugins.CoreScene) that are always installed and [default plugins](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Plugins.DefaultPlugins.DefaultScene) that are installed unless disabled. Any extra scene plugins you've added in the game config with `{ start: true }` or any `{ mapping: … }` are also default plugins.
+Scenes have [core plugins](https://docs.phaser.io/api-documentation/namespace/plugins-defaultplugins#corescene) that are always installed and [default plugins](https://docs.phaser.io/api-documentation/namespace/plugins-defaultplugins#defaultscene) that are installed unless disabled. Any extra scene plugins you've added in the game config with `{ start: true }` or any `{ mapping: … }` are also default plugins.
 
 If you've added a scene plugin to the game config without those, the plugin isn't installed by default, and you can install it in a specific scene by adding its key to the `plugins` array:
 

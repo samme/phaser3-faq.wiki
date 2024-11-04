@@ -48,9 +48,9 @@ I find Tiled pretty painful to use.
 Tileset images
 --------------
 
-Every tilemap layer needs at least one tileset image to render. You assign this to the map with [addTilesetImage()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Tilemaps.Tilemap-addTilesetImage).
+Every tilemap layer needs at least one tileset image to render. You assign this to the map with [addTilesetImage()](https://docs.phaser.io/api-documentation/class/tilemaps-tilemap#addtilesetimage).
 
-[load.image()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-image) is fine for this, but you can also use [load.spritesheet()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-spritesheet) (with the appropriate frame dimensions) if you want to [use the tileset image as a multiframe texture for other game objects like sprites](https://codepen.io/samme/pen/abBpoee).
+[load.image()](https://docs.phaser.io/api-documentation/class/loader-loaderplugin#image) is fine for this, but you can also use [load.spritesheet()](https://docs.phaser.io/api-documentation/class/loader-loaderplugin#spritesheet) (with the appropriate frame dimensions) if you want to [use the tileset image as a multiframe texture for other game objects like sprites](https://codepen.io/samme/pen/abBpoee).
 
 If you get any errors loading images, fix those first before creating the tilemap.
 

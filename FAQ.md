@@ -5,8 +5,8 @@
 - [Ourcade](https://ourcade.co): [articles](https://blog.ourcade.co/posts/), [videos](https://www.youtube.com/channel/UCJyrgLkI9LcwzUhZXxrwpyA)
 - [Unofficial Phaser Help Center: searches examples and API reference](https://helpcenter.phasereditor2d.com)
 - [Examples][examples]
-- [API Reference](https://photonstorm.github.io/phaser3-docs/index.html)
-- [Changes in Phaser v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md)
+- [API Reference](https://docs.phaser.io/api-documentation/api-documentation)
+- [Changes in Phaser v3.60](https://github.com/phaserjs/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md)
 
 And see next questions.
 
@@ -34,7 +34,7 @@ Probably Phaser 3, especially if you're new to both of them.
 
 Phaser 3 doesn't have
 
-- [Creature animations](https://github.com/photonstorm/phaser/issues/3640)
+- [Creature animations](https://github.com/phaserjs/phaser/issues/3640)
 - Box2D physics
 - P2 physics
 - Impact physics
@@ -53,13 +53,13 @@ No.
 
 ### What is Phaser 4?
 
-Phaser 4 is the next-generation version, in development.
+> The Phaser Beam renderer will form the core of the Phaser v4 release coming Q4 2024 and is available to play with today in the Phaser Sandbox.
 
-- [Welcome to Phaser 4](https://phaser.discourse.group/t/welcome-to-phaser-4/9535)
+- [Phaser Beam Technical Preview 4](https://phaser.io/news/2024/09/phaser-beam-technical-preview-4)
 
 ### When will Phaser 4 be done?
 
-Follow the dev logs on [Patreon](https://www.patreon.com/photonstorm) or the phaser-4 channel on [Discord](https://phaser.io/community/discord).
+Follow the [news](https://phaser.io/news/category/news) or the announcements channel on [Discord](https://phaser.io/community/discord).
 
 ### Can I use Phaser 4 in production?
 
@@ -111,9 +111,10 @@ Yes. If you're publishing a game for general use, you may want to transpile it.
 
 Since v3.17.0, Phaser's declaration file is included.
 
-It's usually found automatically, but if it's not, you can add [node_modules/phaser/types/phaser.d.ts](https://github.com/photonstorm/phaser/blob/master/types/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
+It's usually found automatically, but if it's not, you can add [node_modules/phaser/types/phaser.d.ts](https://github.com/phaserjs/phaser/blob/master/types/phaser.d.ts) to the `files` entry of your project's [tsconfig](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file.
 
-- [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
+- [Framework project templates](https://github.com/phaserjs#framework-project-templates)
+- [Bundler project templates](https://github.com/phaserjs#bundler-project-templates)
 
 ### Can Phaser do (something) / How can I do (something) with Phaser?
 
@@ -121,21 +122,21 @@ Study the [examples](http://labs.phaser.io).
 
 ### How do I use the API Reference?
 
-Start at [new Phaser.Game()](https://photonstorm.github.io/phaser3-docs/Phaser.Game.html#Game) or the **Scene** menu or search [Phaser Chains](https://chains.phasereditor2d.com).
+Start at [new Phaser.Game()](https://docs.phaser.io/api-documentation/class/game) or the **Scene** menu or search [Phaser Explorer](https://explorer.phaser.io).
 
-### How can I fix errors in the [API docs](https://photonstorm.github.io/phaser3-docs/index.html) or TypeScript definitions?
+### How can I fix errors in the [API docs](https://docs.phaser.io/api-documentation/api-documentation) or TypeScript definitions?
 
 Make a pull request. Phaser uses the [JSDoc](http://usejsdoc.org) format and generates the TypeScript definitions from them for each release.
 
-- [TypeScript definitions](https://github.com/photonstorm/phaser/blob/master/README.md#typescript-definitions)
+- [TypeScript definitions](https://github.com/phaserjs/phaser/blob/master/README.md#typescript-definitions)
 
 ### How do I use Phaser with [webpack](https://webpack.js.org)?
 
-[phaser3-project-template](https://github.com/photonstorm/phaser3-project-template) is a simple configuration, and there are others.
+See [phaserjs/template-webpack](https://github.com/phaserjs/template-webpack) or other templates on GitHub.
 
 ### How do I make a custom build of Phaser?
 
-See [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build) or [phaser3-project-template-custom-build](https://github.com/photonstorm/phaser3-project-template-custom-build).
+See [phaserjs/custom-build](https://github.com/phaserjs/custom-build).
 
 ### I tried to run my Phaser game and all I see is a blank page/black canvas.
 
@@ -180,12 +181,12 @@ Yes.
 ### How can I make a game object stay the same size when the camera zooms?
 
 - Scale the object by the camera zoom; or
-- [Create a second camera and split your game objects between it and the main camera](http://phaser.io/examples/v3/view/camera/ignore), using [ignore](https://photonstorm.github.io/phaser3-docs/Phaser.Cameras.Scene2D.Camera.html#ignore__anchor) (this is a bit of a pain); or
+- [Create a second camera and split your game objects between it and the main camera](http://phaser.io/examples/v3/view/camera/ignore), using [ignore](https://docs.phaser.io/api-documentation/class/cameras-scene2d-camera#ignore) (this is a bit of a pain); or
 - Create a second scene atop the first.
 
 ### How do I pause/resume the game?
 
-Call [pause](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#pause__anchor) or [resume](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#resume__anchor) on each scene.
+Call [pause](https://docs.phaser.io/api-documentation/class/scenes-sceneplugin#pause) or [resume](https://docs.phaser.io/api-documentation/class/scenes-sceneplugin#resume) on each scene.
 
 ### How do I stop the game from pausing when switching tabs/applications?
 
@@ -193,7 +194,7 @@ You can't.
 
 This is not a true game pause but the browser suspending the page, which necessarily halts the update loop.
 
-Use the game events [BLUR](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:BLUR), [FOCUS](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:FOCUS), [HIDDEN](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:HIDDEN), and [VISIBLE](https://photonstorm.github.io/phaser3-docs/Phaser.Core.Events.html#event:VISIBLE) to respond to these changes.
+Use the game events [BLUR](https://docs.phaser.io/api-documentation/event/core-events#blur), [FOCUS](https://docs.phaser.io/api-documentation/event/core-events#focus), [HIDDEN](https://docs.phaser.io/api-documentation/event/core-events#hidden), and [VISIBLE](https://docs.phaser.io/api-documentation/event/core-events#visible) to respond to these changes.
 
 [setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout) calls may run as often as once per second while in the background, depending on the browser. [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) can run more frequently. 
 
@@ -205,11 +206,11 @@ It chooses WebGL if the device appears to support it and Canvas (2d) otherwise.
 
 In v3.15, pass a `resolution` value larger than 1 in the game config.
 
-Since v3.16, [`resolution` is unsupported](https://github.com/photonstorm/phaser/issues/4417).
+Since v3.16, [`resolution` is unsupported](https://github.com/phaserjs/phaser/issues/4417).
 
 ### How do I scale/resize the game canvas?
 
-Since v3.16, use the [Scale Manager](https://photonstorm.github.io/phaser3-docs/Phaser.Scale.ScaleManager.html).
+Since v3.16, use the [Scale Manager](https://docs.phaser.io/api-documentation/class/scale-scalemanager).
 
 - [Scale Manager examples](https://labs.phaser.io/index.html?dir=scalemanager/).
 
@@ -217,7 +218,7 @@ Since v3.16, use the [Scale Manager](https://photonstorm.github.io/phaser3-docs/
 
 Set `antialias: false` or `pixelArt: true` in your game config. You don't need to set both.
 
-- [Round pixels changes](https://github.com/photonstorm/phaser/blob/master/CHANGELOG.md#round-pixels-changes)
+- [Round pixels changes](https://github.com/phaserjs/phaser/blob/master/CHANGELOG.md#round-pixels-changes)
 
 ### Why is my text blurry?
 
@@ -225,7 +226,7 @@ Avoid scaling a Text object or the game canvas larger than 100%. Avoid positioni
 
 ### How do scenes work?
 
-A [scene](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html) is like a self-contained "world" within the game. Every game has at least one scene. If you've used `preload()`, `create()`, or `update()`, then you've already used a scene.
+A [scene](https://docs.phaser.io/api-documentation/class/scene) is like a self-contained "world" within the game. Every game has at least one scene. If you've used `preload()`, `create()`, or `update()`, then you've already used a scene.
 
 In multi-scene games, a scene can be a "screen", a menu, a level, or a window.
 
@@ -238,7 +239,7 @@ In multi-scene games, a scene can be a "screen", a menu, a level, or a window.
 
 ### How do I use `this` in a scene?
 
-- Within a scene's method hooks (init, preload, create, update), `this` is [the scene itself](https://photonstorm.github.io/phaser3-docs/Phaser.Scene.html).
+- Within a scene's method hooks (init, preload, create, update), `this` is [the scene itself](https://docs.phaser.io/api-documentation/class/scene).
 - If you define your own scene methods, call them as `this.method(…)` to keep the scene context.
 - If you pass a callback that uses `this`, **you must also pass a callback context** or use an [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Pass `this` if you want to keep the scene context. An arrow function will also keep the same context.
 - If you pass a callback that doesn't use `this`, you don't need to pass a callback context.
@@ -253,9 +254,9 @@ It depends, but if you want to pause it, start/restart it, or move it, it could 
 
 ### How do I switch scenes?
 
-`this.scene.start('key')` stops the current scene and starts another (named by 'key'). Using only [start](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#start), you can move through scenes one at a time.
+`this.scene.start('key')` stops the current scene and starts another (named by 'key'). Using only [start](https://docs.phaser.io/api-documentation/class/scenes-sceneplugin#start), you can move through scenes one at a time.
 
-[launch](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#launch), [run](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#run), and [switch](https://photonstorm.github.io/phaser3-docs/Phaser.Scenes.ScenePlugin.html#switch) are variations on start. They affect the calling scene differently.
+[launch](https://docs.phaser.io/api-documentation/class/scenes-sceneplugin#launch), [run](https://docs.phaser.io/api-documentation/class/scenes-sceneplugin#run), and [switch](https://docs.phaser.io/api-documentation/class/scenes-sceneplugin#switch) are variations on start. They affect the calling scene differently.
 
 - [Scenes summary](https://gist.github.com/samme/01a33324a427f626254c1a4da7f9b6a3)
 
@@ -279,13 +280,13 @@ Look at the error message and trace. You may be able to figure out which object 
 
 ### What's the difference between a scene's `add` and `make` methods?
 
-The [add methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) use ordered arguments and register the new object with scene.
+The [add methods](https://docs.phaser.io/api-documentation/class/gameobjects-gameobjectfactory) use ordered arguments and register the new object with scene.
 
-The [make methods](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectCreator.html) use configuration objects and register the new object with the scene **only if specified, or by default, depending on the method**. You might always pass an `add`/`addToScene` value to avoid confusion.
+The [make methods](https://docs.phaser.io/api-documentation/class/gameobjects-gameobjectcreator) use configuration objects and register the new object with the scene **only if specified, or by default, depending on the method**. You might always pass an `add`/`addToScene` value to avoid confusion.
 
 ### How do I add a child sprite?
 
-Phaser 3's display list is flat (mostly), so there are no child sprites. It does have a special game object, [Container](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Container.html), that applies transformations to its children (including other containers).
+Phaser 3's display list is flat (mostly), so there are no child sprites. It does have a special game object, [Container](https://docs.phaser.io/api-documentation/class/gameobjects-container), that applies transformations to its children (including other containers).
 
 Blitters and particle managers act like simple containers for their children (bobs and particle emitters).
 
@@ -325,9 +326,9 @@ For a physics-enabled game object, use the physics plugin's `existing` method al
 
 Every game object constructor's first argument is `scene`. _Cannot read property 'queueDepthSort' of undefined_ often comes from omitting this argument.
 
-When in doubt, imitate the [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) of the parent class. Make sure you're passing every required argument to the parent constructor.
+When in doubt, imitate the [factory method](https://docs.phaser.io/api-documentation/class/gameobjects-gameobjectfactory) of the parent class. Make sure you're passing every required argument to the parent constructor.
 
-You can also write your own [factory method](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html) and call it, or register your game object with the plugin manager.
+You can also write your own [factory method](https://docs.phaser.io/api-documentation/class/gameobjects-gameobjectfactory) and call it, or register your game object with the plugin manager.
 
 - [custom game object, with registerGameObject()](http://labs.phaser.io/edit.html?src=src\plugins\custom%20game%20object.js)
 - [extending Arcade Sprite](http://labs.phaser.io/view.html?src=src/physics/arcade/extending%20arcade%20sprite.js)
@@ -341,7 +342,7 @@ You can also write your own [factory method](https://photonstorm.github.io/phase
 
 If the game object has a `preUpdate` method (such as a Sprite, but not an Image), you can [override the `preUpdate` method instead](http://labs.phaser.io/edit.html?src=src/game%20objects\sprites\custom%20sprite%20class%20ES6.js). Make sure you call the parent class's method as well.
 
-- [#3378](https://github.com/photonstorm/phaser/issues/3378)
+- [#3378](https://github.com/phaserjs/phaser/issues/3378)
 
 ### How do I make a button?
 
@@ -357,11 +358,11 @@ No.
 
 ### Which physics system should I use?
 
-[Arcade Physics](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.Arcade.ArcadePhysics.html) is a simple, high-performance model. It uses only circular or rectangular shapes.
+[Arcade Physics](https://docs.phaser.io/api-documentation/class/physics-arcade-arcadephysics) is a simple, high-performance model. It uses only circular or rectangular shapes.
 
 Impact Physics is similar. You'll probably use it only if you're already familiar with it (from ImpactJS).
 
-[Matter](https://photonstorm.github.io/phaser3-docs/Phaser.Physics.Matter.MatterPhysics.html) is a full-body physics engine.
+[Matter](https://docs.phaser.io/api-documentation/class/physics-matter-matterphysics) is a full-body physics engine.
 
 ### Do Arcade Physics bodies rotate?
 
@@ -373,7 +374,7 @@ No.
 
 ### How do I find out which sprite is colliding?
 
-Use the arguments in the [collision callback](https://photonstorm.github.io/phaser3-docs/global.html#ArcadePhysicsCallback).
+Use the arguments in the [collision callback](https://docs.phaser.io/api-documentation/typedef/types-physics-arcade#static-arcadephysicscallback).
 
 ### What's the difference between an Arcade Physics body's _blocked_ and _touching_?
 
@@ -411,8 +412,8 @@ Use Phaser's debugging tools:
 
 - Arcade Physics debug
 - Matter Physics debug
-- [renderDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Tilemaps.Tilemap.html#renderDebug) for tilemap layers
-- [enableDebug()](https://photonstorm.github.io/phaser3-docs/Phaser.Input.InputPlugin.html#enableDebug) for input hit areas
+- [renderDebug()](https://docs.phaser.io/api-documentation/class/tilemaps-tilemap#renderdebug) for tilemap layers
+- [enableDebug()](https://docs.phaser.io/api-documentation/class/input-inputplugin#enabledebug) for input hit areas
 
 Use a plugin:
 
@@ -420,7 +421,7 @@ Use a plugin:
 - [Debug Draw Plugin](https://github.com/samme/phaser-plugin-debug-draw)
 - [Scene Watcher Plugin](https://github.com/samme/phaser-plugin-scene-watcher)
 
-Check your code against [Phaser's API documentation](https://photonstorm.github.io/phaser3-docs/).
+Check your code against [Phaser's API documentation](https://docs.phaser.io/api-documentation/api-documentation).
 
 Use [your browser's debugging tools](https://developers.google.com/web/tools/chrome-devtools/javascript/). You don't have to use Chrome; most of these are similar across the main browsers.
 

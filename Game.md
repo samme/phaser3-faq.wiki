@@ -19,15 +19,15 @@ Configuration
 
 - [Game config examples](https://labs.phaser.io/index.html?dir=game%20config/&q=)
 
-There are a lot of [config options](https://newdocs.phaser.io/docs/3.60.0/Phaser.Types.Core.GameConfig), and you can read about all of them. For historical reasons, some config values can be set in two places: e.g., `width` and `height` are the same as `scale.width` and `scale.height`.
+There are a lot of [config options](https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig), and you can read about all of them. For historical reasons, some config values can be set in two places: e.g., `width` and `height` are the same as `scale.width` and `scale.height`.
 
 For most cases, you should add scenes and any plugins directly to the game config, as that's the simplest method.
 
 Any special startup work should usually be done in the `preBoot` or `postBoot` callbacks.
 
-`preBoot` runs only after [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event). `game.config` and `game.device` are available. **Some** `game.config` values can still be modified here. Most game systems have not been set up yet. You can add scenes to the game here. The game's [BOOT](https://newdocs.phaser.io/docs/3.70.0/Phaser.Core.Events.BOOT) event happens around the same time.
+`preBoot` runs only after [DOMContentLoaded](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event). `game.config` and `game.device` are available. **Some** `game.config` values can still be modified here. Most game systems have not been set up yet. You can add scenes to the game here. The game's [BOOT](https://docs.phaser.io/api-documentation/event/core-events#boot) event happens around the same time.
 
-`postBoot` runs after all the game systems are ready. The game's [READY](https://newdocs.phaser.io/docs/3.70.0/Phaser.Core.Events.READY) event happens around the same time. Any scenes added before this are available (not pending) and have started if set to do so.
+`postBoot` runs after all the game systems are ready. The game's [READY](https://docs.phaser.io/api-documentation/event/core-events#ready) event happens around the same time. Any scenes added before this are available (not pending) and have started if set to do so.
 
 The game loop starts immediately after `postBoot`.
 
@@ -71,7 +71,7 @@ You can check [WebGL support on your device](https://get.webgl.org).
 
 #### Canvas 2d advantages
 
-- [Extra blend modes](https://newdocs.phaser.io/docs/3.70.0/Phaser.BlendModes)
+- [Extra blend modes](https://docs.phaser.io/api-documentation/namespace/blendmodes)
 - Better performance for Canvas Texture and Text
 - Smaller build
 - Slightly faster startup and canvas resizing
@@ -90,7 +90,7 @@ You can pause or resume the entire game with its `pause()` and `resume()` method
 Events
 ------
 
-[Game events](https://newdocs.phaser.io/docs/3.60.0/Phaser.Core.Events) are emitted from the game's `events`.
+[Game events](https://docs.phaser.io/api-documentation/namespace/core-events) are emitted from the game's `events`.
 
 `FOCUS` and `BLUR` happen when the game window or frame gains or loses focus by the user's mouse clicks or key presses.
 

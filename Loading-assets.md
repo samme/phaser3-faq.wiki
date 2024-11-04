@@ -1,4 +1,4 @@
-- [Loader changes in Phaser v.3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/Loader.md)
+- [Loader changes in Phaser v.3.60](https://github.com/phaserjs/phaser/blob/master/changelog/3.60/Loader.md)
 
 Strategy
 --------
@@ -17,7 +17,7 @@ About caching
 Assets
 ------
 
-There are many [types](https://newdocs.phaser.io/docs/3.60.0/Phaser.Loader.FileTypes), and you can read about all of them.
+There are many [types](https://docs.phaser.io/api-documentation/namespace/loader-filetypes), and you can read about all of them.
 
 Assets need to be loaded before you can use them, but once loaded, they are available everywhere. It doesn't matter which loader or scene loaded them. Once loaded they are in the Texture Manager (`this.textures`) or the asset caches (`this.cache`).
 
@@ -46,7 +46,7 @@ There is a `(key, url)` argument format:
 this.load.image('treasure', 'treasure.png');
 ```
 
-And an [object config format](https://newdocs.phaser.io/docs/3.55.2/Phaser.Loader.FileTypes):
+And an [object config format](https://docs.phaser.io/api-documentation/namespace/loader-filetypes):
 
 ```js
 this.load.image({ key: 'treasure', url: 'treasure.png' });
@@ -79,7 +79,7 @@ Some `key` exceptions:
 
 Relative URLs are resolved to the [base URL of the document](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base), unless you configure the loader's `path` or `baseURL` values.
 
-Each asset-loading method creates a temporary [File](https://newdocs.phaser.io/docs/3.60.0/Phaser.Loader.File) object for the loader which you can access through the load event handlers if you need. These last only for the duration of the load cycle.
+Each asset-loading method creates a temporary [File](https://docs.phaser.io/api-documentation/class/loader-file) object for the loader which you can access through the load event handlers if you need. These last only for the duration of the load cycle.
 
 You can write your own asset manifest pretty easily:
 
@@ -97,7 +97,7 @@ this.load.image(files.images);
 this.load.spritesheet(files.spritesheet};
 ```
 
-A [File Pack](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-pack) could do as well:
+A [File Pack](https://docs.phaser.io/api-documentation/class/loader-loaderplugin#pack) could do as well:
 
 ```js
 this.load.pack('pack1', {
@@ -146,7 +146,7 @@ Scene payload
 
 A scene payload is alternative to `preload()` that lets you load assets right when the scene starts. It's often used when you need to load a few small assets to use **during** `preload()`, and you don't want the trouble of starting an extra scene (and its loader) before that. A scene downloading a payload is not in a `LOADING` state and can't update or render anything, so it's best to keep payloads small.
 
-The pack object structure is the same as the `files` portion of a [pack file](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Loader.LoaderPlugin-pack) section.
+The pack object structure is the same as the `files` portion of a [pack file](https://docs.phaser.io/api-documentation/class/loader-loaderplugin#pack) section.
 
 ```js
 const sceneConfig = {

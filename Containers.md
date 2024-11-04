@@ -6,9 +6,9 @@ When you add a child game object to a container, the child's `x` and `y` values 
 
 For display purposes, a container is a point, not a box. The local position (0, 0) is the transform origin for the children. You can treat (0, 0) as the "center" or "top-left" of the container by how you position the children, depending on the effect you want.
 
-You can convert world coordinates into the container's coordinate space with its [pointToContainer()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-pointToContainer) method.
+You can convert world coordinates into the container's coordinate space with its [pointToContainer()](https://docs.phaser.io/api-documentation/class/gameobjects-container#pointtocontainer) method.
 
-When you add a child game object to a container, the child is removed from any display list it belongs to (unless the container is not [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive)) and added to the container's own [list](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-list). The child's [parentContainer](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-parentContainer) property holds the container.
+When you add a child game object to a container, the child is removed from any display list it belongs to (unless the container is not [exclusive](https://docs.phaser.io/api-documentation/class/gameobjects-container#exclusive)) and added to the container's own [list](https://docs.phaser.io/api-documentation/class/gameobjects-container#list). The child's [parentContainer](https://docs.phaser.io/api-documentation/class/gameobjects-gameobject#parentcontainer) property holds the container.
 
 If you remove a game object from a container, it's moved to the scene display list, so it will still be visible. If you want to remove the game object from the scene without destroying it, do also
 
@@ -33,9 +33,9 @@ const { left, right, top, bottom, width, height } = container.getBounds();
 Depth
 -----
 
-Game objects within a container aren't sorted by [depth](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Components.Depth-depth), so setting that will have no effect. Instead you use the container methods like [bringToTop](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-bringToTop), [sendToBack](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-sendToBack), and [moveTo](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-moveTo) to reorder the children.
+Game objects within a container aren't sorted by [depth](https://docs.phaser.io/api-documentation/namespace/gameobjects-components-depth#depth), so setting that will have no effect. Instead you use the container methods like [bringToTop](https://docs.phaser.io/api-documentation/class/gameobjects-container#bringtotop), [sendToBack](https://docs.phaser.io/api-documentation/class/gameobjects-container#sendtoback), and [moveTo](https://docs.phaser.io/api-documentation/class/gameobjects-container#moveto) to reorder the children.
 
-You can also [sort](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-sort) the children:
+You can also [sort](https://docs.phaser.io/api-documentation/class/gameobjects-container#sort) the children:
 
 ```js
 container.sort('y');
@@ -71,7 +71,7 @@ Non-exclusive containers
 
 ![A rainbow band twirled through several non-exclusive containers](http://phaser.io/images/examples/3/game%20objects/container/twirl%206.png)
 
-When containers are given an [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive) value of `false`, a game object can be added to several of them at once, and each container will render it.
+When containers are given an [exclusive](https://docs.phaser.io/api-documentation/class/gameobjects-container#exclusive) value of `false`, a game object can be added to several of them at once, and each container will render it.
 
 Since game objects in non-exclusive containers are duplicated, they have some restrictions:
 
@@ -83,7 +83,7 @@ Since game objects in non-exclusive containers are duplicated, they have some re
 Input
 -----
 
-As containers are dimensionless, you should [pass a hit area](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-setInteractive) or call [setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-getBounds) first.
+As containers are dimensionless, you should [pass a hit area](https://docs.phaser.io/api-documentation/class/gameobjects-container#setinteractive) or call [setSize()](https://docs.phaser.io/api-documentation/class/gameobjects-container#getbounds) first.
 
 Without `setSize()` (the default), the container is treated as a point. The hit area's (x, y) is placed on the container's (x, y).
 
@@ -97,7 +97,7 @@ Containers and children can be masked, but the mask source (game object) must be
 Physics
 -------
 
-You can add a physics body to a container. You should call the container's [setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-getBounds) first or use [body.setSize()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Physics.Arcade.Body-setSize) after.
+You can add a physics body to a container. You should call the container's [setSize()](https://docs.phaser.io/api-documentation/class/gameobjects-container#getbounds) first or use [body.setSize()](https://docs.phaser.io/api-documentation/class/physics-arcade-body#setsize) after.
 
 Container children can also have physics bodies.
 

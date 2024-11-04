@@ -1,4 +1,4 @@
-**Textures** have a key, a first frame name, a map of frames, one or more source images (canvas, image, or video), and zero or more data source images (normal maps). There are three texture classes, [CanvasTexture](https://newdocs.phaser.io/docs/3.60.0/Phaser.Textures.CanvasTexture), [DynamicTexture](https://newdocs.phaser.io/docs/3.60.0/Phaser.Textures.DynamicTexture), and [Texture](https://newdocs.phaser.io/docs/3.60.0/Phaser.Textures.Texture).
+**Textures** have a key, a first frame name, a map of frames, one or more source images (canvas, image, or video), and zero or more data source images (normal maps). There are three texture classes, [CanvasTexture](https://docs.phaser.io/api-documentation/class/textures-canvastexture), [DynamicTexture](https://docs.phaser.io/api-documentation/class/textures-dynamictexture), and [Texture](https://docs.phaser.io/api-documentation/class/textures-texture).
 
 The maximum texture dimensions depend on the device; you can check `renderer.getMaxTextureSize()`. 2048px for mobile and 4096px for desktop should be safe.
 
@@ -207,4 +207,4 @@ Dynamic Texture
 
 ### Render Texture
 
-A Render Texture is essentially an [Image](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Image) holding a Dynamic Texture.
+A Render Texture is essentially an [Image](https://docs.phaser.io/api-documentation/class/gameobjects-image) holding a Dynamic Texture.

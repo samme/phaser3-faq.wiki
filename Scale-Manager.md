@@ -1,11 +1,11 @@
 The Scale Manager is a global system found on the game's `scale` property and on each scene's `scale` property (`this.scale`). Its `width` and `height` (`this.scale.width` and `this.scale.height`, in a scene) are the current game dimensions, in game pixels.
 
-Configure it in the [scale property of the game config](https://newdocs.phaser.io/docs/3.80.0/Phaser.Types.Core.ScaleConfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://newdocs.phaser.io/docs/3.80.0/focus/Phaser.Types.Core.GameConfig).
+Configure it in the [scale property of the game config](https://docs.phaser.io/api-documentation/typedef/types-core#scaleconfig). Some config values (e.g., `width`, `height`, `parent`) can also be put directly in the [game config](https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig).
 
 Easy mode
 ---------
 
-Use scale mode [FIT](https://newdocs.phaser.io/docs/3.80.0/focus/Phaser.Scale.ScaleModes.FIT) or [NONE](https://newdocs.phaser.io/docs/3.80.0/focus/Phaser.Scale.ScaleModes.NONE) and the default parent.
+Use scale mode [FIT](https://docs.phaser.io/api-documentation/namespace/scale-scalemodes#fit) or [NONE](https://docs.phaser.io/api-documentation/namespace/scale-scalemodes#none) and the default parent.
 
 Debugging Scale Manager issues is a bit of a hassle, and requires some CSS/HTML knowledge.
 

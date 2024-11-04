@@ -41,7 +41,7 @@ You can give an explicit media type like
 
     this.load.audio('scream', { url: 'scream.mpg', type: 'm4a' });
 
-The `type` keywords are in [Phaser.Device.Audio](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Device.Audio).
+The `type` keywords are in [Phaser.Device.Audio](https://docs.phaser.io/api-documentation/namespace/device#audio).
 
 - [Device audio support](https://codepen.io/samme/full/NWrKjzE)
 - [Test audio codecs on your device](https://chinmay.audio/decodethis/)
@@ -77,7 +77,7 @@ Sounds
 
 These are like audio tracks.
 
-If you need to play a sound through once, use [sound.play()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Sound.BaseSound-play):
+If you need to play a sound through once, use [sound.play()](https://docs.phaser.io/api-documentation/class/sound-basesound#play):
 
 ```js
 this.sound.play('kapow');
@@ -85,7 +85,7 @@ this.sound.play('kapow');
 
 That's it. Repeat as necessary.
 
-If you need to pause, stop, or monitor a specific sound, [create a sound object](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Sound.BaseSoundManager-add):
+If you need to pause, stop, or monitor a specific sound, [create a sound object](https://docs.phaser.io/api-documentation/class/sound-basesoundmanager#add):
 
 ```js
 const kapowSound1 = this.sound.add('kapow');
@@ -124,6 +124,6 @@ Audio sprites combine several sounds into one source file. [audiosprite](https:/
 
 Load these with `load.audioSprite()` and then play them with `sound.playAudioSprite()` or `sound.addAudioSprite()`.
 
-You can also [add markers](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Sound.BaseSound-addMarker) to any sound created with `sound.add()`.
+You can also [add markers](https://docs.phaser.io/api-documentation/class/sound-basesound#addmarker) to any sound created with `sound.add()`.
 
 - [Sound markers inspector demo](https://codepen.io/samme/full/XWeNazB)

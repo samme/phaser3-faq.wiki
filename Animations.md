@@ -7,7 +7,7 @@ Animations can use any texture frame, even from different textures. Each animati
 Creating animations
 -------------------
 
-Animations need to be created (defined) before they can be used. You can store them in the global [Animations Manager](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.Animation) or on a [Sprite](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Sprite). If an animation is used on only one sprite, and that sprite doesn't live throughout the game, you can save a bit of memory by storing the animation on the sprite instead of globally. 
+Animations need to be created (defined) before they can be used. You can store them in the global [Animations Manager](https://docs.phaser.io/api-documentation/class/animations-animation) or on a [Sprite](https://docs.phaser.io/api-documentation/class/gameobjects-sprite). If an animation is used on only one sprite, and that sprite doesn't live throughout the game, you can save a bit of memory by storing the animation on the sprite instead of globally. 
 
 Animations are identified by key. At minimum, you must give a `key` and `frames`.
 
@@ -89,7 +89,7 @@ this.anims.create({
 
 ### generateFrameNumbers() and generateFrameNames()
 
-The helper methods [generateFrameNumbers()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNumbers) and [generateFrameNames()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationManager-generateFrameNames) both **select** frame names from a texture according to a pattern and then **generate** an array of [AnimationFrame](https://newdocs.phaser.io/docs/3.55.2/Phaser.Types.Animations.AnimationFrame) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They never select frame names that don't exist in the texture.
+The helper methods [generateFrameNumbers()](https://docs.phaser.io/api-documentation/class/animations-animationmanager#generateframenumbers) and [generateFrameNames()](https://docs.phaser.io/api-documentation/class/animations-animationmanager#generateframenames) both **select** frame names from a texture according to a pattern and then **generate** an array of [AnimationFrame](https://docs.phaser.io/api-documentation/typedef/types-animations#animationframe) objects that can be passed as the `frames` property. `generateFrameNumbers()` selects spritesheet-style frame names (indexes) and `generateFrameNames()` selects atlas-style frame names. They never select frame names that don't exist in the texture.
 
 For example,
 
@@ -121,9 +121,9 @@ const mummyWalkAnim = this.anims.get('mummyWalk');
 Animation frames
 ----------------
 
-Unlike texture frames, [animation frames](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame) are indexed, not named. But they contain the texture frame name ([textureFrame](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#textureFrame)) and object ([frame](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.AnimationFrame#frame)).
+Unlike texture frames, [animation frames](https://docs.phaser.io/api-documentation/class/animations-animationframe) are indexed, not named. But they contain the texture frame name ([textureFrame](https://docs.phaser.io/api-documentation/class/animations-animationframe#textureframe)) and object ([frame](https://docs.phaser.io/api-documentation/class/animations-animationframe#frame)).
 
-For the [setCurrentFrame()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-setCurrentFrame) and [stopOnFrame()](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.Animations.AnimationState-stopOnFrame) methods, you need to pass an actual animation frame object. You can get these like
+For the [setCurrentFrame()](https://docs.phaser.io/api-documentation/class/animations-animationstate#setcurrentframe) and [stopOnFrame()](https://docs.phaser.io/api-documentation/class/animations-animationstate#stoponframe) methods, you need to pass an actual animation frame object. You can get these like
 
 ```js
 const mummyWalkFrame1 = this.anims.get('mummyWalk').getFrameAt(1);
@@ -252,11 +252,11 @@ this.add.sprite(32, 96).play('run');
 
 > TypeError: undefined is not an object (evaluating 'animationFrame.frame.texture')
 
-in [setCurrentFrame()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.AnimationState-setCurrentFrame). Usually you created an animation with a bad texture key.
+in [setCurrentFrame()](https://docs.phaser.io/api-documentation/class/animations-animationstate#setcurrentframe). Usually you created an animation with a bad texture key.
 
 > TypeError: undefined is not an object (evaluating 'state.currentFrame.duration')
 
-in [getFirstTick()](https://newdocs.phaser.io/docs/3.55.2/focus/Phaser.Animations.Animation-getFirstTick). You're playing an empty animation (no frames), or you're playing a `startFrame` that's out of range. If the animation has no frames, this is usually because `generateFrameNames()` or `generateFrameNumbers()` couldn't select any; look for preceding warnings in the console.
+in [getFirstTick()](https://docs.phaser.io/api-documentation/class/animations-animation#getfirsttick). You're playing an empty animation (no frames), or you're playing a `startFrame` that's out of range. If the animation has no frames, this is usually because `generateFrameNames()` or `generateFrameNumbers()` couldn't select any; look for preceding warnings in the console.
 
 > TypeError: undefined is not an object (evaluating 'this.anims.play')
 

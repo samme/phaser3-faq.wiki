@@ -1,8 +1,8 @@
-The [DataManager](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.DataManager) component is in 
+The [DataManager](https://docs.phaser.io/api-documentation/class/data-datamanager) component is in 
 
-- The game [registry](https://newdocs.phaser.io/docs/3.55.2/Phaser.Game#registry)
-- Each scene's [data](https://newdocs.phaser.io/docs/3.55.2/Phaser.Scene#data)
-- A game object's [data](https://newdocs.phaser.io/docs/3.55.2/Phaser.GameObjects.GameObject#data), after `getData()` or `setData()` is called
+- The game [registry](https://docs.phaser.io/api-documentation/class/game#registry)
+- Each scene's [data](https://docs.phaser.io/api-documentation/class/scene#data)
+- A game object's [data](https://docs.phaser.io/api-documentation/class/gameobjects-gameobject#data), after `getData()` or `setData()` is called
 
 You can also create one for your own purposes:
 
@@ -34,6 +34,6 @@ Events
 - The scene `data` sends events through the scene's `events`. The `parent` argument is the scene.
 - A game object's `data` sends events through the game object itself. The `parent` argument is the game object.
 
-[SET_DATA](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.Events.SET_DATA) means an entry was **created**.
+[SET_DATA](https://docs.phaser.io/api-documentation/event/data-events#set_data) means an entry was **created**.
 
-[CHANGE_DATA](https://newdocs.phaser.io/docs/3.55.2/Phaser.Data.Events.CHANGE_DATA) means an existing entry was **written to**, not necessarily changed — but you can detect a change by comparing `value` and `previousValue` in the callback.
+[CHANGE_DATA](https://docs.phaser.io/api-documentation/event/data-events#change_data) means an existing entry was **written to**, not necessarily changed — but you can detect a change by comparing `value` and `previousValue` in the callback.

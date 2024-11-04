@@ -1,6 +1,6 @@
 Particles are fun and not so difficult, but there are a lot of details. Read the docs and examples closely.
 
-- [Particle changes in Phaser v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/ParticleEmitter.md)
+- [Particle changes in Phaser v3.60](https://github.com/phaserjs/phaser/blob/master/changelog/3.60/ParticleEmitter.md)
 
 Particle emitter
 ----------------
@@ -11,7 +11,7 @@ const emitter = this.add.particles(0, 0, 'textureKey', config);
 
 The emitter game object acts like a Container for its particles. Its `x`, `y`, `scaleX`, `scaleY`, and `rotation` transform the entire particle field.
 
-There are lots of [config options](https://newdocs.phaser.io/docs/3.86.0/Phaser.Types.GameObjects.Particles.ParticleEmitterConfig) and you'll usually set these when you create the emitter.
+There are lots of [config options](https://docs.phaser.io/api-documentation/typedef/types-gameobjects-particles#particleemitterconfig) and you'll usually set these when you create the emitter.
 
 You can reconfigure an emitter at any time with `setConfig(config)`, or you can set individual properties like `setFrequency(frequency)`. But updating [ops](#emitter-ops) values can be a little more complicated.
 

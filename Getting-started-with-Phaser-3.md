@@ -42,7 +42,7 @@ You don't have to use a bundler. The simplest setup is one HTML page, a Phaser s
 
 ### Choosing a Phaser script
 
-Generally, use the latest Phaser 3 release for a new project.  If you've forked another project or are following a tutorial, use that Phaser version, and consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/photonstorm/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/photonstorm/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
+Generally, use the latest Phaser 3 release for a new project.  If you've forked another project or are following a tutorial, use that Phaser version, and consider updating later. The biggest changes are in Phaser [v3.50](https://github.com/phaserjs/phaser/blob/master/changelog/3.50/CHANGELOG-v3.50.md) and [v3.60](https://github.com/phaserjs/phaser/blob/master/changelog/3.60/CHANGELOG-v3.60.md).
 
 You can use any **one** of the alternative builds:
 
@@ -136,9 +136,9 @@ Then either build Phaser yourself or alias it to `src/phaser.js` for your bundle
 
 ### Custom builds
 
-They're done with Webpack and Phaser's source files. See details in [phaser3-custom-build](https://github.com/photonstorm/phaser3-custom-build) and [phaser3-project-template-custom-build](https://github.com/photonstorm/phaser3-project-template-custom-build). Also possible with [rollup](https://github.com/samme/phaser-rollup/tree/custom/phaser-v3.55.2).
+They're done with Webpack and Phaser's source files. See details in [phaserjs/custom-build](https://github.com/phaserjs/custom-build). Also possible with [rollup](https://github.com/samme/phaser-rollup/tree/custom/phaser-v3.55.2).
 
-You'll probably have to customize the entry point imports for each Phaser version. See [src/phaser.js](https://github.com/photonstorm/phaser/blob/master/src/phaser.js) for an example.
+You'll probably have to customize the entry point imports for each Phaser version. See [src/phaser.js](https://github.com/phaserjs/phaser/blob/master/src/phaser.js) for an example.
 
 ### Terser (minifier)
 
@@ -196,7 +196,7 @@ You can find project templates on GitHub.
 
 #### Webpack
 
-- [phaser3-project-template](https://github.com/photonstorm/phaser3-project-template)
+- [phaserjs/template-webpack](https://github.com/phaserjs/template-webpack)
 - [copy-webpack-plugin](https://webpack.js.org/plugins/copy-webpack-plugin/)
 - [Asset Modules](https://webpack.js.org/guides/asset-modules/) — use [resource assets](https://webpack.js.org/guides/asset-modules/#resource-assets) instead of [inline assets](https://webpack.js.org/guides/asset-modules/#inlining-assets) or [general assets](https://webpack.js.org/guides/asset-modules/#general-asset-type) (v5); or use [file-loader](https://v4.webpack.js.org/loaders/file-loader/) instead of [url-loader](https://v4.webpack.js.org/loaders/url-loader/) (v4).
 
@@ -212,7 +212,7 @@ You may need to use [type assertions](https://www.typescriptlang.org/docs/handbo
 
 If you find errors in Phaser's types, open an issue.
 
-- [phaser3-typescript-project-template](https://github.com/photonstorm/phaser3-typescript-project-template)
+- [phaser3-typescript-project-template](https://github.com/phaserjs/phaser3-typescript-project-template)
 
 ### Server-side rendering
 

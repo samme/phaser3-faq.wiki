@@ -31,8 +31,8 @@ The scene keeps a **display list** for rendering game objects and an **update li
 
 And some quasi-game objects:
 
-- [Bobs](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Bob) are managed by a [Blitter](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Blitter)
-- [Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Light) (but not [Point Lights](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.PointLight)) are managed by the [Lights Manager](https://newdocs.phaser.io/docs/3.54.0/Phaser.GameObjects.LightsManager)
+- [Bobs](https://docs.phaser.io/api-documentation/class/gameobjects-bob) are managed by a [Blitter](https://docs.phaser.io/api-documentation/class/gameobjects-blitter)
+- [Lights](https://docs.phaser.io/api-documentation/class/gameobjects-light) (but not [Point Lights](https://docs.phaser.io/api-documentation/class/gameobjects-pointlight)) are managed by the [Lights Manager](https://docs.phaser.io/api-documentation/class/gameobjects-lightsmanager)
 
 Strategy
 --------
@@ -120,7 +120,7 @@ All game objects are destroyed when the scene is stopped, so you don't need to d
 The Display List
 ----------------
 
-Any game object that can be displayed is on the scene display list either at the root level or as a descendant of a Container or Layer. A game object's [displayList](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-displayList) holds the display list or Layer it belongs to and its [parentContainer](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.GameObject-parentContainer) holds the Container it belongs to, if the Container is [exclusive](https://newdocs.phaser.io/docs/3.60.0/focus/Phaser.GameObjects.Container-exclusive).
+Any game object that can be displayed is on the scene display list either at the root level or as a descendant of a Container or Layer. A game object's [displayList](https://docs.phaser.io/api-documentation/class/gameobjects-gameobject#displaylist) holds the display list or Layer it belongs to and its [parentContainer](https://docs.phaser.io/api-documentation/class/gameobjects-gameobject#parentcontainer) holds the Container it belongs to, if the Container is [exclusive](https://docs.phaser.io/api-documentation/class/gameobjects-container#exclusive).
 
 You can print the contents of the display list:
 
@@ -572,15 +572,15 @@ Events
 
 Game objects emit events directly.
 
-Each game object emits [ADDED_TO_SCENE](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.ADDED_TO_SCENE), [REMOVED_FROM_SCENE](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.REMOVED_FROM_SCENE), and [DESTROY](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.DESTROY). `ADDED_TO_SCENE` and `REMOVED_FROM_SCENE` are fired when adding to or removing from any display list, e.g., containers. Only `DESTROY` happens only once.
+Each game object emits [ADDED_TO_SCENE](https://docs.phaser.io/api-documentation/event/gameobjects-events#added_to_scene), [REMOVED_FROM_SCENE](https://docs.phaser.io/api-documentation/event/gameobjects-events#removed_from_scene), and [DESTROY](https://docs.phaser.io/api-documentation/event/gameobjects-events#destroy). `ADDED_TO_SCENE` and `REMOVED_FROM_SCENE` are fired when adding to or removing from any display list, e.g., containers. Only `DESTROY` happens only once.
 
-Animatable game objects (e.g. Sprite) also emit [animation events](https://newdocs.phaser.io/docs/3.60.0/Phaser.Animations.Events).
+Animatable game objects (e.g. Sprite) also emit [animation events](https://docs.phaser.io/api-documentation/namespace/animations-events).
 
 Interactive game objects also emit interaction events.
 
 Video game objects also emit playback events.
 
-Game objects with a data store also emit [data events](https://newdocs.phaser.io/docs/3.60.0/Phaser.Data.Events).
+Game objects with a data store also emit [data events](https://docs.phaser.io/api-documentation/namespace/data-events).
 
 Creation patterns
 -----------------
@@ -630,7 +630,7 @@ Extending game objects
 
 Most beginners shouldn't extend game object classes yet.
 
-Choose a class to extend and call `super()` with all required arguments. Don't extend [Phaser.GameObjects.GameObject](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.GameObject) by itself.
+Choose a class to extend and call `super()` with all required arguments. Don't extend [Phaser.GameObjects.GameObject](https://docs.phaser.io/api-documentation/class/gameobjects-gameobject) by itself.
 
 ```js
 class MummySprite extends Phaser.GameObjects.Sprite {
@@ -667,7 +667,7 @@ class MummySprite extends Phaser.GameObjects.Sprite {
 }
 ```
 
-If you override the class's `destroy()` method, call the superclass method also. Or consider using the [DESTROY](https://newdocs.phaser.io/docs/3.60.0/Phaser.GameObjects.Events.DESTROY) event instead.
+If you override the class's `destroy()` method, call the superclass method also. Or consider using the [DESTROY](https://docs.phaser.io/api-documentation/event/gameobjects-events#destroy) event instead.
 
 A game object's `update()` method isn't called automatically. You can
 
