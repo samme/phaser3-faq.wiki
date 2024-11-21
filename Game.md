@@ -82,6 +82,20 @@ The default rendering settings are `antialias: true`, `antialiasGL: true`, and `
 
 `pixelArt: true` **includes** `antialias: false`, `antialiasGL: false`, and `roundPixels: true`. If you want to set `antialias`, `antialiasGL`, or `roundPixels` separately, then don't set `pixelArt`.
 
+### Physics
+
+The `physics.default` setting means _install this physics plugin on every scene_.
+
+```js
+new Phaser.Game({ physics: { default: 'arcade' } })
+```
+
+```js
+new Phaser.Game({ physics: { default: 'matter' } })
+```
+
+If you don't need physics in every scene, you can install physics plugins separately in the scene config.
+
 Pause and resume
 ----------------
 
