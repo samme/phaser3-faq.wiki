@@ -3,6 +3,7 @@ On the web
 
 No setup required. Fork or remix:
 
+- [Phaser Sandbox](https://phaser.io/sandbox)
 - [Phaser 3 game template (Glitch)](https://glitch.com/edit/#!/phaser-3-game-template)
 - [First Phaser 3 game (Codepen)](https://codepen.io/samme/pen/XYJaQE)
 - [Phaser 3 game template (Codepen)](https://codepen.io/samme/pen/YeEWom)
@@ -48,6 +49,7 @@ You can use any **one** of the alternative builds:
 
 - `phaser.js`
 - `phaser-arcade-physics.js` — without Matter Physics
+- `phaser-core.js` — without Arcade/Matter Physics, Tilemaps, and some Loader file types
 - `phaser-facebook-instant-games.js` — with [Facebook Instant Games](https://phaser.io/tutorials/getting-started-facebook-instant-games)
 - `phaser-ie9.js` — with IE9 support
 
@@ -180,7 +182,9 @@ Parcel and Vite output URLs from the base `/`. This is fine if you're publishing
 
 Some bundler web servers act like a "single-page app" by serving the main page (usually `index.html`) instead of [404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404) for any URL with no matching resource. This is extremely confusing for game development because you'll get errors processing bad assets instead of proper network errors.
 
-You can find project templates on GitHub.
+- [Official project templates](https://docs.phaser.io/phaser/getting-started/project-templates)
+- [Community project templates on GitHub](https://github.com/search?q=phaser+template&type=repositories)
+- [create-phaser-game](https://www.npmjs.com/package/@phaserjs/create-game) — a CLI tool that presents an interactive selection of official project templates and demo games
 
 #### Parcel
 
