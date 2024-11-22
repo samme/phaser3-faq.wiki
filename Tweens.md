@@ -129,7 +129,7 @@ Each TweenData (property per target) can have a different delay.
 
 Generally, the "in" functions are slow–fast (start-biased). The "out" functions are fast–slow (end-biased). The "in-out" functions are slow–fast–slow, so they work well with yo-yos.
 
-- [Ease Map](https://github.com/phaserjs/phaser/blob/v3.60.0/src/math/easing/EaseMap.js) — shortcut names, e.g. `'Sine.easeInOut'`
+- [Ease Map](https://github.com/phaserjs/phaser/blob/v3.87.0/src/math/easing/EaseMap.js) — shortcut names, e.g. `'Sine.easeInOut'`
 - [Phaser.Math.Easing](https://docs.phaser.io/api-documentation/namespace/math-easing) — constant namespace, e.g. `Sine.InOut`
 - [Easing demos](https://labs.phaser.io/index.html?dir=tweens/eases/&q=)
 - [Easing plots](https://codepen.io/samme/full/OJdgXYJ)
