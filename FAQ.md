@@ -1,4 +1,4 @@
-### How do I learn Phaser?
+### How do I learn Phaser 3?
 
 - [Learn Phaser](https://phaser.io/learn)
 - [Notes of Phaser 3](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/)
@@ -53,17 +53,18 @@ No.
 
 ### What is Phaser 4?
 
-> The Phaser Beam renderer will form the core of the Phaser v4 release coming Q4 2024 and is available to play with today in the Phaser Sandbox.
+> Phaser v4 contains a brand-new WebGL renderer. The entire rendering pipeline from v3 has been replaced. This is the single biggest change in v4.
 
-- [Phaser Beam Technical Preview 4](https://phaser.io/news/2024/09/phaser-beam-technical-preview-4)
+- [Phaser v3 to v4 Migration Guide](https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md)
+- [Phaser 4 Rendering Concepts](https://github.com/phaserjs/phaser/blob/master/docs/Phaser%204%20Rendering%20Concepts/Phaser%204%20Rendering%20Concepts.md)
 
 ### When will Phaser 4 be done?
 
-Follow the [news](https://phaser.io/news/category/news) or the announcements channel on [Discord](https://phaser.io/community/discord).
+It's done.
 
 ### Can I use Phaser 4 in production?
 
-No.
+Yes.
 
 ### Which Phaser am I using?
 
